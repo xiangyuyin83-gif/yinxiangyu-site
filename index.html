@@ -5,8 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="尹翔宇。这是预览，对外网址暂无，品牌域名还没指过来。">
+  <meta name="theme-color" content="#1A1309">
   <title>尹翔宇 · 预览，对外网址暂无，品牌域名还没指过来</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <style>
+    @font-face {
+      font-family: "Yin Song";
+      src: url("fonts/yin-song-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Yin Song";
+      src: url("fonts/yin-song-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Yin Hei";
+      src: url("fonts/yin-hei-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Yin Hei";
+      src: url("fonts/yin-hei-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #241A0D;
       --bg-raised: #2E2312;
@@ -19,8 +51,9 @@
       --dash: #8A6E28;
       --focus: #F0D267;
       --header-h: 3.5rem;
-      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "Songti TC", serif;
-      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+      --motion: 200ms;
+      --font-serif: "Yin Song", serif;
+      --font-sans: "Yin Hei", sans-serif;
       --content: 44rem;
       --page: 72rem;
     }
@@ -36,24 +69,57 @@
       margin: 0;
       font-family: var(--font-sans);
       font-size: 16px;
+      font-weight: 400;
       line-height: 1.7;
       color: var(--text);
       background: var(--bg);
       min-height: 100vh;
+      font-synthesis: none;
     }
+    body.menu-open { overflow: hidden; }
 
-    a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a {
+      color: var(--gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      transition: color var(--motion) ease, background-color var(--motion) ease, border-color var(--motion) ease, opacity var(--motion) ease;
+    }
     a:hover { color: var(--text); }
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 3px;
     }
 
+    ::selection {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.75rem;
+      z-index: 60;
+      padding: 0.55rem 0.9rem;
+      background: var(--bg-deep);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transform: translateY(-150%);
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: none;
+    }
+
     .site-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(27, 21, 16, 0.94);
+      background: var(--bg-deep);
       border-bottom: 1px solid var(--line);
     }
     .site-header-inner {
@@ -67,29 +133,41 @@
       gap: 1rem;
     }
     .brand {
+      position: relative;
+      z-index: 36;
       color: var(--text);
       text-decoration: none;
       font-family: var(--font-serif);
+      font-weight: 400;
       font-size: 1.0625rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
     .brand:hover { color: var(--gold); }
 
-    nav.primary { display: flex; gap: 0.25rem 1.25rem; align-items: center; }
+    nav.primary { display: flex; gap: 0.25rem 1.5rem; align-items: center; }
     nav.primary a {
       color: var(--text);
       text-decoration: none;
+      font-family: var(--font-sans);
+      font-weight: 400;
       font-size: 0.9375rem;
       padding: 0.35rem 0;
       border-bottom: 1px solid transparent;
     }
-    nav.primary a:hover,
-    nav.primary a:focus-visible { color: var(--gold); border-bottom-color: var(--gold); }
+    nav.primary a:hover { color: var(--gold); }
+    nav.primary a.is-current {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
 
     .menu-toggle {
       display: none;
-      font: inherit;
+      position: relative;
+      z-index: 36;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.9375rem;
       color: var(--text);
       background: transparent;
       border: 1px solid var(--gold);
@@ -97,27 +175,52 @@
       min-height: 44px;
       padding: 0 0.7rem;
       cursor: pointer;
+      transition: color var(--motion) ease, background-color var(--motion) ease, border-color var(--motion) ease;
+    }
+    .menu-toggle:hover {
+      color: var(--gold);
+      background: var(--bg-raised);
     }
 
     @media (max-width: 47.99rem) {
       nav.primary {
-        display: none;
-        position: absolute;
+        display: flex;
+        position: fixed;
         left: 0;
         right: 0;
-        top: 100%;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
         background: var(--bg-deep);
-        border-bottom: 1px solid var(--line);
+        border-bottom: 0;
         flex-direction: column;
         align-items: stretch;
+        justify-content: flex-start;
         gap: 0;
-        padding: 0.5rem 0;
+        padding: calc(var(--header-h) + 0.75rem) 0 2rem;
+        z-index: 35;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--motion) ease, visibility 0s linear var(--motion);
       }
-      nav.primary.is-open { display: flex; }
+      nav.primary.is-open {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity var(--motion) ease, visibility 0s linear 0s;
+      }
       nav.primary a {
         padding: 0.85rem 1.25rem;
         border-bottom: 0;
+        border-left: 2px solid transparent;
         min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      nav.primary a.is-current {
+        border-bottom-color: transparent;
+        border-left-color: var(--gold);
       }
       .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
     }
@@ -130,46 +233,51 @@
       padding: 3.25rem 1.25rem;
       scroll-margin-top: calc(var(--header-h) + 0.75rem);
     }
-    #top.hero { scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+    #top.hero { scroll-margin-top: var(--header-h); }
 
     .hero {
       max-width: var(--page);
-      padding: 4.25rem 1.25rem 3.75rem;
+      min-height: calc(100vh - var(--header-h));
+      min-height: calc(100dvh - var(--header-h));
+      padding: 2.5rem 1.25rem 3rem;
       text-align: left;
+      display: flex;
+      align-items: center;
     }
-    .hero-inner { max-width: var(--content); margin: 0 auto; }
+    .hero-inner { max-width: var(--content); margin: 0 auto; width: 100%; }
 
     .who-name {
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.1rem;
       font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: clamp(2.25rem, 7vw, 4rem);
-      line-height: 1.15;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      font-size: clamp(2.75rem, 7.2vw, 5rem);
+      line-height: 1.12;
+      letter-spacing: 0.02em;
       color: var(--gold);
     }
     .who-name::after {
       content: "";
       display: block;
-      width: 2.75rem;
+      width: 2rem;
       height: 2px;
       background: var(--gold);
-      margin: 1.15rem 0 0;
+      margin: 1rem 0 0;
     }
 
     .positioning {
       margin: 0;
       font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: clamp(1.5rem, 4.2vw, 2.5rem);
-      line-height: 1.4;
-      letter-spacing: 0.04em;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 2.6vw, 1.75rem);
+      line-height: 1.55;
+      letter-spacing: 0.01em;
       color: var(--text);
+      max-width: 22em;
     }
     .positioning .pos-line { display: block; }
 
     .hero-actions {
-      margin-top: 2.25rem;
+      margin-top: 2.5rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
@@ -186,87 +294,207 @@
       background: transparent;
       color: var(--gold);
       text-decoration: none;
+      font-family: var(--font-sans);
       font-size: 1rem;
+      font-weight: 400;
       line-height: 1.2;
+      transition: color var(--motion) ease, background-color var(--motion) ease, border-color var(--motion) ease;
     }
     .btn-equal:hover,
     .btn-equal:focus-visible {
-      background: #2A2214;
+      background: var(--bg-raised);
       color: var(--text);
       border-color: var(--focus);
     }
 
-    .section-label {
-      margin: 0 0 0.75rem;
-      color: var(--gold);
-      font-size: 0.8125rem;
-      letter-spacing: 0.14em;
-      font-weight: 500;
+    #works {
+      padding-top: 5rem;
+      padding-bottom: 4.25rem;
     }
-    .section-label::after {
-      content: "";
-      display: block;
-      width: 2.5rem;
-      height: 2px;
-      background: var(--gold);
-      margin-top: 0.65rem;
-    }
-    .section h2 {
-      margin: 0 0 1.5rem;
+    #works h2 {
+      margin: 0 0 1.75rem;
       font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+
+    #about {
+      padding-top: 2.75rem;
+      padding-bottom: 3.5rem;
+    }
+    #about h2 {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
       color: var(--gold);
     }
 
     .placeholder-box {
-      border: 1px dashed var(--dash);
+      border: 2px dashed var(--dash);
       background: var(--bg-raised);
       padding: 1.5rem 1.25rem;
       color: var(--text-muted);
-      min-height: 7.5rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 0.6rem;
     }
     .placeholder-box p { margin: 0; }
+    .works-placeholder { min-height: 11rem; }
+    .about-placeholder { min-height: 0; max-width: 28rem; padding: 1.1rem 1.15rem; }
     .placeholder-tag {
       display: inline-block;
       width: fit-content;
       border: 1px solid var(--dash);
       color: var(--gold);
       font-size: 0.6875rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       padding: 0.1rem 0.4rem;
+    }
+    .image-slot {
+      border: 2px dashed var(--dash);
+      min-height: 7.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      background: var(--bg-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-offer {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-deep);
+    }
+    .section-offer-inner {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: 4.75rem 1.25rem 5rem;
+    }
+    .section-offer h2 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+    .service-list {
+      list-style: none;
+      margin: 2rem 0 0;
+      padding: 0;
+    }
+    .service-list li {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .service-list li:last-child { border-bottom: 1px solid var(--line); }
+
+    #contact {
+      padding-top: 4.5rem;
+      padding-bottom: 4.75rem;
+    }
+    #contact h2 {
+      margin: 0 0 1.75rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--gold);
     }
 
     .dual {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 1.25rem;
+      align-items: stretch;
     }
     .entry {
-      border: 1px dashed var(--dash);
-      background: var(--bg-raised);
-      padding: 1.5rem 1.25rem;
-      min-height: 10.5rem;
+      padding: 1.6rem 1.35rem 1.7rem;
+      min-height: 12.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.85rem;
+    }
+    .entry-filled {
+      border: 1px solid var(--line);
+      background: var(--bg-raised);
+    }
+    .entry-placeholder {
+      border: 2px dashed var(--dash);
+      background: var(--bg-raised);
     }
     .entry h3 {
       margin: 0;
-      font-size: 1.125rem;
-      font-weight: 500;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
       color: var(--text);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
     }
-    .entry p { margin: 0; color: var(--text-muted); }
+    .entry h3::after {
+      content: "";
+      display: block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 0.65rem;
+    }
+    .contact-list,
+    .follow-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .contact-list li,
+    .follow-list li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      align-items: baseline;
+      margin: 0;
+    }
+    .contact-mail-row { align-items: center; }
+    .contact-label,
+    .platform {
+      color: var(--text-muted);
+      min-width: 3.5rem;
+    }
+    .contact-value {
+      color: var(--text);
+      font-weight: 400;
+    }
+    .contact-mail {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      color: var(--gold);
+    }
+    .follow-pending {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
     @media (max-width: 39.99rem) {
       .dual { grid-template-columns: 1fr; }
-      .entry { min-height: 8.5rem; }
+      .entry { min-height: 0; }
       .hero-actions { flex-direction: column; }
       .btn-equal { width: 100%; }
     }
@@ -274,7 +502,7 @@
     .site-footer {
       border-top: 1px solid var(--line);
       background: var(--bg-deep);
-      padding: 2.5rem 1.25rem 3rem;
+      padding: 2.75rem 1.25rem 3.25rem;
     }
     .site-footer-inner {
       max-width: var(--content);
@@ -294,13 +522,15 @@
       min-height: 44px;
       display: inline-flex;
       align-items: center;
+      font-weight: 400;
     }
     .footer-entries a:hover { color: var(--gold); }
     .footer-name {
-      margin: 0 0 0.45rem;
+      margin: 0 0 0.55rem;
       font-family: var(--font-serif);
-      font-size: 1rem;
-      letter-spacing: 0.06em;
+      font-size: 1.0625rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
       color: var(--text);
     }
     .footer-note {
@@ -308,15 +538,15 @@
       color: var(--text-muted);
       font-size: 0.875rem;
     }
-
-    .divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="#top">尹翔宇</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开菜单">菜单</button>
       <nav class="primary" id="primary-nav" aria-label="页面栏目">
         <a href="#works">作品</a>
         <a href="#about">关于</a>
@@ -326,7 +556,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero section" id="top">
       <div class="hero-inner">
         <h1 class="who-name">尹翔宇</h1>
@@ -338,55 +568,71 @@
       </div>
     </section>
 
-    <hr class="divider">
-
     <section class="section" id="works">
-      <p class="section-label" aria-hidden="true"></p>
       <h2>作品或案例</h2>
-      <div class="placeholder-box">
+      <div class="placeholder-box works-placeholder">
+        <div class="image-slot">图片还没放上来</div>
         <span class="placeholder-tag">占位</span>
         <p>作品还在整理，稍后会放在这里。</p>
         <p>如果之后放入自制视频，也会出现在这里。</p>
       </div>
     </section>
 
-    <hr class="divider">
-
     <section class="section" id="about">
-      <p class="section-label" aria-hidden="true"></p>
       <h2>关于</h2>
-      <div class="placeholder-box">
+      <div class="placeholder-box about-placeholder">
         <span class="placeholder-tag">占位</span>
         <p>关于还在写，这里先留位置。</p>
       </div>
     </section>
 
-    <hr class="divider">
-
-    <section class="section" id="offer">
-      <p class="section-label" aria-hidden="true"></p>
-      <h2>能提供什么</h2>
-      <div class="placeholder-box">
-        <span class="placeholder-tag">占位</span>
-        <p>能提供什么，还在整理，这里先留位置。</p>
+    <section class="section section-offer" id="offer">
+      <div class="section-offer-inner">
+        <h2>能提供什么</h2>
+        <ul class="service-list">
+          <li>网站开发</li>
+          <li>ai自动剪辑部署</li>
+          <li>ai生成动画</li>
+          <li>ai自动剪辑口播视频</li>
+          <li>多agent运营账户</li>
+          <li>多agent工作流搭建</li>
+        </ul>
       </div>
     </section>
 
-    <hr class="divider">
-
     <section class="section" id="contact">
-      <p class="section-label" aria-hidden="true"></p>
       <h2>联系与关注</h2>
       <div class="dual">
-        <div class="entry">
-          <span class="placeholder-tag">占位</span>
+        <div class="entry entry-filled">
           <h3>留下联系方式</h3>
-          <p>留下联系方式的方式还没定，这里先留位置。</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">微信</span>
+              <span class="contact-value">Withgut</span>
+            </li>
+            <li class="contact-mail-row">
+              <span class="contact-label">邮箱</span>
+              <span class="contact-value"><a class="contact-mail" href="mailto:3298168761@qq.com">3298168761@qq.com</a></span>
+            </li>
+          </ul>
         </div>
-        <div class="entry">
-          <span class="placeholder-tag">占位</span>
+        <div class="entry entry-placeholder">
           <h3>去关注账号</h3>
-          <p>要关注的账号还没放上来，这里先留位置。</p>
+          <span class="placeholder-tag">占位</span>
+          <ul class="follow-list">
+            <li>
+              <span class="platform">抖音</span>
+              <span class="follow-pending">账号还没放上来</span>
+            </li>
+            <li>
+              <span class="platform">哔哩哔哩</span>
+              <span class="follow-pending">账号还没放上来</span>
+            </li>
+            <li>
+              <span class="platform">推特</span>
+              <span class="follow-pending">账号还没放上来</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -407,17 +653,116 @@
     (function () {
       var toggle = document.querySelector(".menu-toggle");
       var nav = document.getElementById("primary-nav");
-      if (!toggle || !nav) return;
-      toggle.addEventListener("click", function () {
-        var open = nav.classList.toggle("is-open");
+      var header = document.querySelector(".site-header");
+      var mq = window.matchMedia("(max-width: 47.99rem)");
+
+      function menuIsOpen() {
+        return nav && nav.classList.contains("is-open");
+      }
+
+      function setMenuLabel(open) {
+        if (!toggle) return;
+        toggle.textContent = open ? "关闭" : "菜单";
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      nav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          nav.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      }
+
+      function focusablesInMenu() {
+        var items = [];
+        if (toggle) items.push(toggle);
+        if (nav) {
+          nav.querySelectorAll("a").forEach(function (link) { items.push(link); });
+        }
+        return items;
+      }
+
+      function openMenu() {
+        if (!nav || !toggle || !mq.matches) return;
+        nav.classList.add("is-open");
+        document.body.classList.add("menu-open");
+        setMenuLabel(true);
+        nav.offsetHeight;
+        var first = nav.querySelector("a");
+        requestAnimationFrame(function () {
+          if (first) first.focus();
         });
-      });
+      }
+
+      function closeMenu(opts) {
+        if (!nav || !toggle) return;
+        var wasOpen = menuIsOpen();
+        nav.classList.remove("is-open");
+        document.body.classList.remove("menu-open");
+        setMenuLabel(false);
+        if (wasOpen && (!opts || opts.restore !== false) && mq.matches) {
+          toggle.focus();
+        }
+      }
+
+      if (toggle && nav) {
+        setMenuLabel(false);
+        toggle.addEventListener("click", function () {
+          if (menuIsOpen()) closeMenu();
+          else openMenu();
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            closeMenu({ restore: false });
+          });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menuIsOpen()) {
+            e.preventDefault();
+            closeMenu();
+            return;
+          }
+          if (e.key !== "Tab" || !menuIsOpen() || !mq.matches) return;
+          var items = focusablesInMenu();
+          if (!items.length) return;
+          var first = items[0];
+          var last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", function () {
+            if (!mq.matches) closeMenu({ restore: false });
+          });
+        }
+      }
+
+      var sectionIds = ["works", "about", "offer", "contact"];
+      var navLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
+
+      function setCurrent(id) {
+        navLinks.forEach(function (link) {
+          var match = id && link.getAttribute("href") === "#" + id;
+          link.classList.toggle("is-current", !!match);
+          if (match) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      function updateSpy() {
+        var headerBottom = header ? header.offsetHeight : 0;
+        var probe = headerBottom + Math.max(64, (window.innerHeight - headerBottom) * 0.28);
+        var current = null;
+        for (var i = 0; i < sectionIds.length; i++) {
+          var el = document.getElementById(sectionIds[i]);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= probe) current = sectionIds[i];
+        }
+        setCurrent(current);
+      }
+
+      window.addEventListener("scroll", updateSpy, { passive: true });
+      window.addEventListener("resize", updateSpy);
+      updateSpy();
     })();
   </script>
 </body>
