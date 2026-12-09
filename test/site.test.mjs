@@ -375,7 +375,8 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
   assert.equal(readVar("--text-muted"), "#D2B86A");
   assert.equal(readVar("--gold"), "#E1BE4A");
 
-  assert.match(block(html, "body"), /background:\s*var\(--bg\)/);
+  assert.match(block(html, "body"), /background-color:\s*var\(--bg\)/);
+  assert.ok((block(html, "body").match(/radial-gradient|repeating-linear-gradient|linear-gradient/g) || []).length >= 3);
   assert.match(block(html, "body"), /color:\s*var\(--text\)/);
   assert.match(block(html, "body"), /font-family:\s*var\(--font-sans\)/);
   assert.match(block(html, "body"), /font-weight:\s*400/);
@@ -390,7 +391,8 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
   assert.match(block(html, ".positioning"), /font-family:\s*var\(--font-serif\)/);
   assert.match(block(html, ".positioning"), /font-weight:\s*400/);
   assert.match(block(html, ".positioning"), /color:\s*var\(--text\)/);
-  assert.match(html, /\.who-name\s*\{[^}]*font-size:\s*clamp\(3\.5rem,\s*8vw,\s*6\.5rem\)/);
+  assert.match(html, /\.who-name\s*\{[^}]*font-size:\s*clamp\(4\.5rem,\s*11vw,\s*8\.25rem\)/);
+  assert.match(html, /\.kicker\s*\{[^}]*font-size:\s*0\.75rem/);
   assert.match(html, /\.positioning\s*\{[^}]*font-size:\s*clamp\(1\.2rem,\s*2\.6vw,\s*1\.75rem\)/);
   assert.match(block(html, ".placeholder-box"), /background:\s*var\(--bg-raised\)/);
   assert.match(block(html, ".placeholder-box"), /color:\s*var\(--text-muted\)/);
@@ -406,7 +408,7 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
   assert.match(html, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*transition:\s*none\s*!important/);
   assert.match(html, /\.hero\s*\{[^}]*min-height:\s*calc\(100dvh\s*-\s*var\(--header-h\)\)/);
   assert.doesNotMatch(html, /--review-offset|900\.6px|844\.6px/);
-  assert.doesNotMatch(html, /#F7F4EF|#FFFFFF|#161513|linear-gradient|box-shadow|font-weight:\s*500/i);
+  assert.doesNotMatch(html, /#F7F4EF|#FFFFFF|#161513|box-shadow|font-weight:\s*500/i);
   assert.match(html, /radial-gradient\([^)]*rgba\(\s*225\s*,\s*190\s*,\s*74/);
   assert.doesNotMatch(html, /OpenClaw|GITHUB STARS|JetBrains|Space Grotesk|lobster|#22d3ee|#fb7185|#ff5c1c/i);
   assert.doesNotMatch(html, /唐卡|tangka\.online/i);
@@ -414,7 +416,7 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
 
   const elementCss = withoutFontFace(html);
   const weights = [...elementCss.matchAll(/font-weight:\s*(\d+)/g)].map((match) => match[1]);
-  assert.deepEqual(weights.filter((weight) => weight === "700"), ["700"]);
+  assert.ok(weights.filter((weight) => weight === "700").length >= 4);
   assert.ok(weights.every((weight) => weight === "400" || weight === "700"));
   for (const file of [
     "fonts/yin-song-regular.woff2",
@@ -456,16 +458,16 @@ test("页面没有假数字、口号、登录或站内生成", () => {
   assert.doesNotMatch(html, /生成视频|付费|额度|仪表盘|弹窗/);
 });
 
-test("首屏左文右窗，其他屏和页脚用同一套左右节奏", () => {
+test("首屏仍是左文右窗，下面几屏不再套同一套分栏", () => {
   const { html, document } = loadPage();
-  assert.equal(document.querySelector(".header-prompt").textContent.trim(), "$");
-  assert.equal(document.querySelector(".brand").contains(document.querySelector(".header-prompt")), false);
+  assert.equal(document.querySelector(".header-prompt"), null);
+  assert.doesNotMatch(visibleText(document), /\$|~/);
 
   const split = document.querySelector("#top > .split");
   assert.ok(split);
   assert.equal(split.children.length, 2);
   assert.equal(split.children[0].querySelector("h1").textContent.trim(), "尹翔宇");
-  assert.equal(split.children[0].querySelector(".path-label").textContent.trim(), "$");
+  assert.equal(split.children[0].querySelector(".path-label"), null);
   assert.equal(split.children[0].querySelectorAll(".hero-actions a").length, 2);
   const index = [...split.children[1].querySelectorAll("a")].map((link) => [
     link.textContent.trim(),
@@ -481,30 +483,33 @@ test("首屏左文右窗，其他屏和页脚用同一套左右节奏", () => {
   assert.doesNotMatch(split.children[1].textContent, /\d|OpenClaw|GITHUB|STARS|粉丝|万/);
   assert.match(block(html, ".hero .split"), /grid-template-columns:\s*minmax\(16rem,\s*0\.85fr\)\s+minmax\(0,\s*1\.15fr\)/);
   assert.match(html, /@media\s*\(\s*max-width:\s*47\.99rem\s*\)[\s\S]*?\.split\s*\{[^}]*grid-template-columns:\s*1fr/);
-  assert.match(block(html, ".path-label"), /font-family:\s*var\(--font-sans\)/);
 
-  const paths = [
-    ["works", "~/作品"],
-    ["about", "~/关于"],
-    ["offer", "~/能提供什么"],
-    ["contact", "~/联系与关注"],
-  ];
-  for (const [id, path] of paths) {
-    const row = document.querySelector(`#${id} > .split`);
-    assert.ok(row, `${id} 应该左右分栏`);
-    assert.equal(row.children.length, 2);
-    assert.equal(row.children[0].querySelector(".path-label").textContent.trim(), path);
-    assert.ok(row.children[0].querySelector("h2"));
+  for (const id of ["works", "about", "offer", "contact"]) {
+    assert.equal(document.querySelector(`#${id} > .split`), null, `${id} 不再使用首屏那套分栏`);
   }
-  assert.ok(document.querySelector("#works > .split .placeholder-box"));
-  assert.ok(document.querySelector("#about > .split .placeholder-box"));
-  assert.ok(document.querySelector("#offer > .split .service-list"));
-  assert.ok(document.querySelector("#contact > .split .dual"));
-  assert.match(block(html, ".site-footer-inner"), /grid-template-columns:\s*1fr\s+1fr/);
-  const footer = document.querySelector(".site-footer-inner");
-  assert.equal(footer.children.length, 2);
-  assert.equal(footer.children[0].querySelector(".footer-name").textContent.trim(), "尹翔宇");
-  assert.equal(footer.children[1].classList.contains("footer-note"), true);
+  assert.ok(document.querySelector("#works > .stage-frame"));
+  assert.ok(document.querySelector("#about > .about-aside"));
+  assert.equal(document.querySelector("#about .term-window"), null);
+  assert.ok(document.querySelector("#offer > .service-list"));
+  assert.equal(document.querySelector("#offer .split"), null);
+  assert.ok(document.querySelector("#contact > .contact-board"));
+  assert.equal(document.querySelector(".site-footer .split"), null);
+  assert.equal(document.querySelector(".footer-name").textContent.trim(), "尹翔宇");
+  assert.equal(document.querySelector(".footer-note").textContent.trim(), "这是预览，对外网址暂无，品牌域名还没指过来。");
+
+  const big = html.match(/\.who-name\s*\{[^}]*clamp\([^,]+,[^,]+,\s*([\d.]+)rem\)/);
+  const small = html.match(/\.kicker\s*\{[^}]*font-size:\s*([\d.]+)rem/);
+  assert.ok(big && small);
+  assert.ok(Number(big[1]) / Number(small[1]) >= 3);
+});
+
+test("加载时交错显现，减少动态时停住", () => {
+  const { html } = loadPage();
+  const delays = html.match(/animation-delay:\s*[\d.]+s/g) || [];
+  assert.ok(delays.length >= 4);
+  assert.ok(new Set(delays).size >= 3);
+  assert.match(html, /@keyframes\s+enter/);
+  assert.match(html, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*animation:\s*none\s*!important/);
 });
 
 test("架构说明写明本地字体、已填内容、仍占位的部分，以及没有上线", () => {

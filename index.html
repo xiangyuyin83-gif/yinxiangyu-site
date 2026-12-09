@@ -72,19 +72,14 @@
       font-weight: 400;
       line-height: 1.7;
       color: var(--text);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 72% 46% at 100% -8%, rgba(240, 210, 103, 0.18), transparent 52%),
+        radial-gradient(ellipse 48% 42% at -12% 92%, rgba(26, 19, 9, 0.96), transparent 60%),
+        radial-gradient(circle at 64% 36%, rgba(225, 190, 74, 0.09), transparent 38%),
+        repeating-linear-gradient(128deg, transparent 0 22px, rgba(225, 190, 74, 0.045) 22px 23px);
       min-height: 100vh;
       font-synthesis: none;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 55% 42% at 86% 0%, rgba(225, 190, 74, 0.10), transparent 58%),
-        radial-gradient(ellipse 40% 34% at 0% 100%, rgba(225, 190, 74, 0.06), transparent 52%);
     }
     main { position: relative; z-index: 1; }
     body.menu-open { overflow: hidden; }
@@ -148,13 +143,6 @@
       z-index: 36;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-    }
-    .header-prompt {
-      color: var(--gold);
-      font-family: var(--font-sans);
-      font-weight: 400;
-      font-size: 0.875rem;
     }
     .brand {
       position: relative;
@@ -335,10 +323,31 @@
       margin: 0 0 1.1rem;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-size: clamp(4.5rem, 11vw, 8.25rem);
       line-height: 1.12;
       letter-spacing: 0.02em;
       color: var(--gold);
+    }
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+    }
+    .display {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+    .enter { animation: enter 0.9s ease both; }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.22s; }
+    .d3 { animation-delay: 0.36s; }
+    .d4 { animation-delay: 0.52s; }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(1.4rem); }
+      to { opacity: 1; transform: none; }
     }
     .who-name::after {
       content: "";
@@ -399,11 +408,14 @@
     #works h2 {
       margin: 0 0 1.75rem;
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 400;
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--gold);
     }
+    .stage-frame { margin-left: clamp(0rem, 8vw, 7rem); }
+    .about-aside { margin-left: auto; width: min(34rem, 100%); }
+    .contact-board .entry:last-child { margin-top: 2.75rem; }
 
     #about {
       padding-top: 2.75rem;
@@ -412,8 +424,8 @@
     #about h2 {
       margin: 0 0 1rem;
       font-family: var(--font-serif);
-      font-size: 1.375rem;
-      font-weight: 400;
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--gold);
     }
@@ -455,7 +467,7 @@
     .section-offer {
       max-width: none;
       margin: 0;
-      padding: 0;
+      padding: 4.75rem 1.25rem 5rem;
       background: var(--bg-deep);
     }
     .section-offer .split {
@@ -464,10 +476,10 @@
       padding: 4.75rem 1.25rem 5rem;
     }
     .section-offer h2 {
-      margin: 0 0 0.35rem;
+      margin: 0 0 1.5rem;
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 400;
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--gold);
     }
@@ -493,10 +505,10 @@
       color: var(--gold);
       font-family: var(--font-sans);
       font-weight: 400;
-      font-size: 0.8125rem;
-      letter-spacing: 0.08em;
-      min-width: 2rem;
+      min-width: 2.2rem;
     }
+    .service-name { font-weight: 700; }
+    .service-list li:nth-child(even) { padding-left: 7vw; }
     .service-list li:last-child { border-bottom: 1px solid var(--line); }
 
     #contact {
@@ -506,8 +518,8 @@
     #contact h2 {
       margin: 0 0 1.75rem;
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 400;
+      font-size: clamp(2.75rem, 6vw, 4.75rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--gold);
     }
@@ -591,6 +603,9 @@
     @media (max-width: 39.99rem) {
       .dual { grid-template-columns: 1fr; }
       .entry { min-height: 0; }
+      .stage-frame { margin-left: 0; }
+      .contact-board .entry:last-child { margin-top: 0; }
+      .service-list li:nth-child(even) { padding-left: 0; }
       .hero-actions { flex-direction: column; }
       .btn-equal { width: 100%; }
     }
@@ -605,10 +620,16 @@
     .site-footer-inner {
       max-width: var(--page);
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 3rem;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: end;
+      gap: 1rem 2rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
     }
     .footer-entries {
       display: flex;
@@ -630,8 +651,8 @@
     .footer-name {
       margin: 0 0 0.55rem;
       font-family: var(--font-serif);
-      font-size: 1.0625rem;
-      font-weight: 400;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text);
     }
@@ -651,7 +672,6 @@
   <header class="site-header">
     <div class="site-header-inner">
       <div class="header-mark">
-        <span class="header-prompt" aria-hidden="true">$</span>
         <a class="brand" href="#top">尹翔宇</a>
       </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开菜单">菜单</button>
@@ -668,15 +688,14 @@
     <section class="hero section" id="top">
       <div class="split">
         <div class="split-lead">
-          <p class="path-label">$</p>
-          <h1 class="who-name">尹翔宇</h1>
-          <p class="positioning">用ai做杠杆，<span class="pos-line">创造适合自己的产品，</span></p>
-          <div class="hero-actions">
+          <h1 class="who-name enter d1">尹翔宇</h1>
+          <p class="positioning enter d2">用ai做杠杆，<span class="pos-line">创造适合自己的产品，</span></p>
+          <div class="hero-actions enter d3">
             <a class="btn-equal" href="#works">看作品</a>
             <a class="btn-equal" href="#contact">联系与关注</a>
           </div>
         </div>
-        <aside class="term-window" aria-label="栏目">
+        <aside class="term-window enter d4" aria-label="栏目">
           <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <nav class="term-index" aria-label="页面索引">
             <a href="#works">作品</a>
@@ -688,60 +707,41 @@
       </div>
     </section>
 
-    <section class="section" id="works">
-      <div class="split">
-        <div class="split-lead">
-          <p class="path-label">~/作品</p>
-          <h2>作品或案例</h2>
-        </div>
-        <div class="placeholder-box works-placeholder term-window">
-          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="image-slot">图片还没放上来</div>
-          <span class="placeholder-tag">占位</span>
-          <p>作品还在整理，稍后会放在这里。</p>
-          <p>如果之后放入自制视频，也会出现在这里。</p>
-        </div>
+    <section class="section works-stage enter d2" id="works">
+      <h2 class="display">作品或案例</h2>
+      <div class="stage-frame placeholder-box works-placeholder">
+        <div class="image-slot">图片还没放上来</div>
+        <span class="placeholder-tag kicker">占位</span>
+        <p>作品还在整理，稍后会放在这里。</p>
+        <p>如果之后放入自制视频，也会出现在这里。</p>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="split">
-        <div class="split-lead">
-          <p class="path-label">~/关于</p>
-          <h2>关于</h2>
-        </div>
-        <div class="placeholder-box about-placeholder term-window">
-          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="placeholder-tag">占位</span>
+    <section class="section about-pull enter d3" id="about">
+      <div class="about-aside">
+        <h2 class="display">关于</h2>
+        <div class="placeholder-box about-placeholder">
+          <span class="placeholder-tag kicker">占位</span>
           <p>关于还在写，这里先留位置。</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-offer" id="offer">
-      <div class="split">
-        <div class="split-lead">
-          <p class="path-label">~/能提供什么</p>
-          <h2>能提供什么</h2>
-        </div>
-        <ul class="service-list">
-          <li><span class="service-idx">01</span><span class="service-name">网站开发</span></li>
-          <li><span class="service-idx">02</span><span class="service-name">ai自动剪辑部署</span></li>
-          <li><span class="service-idx">03</span><span class="service-name">ai生成动画</span></li>
-          <li><span class="service-idx">04</span><span class="service-name">ai自动剪辑口播视频</span></li>
-          <li><span class="service-idx">05</span><span class="service-name">多agent运营账户</span></li>
-          <li><span class="service-idx">06</span><span class="service-name">多agent工作流搭建</span></li>
-        </ul>
-      </div>
+    <section class="section section-offer enter d4" id="offer">
+      <h2 class="display">能提供什么</h2>
+      <ul class="service-list">
+        <li><span class="service-idx kicker">01</span><span class="service-name">网站开发</span></li>
+        <li><span class="service-idx kicker">02</span><span class="service-name">ai自动剪辑部署</span></li>
+        <li><span class="service-idx kicker">03</span><span class="service-name">ai生成动画</span></li>
+        <li><span class="service-idx kicker">04</span><span class="service-name">ai自动剪辑口播视频</span></li>
+        <li><span class="service-idx kicker">05</span><span class="service-name">多agent运营账户</span></li>
+        <li><span class="service-idx kicker">06</span><span class="service-name">多agent工作流搭建</span></li>
+      </ul>
     </section>
 
-    <section class="section" id="contact">
-      <div class="split">
-        <div class="split-lead">
-          <p class="path-label">~/联系与关注</p>
-          <h2>联系与关注</h2>
-        </div>
-      <div class="dual">
+    <section class="section contact-shift enter d2" id="contact">
+      <h2 class="display">联系与关注</h2>
+      <div class="contact-board dual">
         <div class="entry entry-filled">
           <h3>留下联系方式</h3>
           <ul class="contact-list">
@@ -774,21 +774,19 @@
           </ul>
         </div>
       </div>
-      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div class="footer-lead">
-        <p class="path-label">~/</p>
-        <p class="footer-name">尹翔宇</p>
+      <p class="footer-name">尹翔宇</p>
+      <div class="footer-meta">
         <div class="footer-entries">
           <a href="#contact">留下联系方式</a>
           <a href="#contact">去关注账号</a>
         </div>
+        <p class="footer-note">这是预览，对外网址暂无，品牌域名还没指过来。</p>
       </div>
-      <p class="footer-note">这是预览，对外网址暂无，品牌域名还没指过来。</p>
     </div>
   </footer>
 
