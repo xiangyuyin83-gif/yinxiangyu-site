@@ -109,7 +109,7 @@ test("页面里的拉丁字母只来自已确认文案", () => {
   const words = visibleText(document).match(/[A-Za-z]+/g);
   assert.deepEqual(words, ["ai", "ai", "ai", "ai", "agent", "agent", "Withgut", "qq", "com"]);
   const digits = visibleText(document).match(/\d+/g);
-  assert.deepEqual(digits, ["3298168761"]);
+  assert.deepEqual(digits, ["01", "02", "03", "04", "05", "06", "3298168761"]);
 });
 
 test("区块顺序是首屏、作品或案例、关于、能提供什么、联系与关注", () => {
@@ -277,8 +277,10 @@ test("作品和关于仍是可识别占位，并且不是同一块模板", () =>
 test("能提供什么是六项服务原文，不是占位，也不是站内入口", () => {
   const { html, document } = loadPage();
   assert.equal(document.querySelector("#offer h2").textContent.trim(), "能提供什么");
-  const items = [...document.querySelectorAll("#offer .service-list li")].map((li) => li.textContent.trim());
-  assert.deepEqual(items, services);
+  const names = [...document.querySelectorAll("#offer .service-name")].map((el) => el.textContent.trim());
+  const indexes = [...document.querySelectorAll("#offer .service-idx")].map((el) => el.textContent.trim());
+  assert.deepEqual(names, services);
+  assert.deepEqual(indexes, ["01", "02", "03", "04", "05", "06"]);
   assert.equal(document.querySelector("#offer .placeholder-box, #offer .placeholder-tag"), null);
   assert.equal(document.querySelectorAll("#offer a, #offer button, #offer form").length, 0);
   assert.doesNotMatch(document.querySelector("#offer").textContent, /可联系|商务合作|咨询|课程|代做|报价|价格|还在整理/);
@@ -388,7 +390,7 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
   assert.match(block(html, ".positioning"), /font-family:\s*var\(--font-serif\)/);
   assert.match(block(html, ".positioning"), /font-weight:\s*400/);
   assert.match(block(html, ".positioning"), /color:\s*var\(--text\)/);
-  assert.match(html, /\.who-name\s*\{[^}]*font-size:\s*clamp\(2\.75rem,\s*7\.2vw,\s*5rem\)/);
+  assert.match(html, /\.who-name\s*\{[^}]*font-size:\s*clamp\(3\.5rem,\s*8vw,\s*6\.5rem\)/);
   assert.match(html, /\.positioning\s*\{[^}]*font-size:\s*clamp\(1\.2rem,\s*2\.6vw,\s*1\.75rem\)/);
   assert.match(block(html, ".placeholder-box"), /background:\s*var\(--bg-raised\)/);
   assert.match(block(html, ".placeholder-box"), /color:\s*var\(--text-muted\)/);
@@ -404,7 +406,9 @@ test("配色、不透明页眉、字重和本地字体按提升原型锁定", ()
   assert.match(html, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*transition:\s*none\s*!important/);
   assert.match(html, /\.hero\s*\{[^}]*min-height:\s*calc\(100dvh\s*-\s*var\(--header-h\)\)/);
   assert.doesNotMatch(html, /--review-offset|900\.6px|844\.6px/);
-  assert.doesNotMatch(html, /#F7F4EF|#FFFFFF|#161513|linear-gradient|radial-gradient|box-shadow|font-weight:\s*500/i);
+  assert.doesNotMatch(html, /#F7F4EF|#FFFFFF|#161513|linear-gradient|box-shadow|font-weight:\s*500/i);
+  assert.match(html, /radial-gradient\([^)]*rgba\(\s*225\s*,\s*190\s*,\s*74/);
+  assert.doesNotMatch(html, /OpenClaw|GITHUB STARS|JetBrains|Space Grotesk|lobster|#22d3ee|#fb7185|#ff5c1c/i);
   assert.doesNotMatch(html, /唐卡|tangka\.online/i);
   assert.equal(html.match(/<script\b[^>]*\bsrc=/g), null);
 
@@ -446,10 +450,61 @@ test("字体文件、许可证和站标整包在仓库里", () => {
 
 test("页面没有假数字、口号、登录或站内生成", () => {
   const { html, document } = loadPage();
-  const visible = visibleText(document).replace(/3298168761/g, "");
+  const visible = visibleText(document).replace(/3298168761/g, "").replace(/0[1-6]/g, "");
   assert.doesNotMatch(visible, /\d/);
   assert.doesNotMatch(visible, /粉丝|收入|爆款|涨粉|口碑|搜索量|订阅|登录|注册|OpenAI|Google|ChatGPT|官方/);
   assert.doesNotMatch(html, /生成视频|付费|额度|仪表盘|弹窗/);
+});
+
+test("首屏左文右窗，其他屏和页脚用同一套左右节奏", () => {
+  const { html, document } = loadPage();
+  assert.equal(document.querySelector(".header-prompt").textContent.trim(), "$");
+  assert.equal(document.querySelector(".brand").contains(document.querySelector(".header-prompt")), false);
+
+  const split = document.querySelector("#top > .split");
+  assert.ok(split);
+  assert.equal(split.children.length, 2);
+  assert.equal(split.children[0].querySelector("h1").textContent.trim(), "尹翔宇");
+  assert.equal(split.children[0].querySelector(".path-label").textContent.trim(), "$");
+  assert.equal(split.children[0].querySelectorAll(".hero-actions a").length, 2);
+  const index = [...split.children[1].querySelectorAll("a")].map((link) => [
+    link.textContent.trim(),
+    link.getAttribute("href"),
+  ]);
+  assert.deepEqual(index, [
+    ["作品", "#works"],
+    ["关于", "#about"],
+    ["能提供什么", "#offer"],
+    ["联系与关注", "#contact"],
+  ]);
+  assert.equal(split.children[1].querySelector("pre, code"), null);
+  assert.doesNotMatch(split.children[1].textContent, /\d|OpenClaw|GITHUB|STARS|粉丝|万/);
+  assert.match(block(html, ".hero .split"), /grid-template-columns:\s*minmax\(16rem,\s*0\.85fr\)\s+minmax\(0,\s*1\.15fr\)/);
+  assert.match(html, /@media\s*\(\s*max-width:\s*47\.99rem\s*\)[\s\S]*?\.split\s*\{[^}]*grid-template-columns:\s*1fr/);
+  assert.match(block(html, ".path-label"), /font-family:\s*var\(--font-sans\)/);
+
+  const paths = [
+    ["works", "~/作品"],
+    ["about", "~/关于"],
+    ["offer", "~/能提供什么"],
+    ["contact", "~/联系与关注"],
+  ];
+  for (const [id, path] of paths) {
+    const row = document.querySelector(`#${id} > .split`);
+    assert.ok(row, `${id} 应该左右分栏`);
+    assert.equal(row.children.length, 2);
+    assert.equal(row.children[0].querySelector(".path-label").textContent.trim(), path);
+    assert.ok(row.children[0].querySelector("h2"));
+  }
+  assert.ok(document.querySelector("#works > .split .placeholder-box"));
+  assert.ok(document.querySelector("#about > .split .placeholder-box"));
+  assert.ok(document.querySelector("#offer > .split .service-list"));
+  assert.ok(document.querySelector("#contact > .split .dual"));
+  assert.match(block(html, ".site-footer-inner"), /grid-template-columns:\s*1fr\s+1fr/);
+  const footer = document.querySelector(".site-footer-inner");
+  assert.equal(footer.children.length, 2);
+  assert.equal(footer.children[0].querySelector(".footer-name").textContent.trim(), "尹翔宇");
+  assert.equal(footer.children[1].classList.contains("footer-note"), true);
 });
 
 test("架构说明写明本地字体、已填内容、仍占位的部分，以及没有上线", () => {

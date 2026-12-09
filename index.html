@@ -76,6 +76,17 @@
       min-height: 100vh;
       font-synthesis: none;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 42% at 86% 0%, rgba(225, 190, 74, 0.10), transparent 58%),
+        radial-gradient(ellipse 40% 34% at 0% 100%, rgba(225, 190, 74, 0.06), transparent 52%);
+    }
+    main { position: relative; z-index: 1; }
     body.menu-open { overflow: hidden; }
 
     a {
@@ -131,6 +142,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+    }
+    .header-mark {
+      position: relative;
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .header-prompt {
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.875rem;
     }
     .brand {
       position: relative;
@@ -223,12 +247,13 @@
         border-left-color: var(--gold);
       }
       .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .term-window { min-height: 0; }
     }
 
     main { display: block; }
 
     .section {
-      max-width: var(--content);
+      max-width: var(--page);
       margin: 0 auto;
       padding: 3.25rem 1.25rem;
       scroll-margin-top: calc(var(--header-h) + 0.75rem);
@@ -244,13 +269,73 @@
       display: flex;
       align-items: center;
     }
-    .hero-inner { max-width: var(--content); margin: 0 auto; width: 100%; }
+    .split {
+      display: grid;
+      width: 100%;
+      align-items: start;
+      gap: 1.5rem 3rem;
+      grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.28fr);
+    }
+    .hero .split {
+      display: grid;
+      width: 100%;
+      grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: 2rem 3.5rem;
+    }
+    @media (max-width: 47.99rem) {
+      .split,
+      .hero .split { grid-template-columns: 1fr; }
+    }
+    .path-label {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .term-window {
+      border: 1px solid var(--gold);
+      background: var(--bg-deep);
+    }
+    .term-chrome {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      min-height: 2.4rem;
+      padding: 0.55rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .term-chrome span {
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+    }
+    .term-index a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+    .term-index a:first-child { border-top: 0; }
+    .term-index a::before {
+      content: ">";
+      color: var(--gold);
+      margin-right: 0.75rem;
+    }
 
     .who-name {
       margin: 0 0 1.1rem;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: clamp(2.75rem, 7.2vw, 5rem);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
       line-height: 1.12;
       letter-spacing: 0.02em;
       color: var(--gold);
@@ -373,8 +458,8 @@
       padding: 0;
       background: var(--bg-deep);
     }
-    .section-offer-inner {
-      max-width: var(--content);
+    .section-offer .split {
+      max-width: var(--page);
       margin: 0 auto;
       padding: 4.75rem 1.25rem 5rem;
     }
@@ -392,6 +477,9 @@
       padding: 0;
     }
     .service-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
       font-family: var(--font-serif);
       font-weight: 400;
       font-size: clamp(1.125rem, 2.2vw, 1.375rem);
@@ -400,6 +488,14 @@
       color: var(--text);
       padding: 0.95rem 0;
       border-top: 1px solid var(--line);
+    }
+    .service-idx {
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      min-width: 2rem;
     }
     .service-list li:last-child { border-bottom: 1px solid var(--line); }
 
@@ -500,13 +596,19 @@
     }
 
     .site-footer {
+      position: relative;
+      z-index: 1;
       border-top: 1px solid var(--line);
       background: var(--bg-deep);
       padding: 2.75rem 1.25rem 3.25rem;
     }
     .site-footer-inner {
-      max-width: var(--content);
+      max-width: var(--page);
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 3rem;
+      align-items: end;
     }
     .footer-entries {
       display: flex;
@@ -538,6 +640,9 @@
       color: var(--text-muted);
       font-size: 0.875rem;
     }
+    @media (max-width: 47.99rem) {
+      .site-footer-inner { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -545,7 +650,10 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="#top">尹翔宇</a>
+      <div class="header-mark">
+        <span class="header-prompt" aria-hidden="true">$</span>
+        <a class="brand" href="#top">尹翔宇</a>
+      </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开菜单">菜单</button>
       <nav class="primary" id="primary-nav" aria-label="页面栏目">
         <a href="#works">作品</a>
@@ -558,50 +666,81 @@
 
   <main id="main" tabindex="-1">
     <section class="hero section" id="top">
-      <div class="hero-inner">
-        <h1 class="who-name">尹翔宇</h1>
-        <p class="positioning">用ai做杠杆，<span class="pos-line">创造适合自己的产品，</span></p>
-        <div class="hero-actions">
-          <a class="btn-equal" href="#works">看作品</a>
-          <a class="btn-equal" href="#contact">联系与关注</a>
+      <div class="split">
+        <div class="split-lead">
+          <p class="path-label">$</p>
+          <h1 class="who-name">尹翔宇</h1>
+          <p class="positioning">用ai做杠杆，<span class="pos-line">创造适合自己的产品，</span></p>
+          <div class="hero-actions">
+            <a class="btn-equal" href="#works">看作品</a>
+            <a class="btn-equal" href="#contact">联系与关注</a>
+          </div>
         </div>
+        <aside class="term-window" aria-label="栏目">
+          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <nav class="term-index" aria-label="页面索引">
+            <a href="#works">作品</a>
+            <a href="#about">关于</a>
+            <a href="#offer">能提供什么</a>
+            <a href="#contact">联系与关注</a>
+          </nav>
+        </aside>
       </div>
     </section>
 
     <section class="section" id="works">
-      <h2>作品或案例</h2>
-      <div class="placeholder-box works-placeholder">
-        <div class="image-slot">图片还没放上来</div>
-        <span class="placeholder-tag">占位</span>
-        <p>作品还在整理，稍后会放在这里。</p>
-        <p>如果之后放入自制视频，也会出现在这里。</p>
+      <div class="split">
+        <div class="split-lead">
+          <p class="path-label">~/作品</p>
+          <h2>作品或案例</h2>
+        </div>
+        <div class="placeholder-box works-placeholder term-window">
+          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="image-slot">图片还没放上来</div>
+          <span class="placeholder-tag">占位</span>
+          <p>作品还在整理，稍后会放在这里。</p>
+          <p>如果之后放入自制视频，也会出现在这里。</p>
+        </div>
       </div>
     </section>
 
     <section class="section" id="about">
-      <h2>关于</h2>
-      <div class="placeholder-box about-placeholder">
-        <span class="placeholder-tag">占位</span>
-        <p>关于还在写，这里先留位置。</p>
+      <div class="split">
+        <div class="split-lead">
+          <p class="path-label">~/关于</p>
+          <h2>关于</h2>
+        </div>
+        <div class="placeholder-box about-placeholder term-window">
+          <div class="term-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="placeholder-tag">占位</span>
+          <p>关于还在写，这里先留位置。</p>
+        </div>
       </div>
     </section>
 
     <section class="section section-offer" id="offer">
-      <div class="section-offer-inner">
-        <h2>能提供什么</h2>
+      <div class="split">
+        <div class="split-lead">
+          <p class="path-label">~/能提供什么</p>
+          <h2>能提供什么</h2>
+        </div>
         <ul class="service-list">
-          <li>网站开发</li>
-          <li>ai自动剪辑部署</li>
-          <li>ai生成动画</li>
-          <li>ai自动剪辑口播视频</li>
-          <li>多agent运营账户</li>
-          <li>多agent工作流搭建</li>
+          <li><span class="service-idx">01</span><span class="service-name">网站开发</span></li>
+          <li><span class="service-idx">02</span><span class="service-name">ai自动剪辑部署</span></li>
+          <li><span class="service-idx">03</span><span class="service-name">ai生成动画</span></li>
+          <li><span class="service-idx">04</span><span class="service-name">ai自动剪辑口播视频</span></li>
+          <li><span class="service-idx">05</span><span class="service-name">多agent运营账户</span></li>
+          <li><span class="service-idx">06</span><span class="service-name">多agent工作流搭建</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section" id="contact">
-      <h2>联系与关注</h2>
+      <div class="split">
+        <div class="split-lead">
+          <p class="path-label">~/联系与关注</p>
+          <h2>联系与关注</h2>
+        </div>
       <div class="dual">
         <div class="entry entry-filled">
           <h3>留下联系方式</h3>
@@ -635,15 +774,19 @@
           </ul>
         </div>
       </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p class="footer-name">尹翔宇</p>
-      <div class="footer-entries">
-        <a href="#contact">留下联系方式</a>
-        <a href="#contact">去关注账号</a>
+      <div class="footer-lead">
+        <p class="path-label">~/</p>
+        <p class="footer-name">尹翔宇</p>
+        <div class="footer-entries">
+          <a href="#contact">留下联系方式</a>
+          <a href="#contact">去关注账号</a>
+        </div>
       </div>
       <p class="footer-note">这是预览，对外网址暂无，品牌域名还没指过来。</p>
     </div>
