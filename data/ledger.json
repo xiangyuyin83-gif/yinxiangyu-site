@@ -1,0 +1,14 @@
+{
+  "ledgerIntro": {
+    "kicker": "LEDGER",
+    "titleZh": "全部项目台账",
+    "titleEn": "Full project ledger",
+    "subtitleZh": "商业与研究分栏；编号、状态、起止、投入天数等字段已就绪。条目正文请以后自行填写。",
+    "subtitleEn": "Business and research sections ready. Fill row content later.",
+    "updatedNoteZh": "当前无条目。",
+    "updatedNoteEn": "No rows yet."
+  },
+  "ledgerColumns": ["序号", "项目名称", "项目定位", "最后更新"],
+  "ledgerColumnsEn": ["#", "Name", "Pitch", "Updated"],
+  "ledgerRows": []
+}

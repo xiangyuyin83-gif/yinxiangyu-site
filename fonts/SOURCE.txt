@@ -1,0 +1,44 @@
+本地自托管字体说明
+==================
+
+本目录字体是对下列开源字体的合法子集（仅保留本原型用到的汉字、拉丁字母、数字与标点），
+便于离线打开、并控制体积。许可为 SIL Open Font License 1.1，全文见同目录 LICENSE.txt。
+
+因子集属于 OFL 所称的 Modified Version，本地 @font-face 家族名未使用保留字体名
+（Reserved Font Name）「Source」或「Noto」，改为：
+
+  - Yin Song  （宋体；人名、理念、区块标题、服务清单）
+  - Yin Hei   （黑体；导航、按钮、正文与页脚）
+
+字重文件（均能按 CSS 中的 font-weight 对上，未指定不存在的 500）：
+
+  - yin-song-regular.woff2  对应 font-weight: 400
+  - yin-song-bold.woff2     对应 font-weight: 700
+  - yin-hei-regular.woff2   对应 font-weight: 400
+  - yin-hei-bold.woff2      对应 font-weight: 700
+
+来源与版本
+----------
+
+宋体子集自：Noto Serif CJK SC，Version 2.003
+  文件：/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
+        /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc
+  Debian 包：fonts-noto-cjk 1:20240730+repack1-1
+  上游仓库：https://github.com/notofonts/noto-cjk
+  设计同源：Source Han Serif（思源宋体），Adobe
+            https://github.com/adobe-fonts/source-han-serif
+            发行版 2.003；许可见 LICENSE.txt（Copyright 2017-2022 Adobe，
+            Reserved Font Name 'Source'）
+
+黑体子集自：Noto Sans CJK SC，Version 2.004
+  文件：/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+        /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
+  同上 Debian 包与 Noto CJK 仓库
+  设计同源：Source Han Sans（思源黑体），Adobe
+            https://github.com/adobe-fonts/source-han-sans
+            发行版 2.004；许可同样为 SIL OFL 1.1，Reserved Font Name 'Source'
+
+未从 Google Fonts CDN 或其他需翻墙的外链加载字体。打开本原型不依赖网络。
+
+子集覆盖本原型全部中英文案与标点（含理念句、六项服务原文、微信与邮箱、
+评审栏、加载/失败人话、跳过链接等）。若日后增加新汉字，需重新子集。

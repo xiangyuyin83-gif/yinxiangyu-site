@@ -1,0 +1,15 @@
+{
+  "name": "yinxiangyu-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "尹翔宇个人获客站第一版。预览，对外网址暂无，品牌域名还没指过来。",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

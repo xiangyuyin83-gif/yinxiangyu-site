@@ -1,0 +1,53 @@
+{
+  "intro": {
+    "kicker": "创业科技树",
+    "titleZh": "像贪吃蛇一样，蜿蜒推进直到「赚到钱」",
+    "titleEn": "Wind forward, step by step, until it earns",
+    "visionZh": "愿景 · 让天下没有难做的创业",
+    "visionEn": "Vision",
+    "subtitleZh": "每一步都要把条目逐条填上有效内容才能完成；完成即锁定、不可撤销。未解锁的阶段只会显示小预览，不泄露内容。「想法」阶段写猜测没关系，到「验证需求」才要求真金白银的证据。",
+    "subtitleEn": "Each stage is filled item by item. Progress stays in this browser."
+  },
+  "stages": [
+    {
+      "id": "idea",
+      "no": "01",
+      "titleZh": "想法",
+      "titleEn": "Idea",
+      "descZh": "这一阶段填的就是「猜测」，没关系——先把它们写下来，后面「验证需求」会逐条换成真金白银的证据。",
+      "descEn": "This stage records guesses."
+    },
+    {
+      "id": "validate",
+      "no": "02",
+      "titleZh": "验证需求",
+      "titleEn": "Validate",
+      "descZh": "从这开始动真格：真实付费 / 定金才算证据，点赞、口嗨、免费注册一律不算；验证不过就止损换方向。",
+      "descEn": "Only real payment or deposit counts as evidence."
+    },
+    {
+      "id": "mvp",
+      "no": "03",
+      "titleZh": "极简 MVP",
+      "titleEn": "MVP",
+      "descZh": "把真实情况写下来；还没验证的部分，在进入下一步之前尽量换成证据。",
+      "descEn": "Write down the real situation before moving on."
+    },
+    {
+      "id": "acquire",
+      "no": "04",
+      "titleZh": "获客收费",
+      "titleEn": "Acquire & charge",
+      "descZh": "把真实情况写下来；还没验证的部分，在进入下一步之前尽量换成证据。",
+      "descEn": "Write down the real situation before moving on."
+    },
+    {
+      "id": "earn",
+      "no": "05",
+      "titleZh": "稳定赚钱",
+      "titleEn": "Steady revenue",
+      "descZh": "进度按项目保存在本浏览器。阶段完成即锁定，想重走当前项目，可以重置进度。",
+      "descEn": "Progress is saved in this browser."
+    }
+  ]
+}

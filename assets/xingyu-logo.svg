@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="xingyu-logo-title">
+  <title id="xingyu-logo-title">星宇 Xingyu</title>
+  <!-- 底：深蓝圆角方块 -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#0a1628" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- 宇：上方一道弧形屋宇，两端收成短柱 -->
+  <path d="M13 27 C17 14.5 47 14.5 51 27" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M13 27 L13 31.5 M51 27 L51 31.5" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- 星：屋宇之下的四芒星 -->
+  <path d="M32 24.5 C33.4 33.2 36.3 36.1 45 37.5 C36.3 38.9 33.4 41.8 32 50.5 C30.6 41.8 27.7 38.9 19 37.5 C27.7 36.1 30.6 33.2 32 24.5 Z" fill="#fbbf24"/>
+  <!-- 伴星：右上与左下两颗小圆点，表示星空 -->
+  <circle cx="45.5" cy="28.5" r="1.9" fill="#fcd34d"/>
+  <circle cx="18.5" cy="46.5" r="1.5" fill="#fcd34d" fill-opacity="0.8"/>
+</svg>

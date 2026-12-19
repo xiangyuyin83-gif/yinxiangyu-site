@@ -1,0 +1,14 @@
+{
+  "ledgerIntro": {
+    "kicker": "RESEARCH LEDGER",
+    "titleZh": "研究项目台账",
+    "titleEn": "Research ledger",
+    "subtitleZh": "字段含 segments；条目正文以后填写。",
+    "subtitleEn": "Includes segments field; fill later.",
+    "updatedNoteZh": "当前无条目。",
+    "updatedNoteEn": "No rows yet."
+  },
+  "ledgerColumns": ["序号", "项目名称", "项目定位", "最后更新"],
+  "ledgerColumnsEn": ["#", "Name", "Pitch", "Updated"],
+  "ledgerRows": []
+}
