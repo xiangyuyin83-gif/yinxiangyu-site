@@ -1,0 +1,107 @@
+{
+  "intro": {
+    "kicker": "互联网入口",
+    "titleZh": "互联网入口 · 世界地图",
+    "titleEn": "Internet gateways · World map",
+    "subtitleZh": "把全世界主要国家/地区的互联网入口摊开：有哪些平台、谁在用、体量多大、能用来干嘛。搞懂这些入口的用处是——你要找某些人的时候，就知道去哪里找了。",
+    "subtitleEn": "Internet gateways across major countries and regions.",
+    "icon": "🧭",
+    "howTitleZh": "怎么用这张表 · 平台用法方法论",
+    "howTitleEn": "How to use this table",
+    "badges": [
+      {
+        "zh": "📅 更新于 · 待补",
+        "en": "📅 Updated · pending"
+      },
+      {
+        "zh": "☝ 仅供参考 · 请以实际数据为准",
+        "en": "☝ For reference only · check the actual data"
+      }
+    ],
+    "howLeadZh": "拿任何一个平台，别光看「它是什么」，先问自己这 4 件事——会套这套，你就能在任何入口找到机会：",
+    "howLeadEn": "拿任何一个平台，别光看「它是什么」，先问自己这 4 件事——会套这套，你就能在任何入口找到机会：",
+    "howFootZh": "表里每行的「能用来干嘛」是这个平台特有的抓手；没写的就是通用动作，按上面四问自己套。",
+    "howFootEn": "表里每行的「能用来干嘛」是这个平台特有的抓手；没写的就是通用动作，按上面四问自己套。",
+    "switchLabelZh": "切换国家",
+    "switchLabelEn": "Switch country"
+  },
+  "countries": [],
+  "howTo": [
+    {
+      "titleZh": "👥 找人",
+      "titleEn": "👥 Find people",
+      "descZh": "目标人群在这吗？怎么进群 / 用什么关键词把他们挖出来？（群组、博主、标签、话题池）",
+      "descEn": "目标人群在这吗？怎么进群 / 用什么关键词把他们挖出来？（群组、博主、标签、话题池）"
+    },
+    {
+      "titleZh": "🔍 调研",
+      "titleEn": "🔍 Research",
+      "descZh": "用户在搜什么、吐槽什么？看书热榜 / 评论区 / 差评 / 排行，反推真实需求和痛点。",
+      "descEn": "用户在搜什么、吐槽什么？看书热榜 / 评论区 / 差评 / 排行，反推真实需求和痛点。"
+    },
+    {
+      "titleZh": "📣 获客 / 卖货",
+      "titleEn": "📣 Acquire / sell",
+      "descZh": "我能不能在这开号 / 开店 / 发内容？怎么把人往微信、私域、或店铺引流成交。",
+      "descEn": "我能不能在这开号 / 开店 / 发内容？怎么把人往微信、私域、或店铺引流成交。"
+    },
+    {
+      "titleZh": "💰 接单 / 变现",
+      "titleEn": "💰 Take jobs / monetize",
+      "descZh": "有没有人在这发需求？我能不能接单、做代运营、靠内容 / 订阅 / 广告收钱？",
+      "descEn": "有没有人在这发需求？我能不能接单、做代运营、靠内容 / 订阅 / 广告收钱？"
+    }
+  ],
+  "categories": [
+    {
+      "id": "overview",
+      "nameZh": "总览",
+      "nameEn": "Overview"
+    },
+    {
+      "id": "cn",
+      "nameZh": "中国",
+      "nameEn": "China"
+    },
+    {
+      "id": "us",
+      "nameZh": "美国",
+      "nameEn": "United States"
+    },
+    {
+      "id": "jp",
+      "nameZh": "日本",
+      "nameEn": "Japan"
+    },
+    {
+      "id": "kr",
+      "nameZh": "韩国",
+      "nameEn": "Korea"
+    },
+    {
+      "id": "sea",
+      "nameZh": "印度+东南亚",
+      "nameEn": "India + SEA"
+    },
+    {
+      "id": "mena",
+      "nameZh": "中东+澳新+非洲",
+      "nameEn": "MENA + ANZ + Africa"
+    },
+    {
+      "id": "eu",
+      "nameZh": "欧洲",
+      "nameEn": "Europe"
+    },
+    {
+      "id": "latam",
+      "nameZh": "拉美",
+      "nameEn": "LatAm"
+    },
+    {
+      "id": "cis",
+      "nameZh": "俄罗斯/独联体",
+      "nameEn": "Russia / CIS"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "blogCategories": {
+    "money": { "name": "赚钱", "nameEn": "Money", "color": "gold" },
+    "bizmodel": { "name": "商业模式", "nameEn": "Business model", "color": "blue" },
+    "trust": { "name": "信任与成交", "nameEn": "Trust", "color": "emerald" },
+    "validate": { "name": "需求与验证", "nameEn": "Validation", "color": "purple" },
+    "mind": { "name": "认知与决策", "nameEn": "Mind", "color": "orange" },
+    "tech-society": { "name": "技术与社会", "nameEn": "Tech & society", "color": "slate" },
+    "journal": { "name": "随笔/记录", "nameEn": "Journal", "color": "rose" }
+  },
+  "movedToUnfinished": [],
+  "posts": []
+}

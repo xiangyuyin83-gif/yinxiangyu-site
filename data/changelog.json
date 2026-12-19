@@ -1,0 +1,10 @@
+{
+  "intro": {
+    "kicker": "UPDATE LOG",
+    "titleZh": "更新日志",
+    "titleEn": "Update Log",
+    "subtitleZh": "每天一条：哪天加了什么、什么时候改的，一句话说完，剩下的点进去看那条本身。没做完的、改错了的，一样记。",
+    "subtitleEn": "One line per day: what went in and when."
+  },
+  "entries": []
+}

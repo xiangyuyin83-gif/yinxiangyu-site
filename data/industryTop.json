@@ -1,0 +1,142 @@
+{
+  "intro": {
+    "kicker": "每个行业的顶尖公司",
+    "titleZh": "行业顶流",
+    "titleEn": "Industry top players",
+    "subtitleZh": "把每个行业的顶尖公司摊开：它是谁、靠什么赚钱、规模多大、特别在哪。听到任何一个公司名字，你知道它是干什么的；看到任何一个行业，你知道该盯谁。",
+    "subtitleEn": "Leading companies in each industry.",
+    "icon": "🏆",
+    "howTitleZh": "怎么用这张表 · 行业认知方法论",
+    "howTitleEn": "How to use this table",
+    "badges": [
+      {
+        "zh": "📅 更新于 · 待补",
+        "en": "📅 Updated · pending"
+      },
+      {
+        "zh": "☝ 仅供参考 · 请以实际数据为准",
+        "en": "☝ For reference only · check the actual data"
+      }
+    ],
+    "howLeadZh": "拿任何一家公司，别光看「它是什么」，先问自己这 4 件事——会套这套，你看任何行业都能快速找到自己的位置：",
+    "howLeadEn": "拿任何一家公司，别光看「它是什么」，先问自己这 4 件事——会套这套，你看任何行业都能快速找到自己的位置：",
+    "howFootZh": "表里每行的「业务特点」是这家公司特有的抓手；没写的就是行业通用动作，按上面四问自己套。",
+    "howFootEn": "表里每行的「业务特点」是这家公司特有的抓手；没写的就是行业通用动作，按上面四问自己套。",
+    "switchLabelZh": "切换行业",
+    "switchLabelEn": "Switch industry"
+  },
+  "industries": [],
+  "howTo": [
+    {
+      "titleZh": "🏭 靠什么赚钱",
+      "titleEn": "🏭 How it earns",
+      "descZh": "卖什么、向谁收钱、利润率在哪——同样的收入，赚钱效率能差十倍。",
+      "descEn": "卖什么、向谁收钱、利润率在哪——同样的收入，赚钱效率能差十倍。"
+    },
+    {
+      "titleZh": "👑 卡住了什么",
+      "titleEn": "👑 What it holds",
+      "descZh": "技术、牌照、渠道、品牌、规模、数据——头部的位置到底建在什么上面，决定它多难被撼动。",
+      "descEn": "技术、牌照、渠道、品牌、规模、数据——头部的位置到底建在什么上面，决定它多难被撼动。"
+    },
+    {
+      "titleZh": "🧩 和你什么关系",
+      "titleEn": "🧩 Relation to you",
+      "descZh": "是客户、是对手、是渠道、是供应链，还是将来要融入的生态？",
+      "descEn": "是客户、是对手、是渠道、是供应链，还是将来要融入的生态？"
+    },
+    {
+      "titleZh": "💡 缝隙在哪",
+      "titleEn": "💡 Where the gaps are",
+      "descZh": "大公司不做什么、顾不上什么、看不上什么——那才是你的机会。",
+      "descEn": "大公司不做什么、顾不上什么、看不上什么——那才是你的机会。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "overview",
+      "nameZh": "总览",
+      "nameEn": "Overview"
+    },
+    {
+      "id": "consulting",
+      "nameZh": "咨询与专业服务",
+      "nameEn": "Consulting"
+    },
+    {
+      "id": "software",
+      "nameZh": "软件与云服务",
+      "nameEn": "Software & cloud"
+    },
+    {
+      "id": "semi",
+      "nameZh": "半导体与芯片",
+      "nameEn": "Semiconductors"
+    },
+    {
+      "id": "ai",
+      "nameZh": "人工智能",
+      "nameEn": "AI"
+    },
+    {
+      "id": "internet",
+      "nameZh": "互联网平台",
+      "nameEn": "Internet platforms"
+    },
+    {
+      "id": "hardware",
+      "nameZh": "消费电子与智能硬件",
+      "nameEn": "Consumer hardware"
+    },
+    {
+      "id": "auto",
+      "nameZh": "汽车",
+      "nameEn": "Automotive"
+    },
+    {
+      "id": "industrial",
+      "nameZh": "工业制造与自动化",
+      "nameEn": "Industrial manufacturing"
+    },
+    {
+      "id": "finance",
+      "nameZh": "金融与投资",
+      "nameEn": "Finance & investment"
+    },
+    {
+      "id": "pharma",
+      "nameZh": "医药与生物科技",
+      "nameEn": "Pharma & biotech"
+    },
+    {
+      "id": "energy",
+      "nameZh": "能源与化工",
+      "nameEn": "Energy & chemicals"
+    },
+    {
+      "id": "retail",
+      "nameZh": "零售与消费品",
+      "nameEn": "Retail & consumer goods"
+    },
+    {
+      "id": "logistics",
+      "nameZh": "物流与供应链",
+      "nameEn": "Logistics & supply chain"
+    },
+    {
+      "id": "telecom",
+      "nameZh": "电信运营商",
+      "nameEn": "Telecom carriers"
+    },
+    {
+      "id": "media",
+      "nameZh": "媒体与娱乐",
+      "nameEn": "Media & entertainment"
+    },
+    {
+      "id": "security",
+      "nameZh": "网络安全",
+      "nameEn": "Cybersecurity"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "hero": {
+    "titleLeadZh": "我在用 AI 把想法变成现实",
+    "titleLeadEn": "I'm building a company solo, with AI",
+    "titleHighlightZh": "全部公开，无论成败",
+    "titleHighlightEn": "and publishing every step — including the failures",
+    "subtitleZh": "一个人从西安起步，用 AI 不断尝试的真实记录",
+    "subtitleEn": "A real record of one person starting out in Xi'an, figuring it out with AI step by step.",
+    "ctaZh": "看看我的项目",
+    "ctaEn": "See my projects",
+    "ctaPath": "#/projects",
+    "noteZh": "一共 {n} 个项目，数字实时来自台账",
+    "noteEn": "Total {n} projects · counts from the ledger"
+  },
+  "statHints": {
+    "businessZh": "商业项目",
+    "businessEn": "Business projects",
+    "businessDescZh": "试过和想试的",
+    "businessDescEn": "Tried, and ones I want to try",
+    "researchZh": "研究项目",
+    "researchEn": "Research projects",
+    "researchDescZh": "想验证的问题",
+    "researchDescEn": "Questions I want to test",
+    "notStartedZh": "待开始",
+    "notStartedEn": "Not started",
+    "notStartedDescZh": "想做还没做的，也公开",
+    "notStartedDescEn": "Want to build, haven't yet",
+    "sealedZh": "已封存",
+    "sealedEn": "Sealed",
+    "sealedDescZh": "停掉和收尾的都留着",
+    "sealedDescEn": "Stopped or wrapped up, all kept"
+  },
+  "mission": {
+    "labelZh": "全部公开 · 结束后更新 · 失败也存档",
+    "labelEn": "ALL PUBLIC · UPDATED WHEN A PROJECT ENDS · FAILURES ARCHIVED",
+    "titleZh": "这是我的全部家当",
+    "titleEn": "Everything I've got, in one place",
+    "descZh": "我在研究什么、做过什么、用什么方法——所有的东西都在这里，我自己在用，顺便公开给你作参考。数据说话，不吹不藏。",
+    "descEn": "What I'm researching, what I've built, how I work — it's all here. I use it myself, and I'm sharing it as a reference."
+  },
+  "steps": [
+    {
+      "labelZh": "01 看研究",
+      "labelEn": "01 Research",
+      "path": "#/research-map"
+    },
+    {
+      "labelZh": "02 看项目",
+      "labelEn": "02 Projects",
+      "path": "#/projects"
+    },
+    {
+      "labelZh": "03 看方法",
+      "labelEn": "03 Method",
+      "path": "#/tech-tree"
+    },
+    {
+      "labelZh": "04 想找我？",
+      "labelEn": "04 Reach out?",
+      "path": "#/about?contact=1"
+    }
+  ],
+  "showcase": [
+    {
+      "stepZh": "研究",
+      "stepEn": "Research",
+      "whenZh": "我在研究什么",
+      "whenEn": "What I'm researching",
+      "titleZh": "商业研究 · 文章与研究点",
+      "titleEn": "Business Research · Articles & study notes",
+      "descZh": "我自己整理研究的商业思考与分析：赚钱逻辑、商业模式、信任与成交这些方向。想到哪写到哪，分类也一直在调。",
+      "descEn": "Business thinking and analysis: how money gets made, business models, trust and closing deals.",
+      "ctaZh": "去看我的研究",
+      "ctaEn": "See my research",
+      "path": "#/research-map"
+    },
+    {
+      "stepZh": "项目",
+      "stepEn": "Projects",
+      "whenZh": "我做过什么",
+      "whenEn": "What I've built",
+      "titleZh": "项目公开 · 台账 + 复盘",
+      "titleEn": "Public Projects · Ledger + post-mortems",
+      "descZh": "正在做的看实时台账，做死的看封存档案（假设→动作→数据→死因→法则）。全部公开，数据说话。",
+      "descEn": "Live projects show a real-time ledger; dead ones show a sealed archive. All public.",
+      "ctaZh": "去看项目",
+      "ctaEn": "See the projects",
+      "path": "#/projects"
+    },
+    {
+      "stepZh": "方法",
+      "stepEn": "Method",
+      "whenZh": "我用的方法",
+      "whenEn": "The method I use",
+      "titleZh": "创业科技树 · 免费工具",
+      "titleEn": "Startup Tech Tree · Free tool",
+      "descZh": "验证需求 → 极简 MVP → 获客收费 → 稳定赚钱：我自己在走的路线，免费开放给你。",
+      "descEn": "Validate demand → minimal MVP → acquire users and charge → earn steadily.",
+      "ctaZh": "去看方法",
+      "ctaEn": "See the method",
+      "path": "#/tech-tree"
+    },
+    {
+      "stepZh": "找我",
+      "stepEn": "Contact",
+      "whenZh": "看完这些之后",
+      "whenEn": "After you've looked around",
+      "titleZh": "想打个招呼？",
+      "titleEn": "Want to say hi?",
+      "descZh": "联系方式还没填写。",
+      "descEn": "Contact details not filled yet.",
+      "ctaZh": "去看联系区",
+      "ctaEn": "See contact",
+      "path": "#/about?contact=1"
+    }
+  ],
+  "questions": {
+    "labelZh": "我想问 · 三个真问题",
+    "labelEn": "THREE QUESTIONS",
+    "titleZh": "我想问的三个问题",
+    "titleEn": "Three questions I'm asking",
+    "descZh": "想问的是亲手操盘、用 AI 在传统生意里拿到过大结果的人。三个方向各问一件事，你答得上一个就够。",
+    "descEn": "For people who ran the thing themselves and got real results using AI in a traditional business.",
+    "items": [
+      {
+        "labelZh": "判断的边界",
+        "labelEn": "Where you draw the line",
+        "qZh": "哪一块生意，你坚决不交给 AI？",
+        "qEn": "Which part of your business would you never hand to AI?",
+        "aZh": "真跑过的人，往往不是全交给 AI，而是清楚哪条线不能碰。那条线画在哪？",
+        "aEn": "People who've actually run it know which line not to cross."
+      },
+      {
+        "labelZh": "真实的账",
+        "labelEn": "The real numbers",
+        "qZh": "把 AI 真正用进生意，多久回的本？",
+        "qEn": "Once AI is really in the business, how long until it pays back?",
+        "aZh": "包括交过的学费：现在回头看，哪笔钱是完全没必要花的？",
+        "aEn": "Including tuition already paid."
+      },
+      {
+        "labelZh": "放大那一跳",
+        "labelEn": "The jump to scale",
+        "qZh": "你自己试通之后，怎么让别人也真的用起来？",
+        "qEn": "Once you'd proved it worked, how did you get other people to actually use it?",
+        "aZh": "是改流程、改考核，还是换人？这一步我还没过去。",
+        "aEn": "Change the workflow, the incentives, or the people?"
+      }
+    ],
+    "ctaZh": "你要是亲手把 AI 用进过一门生意，我想听你说。",
+    "ctaEn": "If you've put AI into a real business, I'd like to hear from you.",
+    "ctaBtnZh": "去联系区聊聊 →",
+    "ctaBtnEn": "Go to contact →",
+    "ctaPath": "#/about?contact=1"
+  },
+  "contactBlock": {
+    "titleZh": "看完这些，加我认识一下也行",
+    "titleEn": "If you've read this far, say hello",
+    "descZh": "我的研究、方法、项目都在上面了——你看到的每一行都是真的。联系方式还没填写。可以先看看项目，或打开联系区占位。",
+    "descEn": "Research, method and projects are above. Contact details not filled yet.",
+    "badgeZh": "联系方式还没填写。",
+    "badgeEn": "Contact details not filled yet.",
+    "primaryZh": "加我聊聊 →",
+    "primaryEn": "Say hello →",
+    "primaryPath": "#/about?contact=1",
+    "secondaryZh": "再看看项目",
+    "secondaryEn": "See projects again",
+    "secondaryPath": "#/projects"
+  },
+  "articles": {
+    "labelZh": "最新文章",
+    "labelEn": "Latest",
+    "titleZh": "有料的创业内容",
+    "titleEn": "Useful startup writing",
+    "allZh": "全部文章 →",
+    "allEn": "All posts →",
+    "allPath": "#/research-map",
+    "slotCount": 3
+  },
+  "showcaseIcons": [
+    "🧭",
+    "📂",
+    "🌳",
+    "👋"
+  ]
+}

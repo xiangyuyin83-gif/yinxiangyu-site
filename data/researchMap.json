@@ -1,0 +1,189 @@
+{
+  "researchMapIntro": {
+    "kicker": "商业研究",
+    "titleZh": "商业研究",
+    "titleEn": "Business Research",
+    "subtitleZh": "把零散的研究点，收进一张看得清关系的大图。",
+    "subtitleEn": "Gathering scattered research points into one map.",
+    "bodyZh": "这是我现在所有「商业研究点」的分类框架。每个条目都来自我的研究清单，目前只搭好了骨架——标题、序号和信息头，正文等我搜索整理后再逐条填进来。分类会随研究进展随时调整。",
+    "bodyEn": "Category framework only. Bodies are filled later."
+  },
+  "researchCategories": [
+    {
+      "id": "money",
+      "no": "01",
+      "icon": "💰",
+      "title": "赚钱",
+      "titleEn": "Money",
+      "color": "gold",
+      "descZh": "钱从哪来、怎么赚、市场行情长什么样",
+      "descEn": "钱从哪来、怎么赚、市场行情长什么样",
+      "sub": [
+        {
+          "no": "1",
+          "title": "行业与市场",
+          "titleEn": "Industry & market",
+          "items": []
+        },
+        {
+          "no": "2",
+          "title": "赚钱的方式（渠道）",
+          "titleEn": "Channels",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "bizmodel",
+      "no": "02",
+      "icon": "🧩",
+      "title": "商业模式",
+      "titleEn": "Business model",
+      "color": "blue",
+      "descZh": "生意怎么设计：内容、客群、借鉴",
+      "descEn": "生意怎么设计：内容、客群、借鉴",
+      "sub": [
+        {
+          "no": "1",
+          "title": "内容与流量逻辑",
+          "titleEn": "Content & traffic",
+          "items": []
+        },
+        {
+          "no": "2",
+          "title": "客群划分",
+          "titleEn": "Audience segments",
+          "items": []
+        },
+        {
+          "no": "3",
+          "title": "借鉴与模仿",
+          "titleEn": "Learning & copying",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "no": "03",
+      "icon": "🤝",
+      "title": "信任与成交",
+      "titleEn": "Trust & closing",
+      "color": "emerald",
+      "descZh": "让客户信任我，然后成交",
+      "descEn": "让客户信任我，然后成交",
+      "sub": [
+        {
+          "no": "1",
+          "title": "信任的本质",
+          "titleEn": "Nature of trust",
+          "items": []
+        },
+        {
+          "no": "2",
+          "title": "信任的培养",
+          "titleEn": "Building trust",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "no": "04",
+      "icon": "✅",
+      "title": "需求与验证",
+      "titleEn": "Validation",
+      "color": "purple",
+      "descZh": "一个方向 / 一个客户，到底是不是真的",
+      "descEn": "一个方向 / 一个客户，到底是不是真的",
+      "sub": [
+        {
+          "no": "1",
+          "title": "具体方向的验证",
+          "titleEn": "Direction validation",
+          "items": []
+        },
+        {
+          "no": "2",
+          "title": "方法论与竞品",
+          "titleEn": "Methods & competitors",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "no": "05",
+      "icon": "🧠",
+      "title": "认知与决策",
+      "titleEn": "Mind & decisions",
+      "color": "orange",
+      "descZh": "大脑的坑，和怎么绕开",
+      "descEn": "大脑的坑，和怎么绕开",
+      "sub": [
+        {
+          "no": "1",
+          "title": "认知陷阱",
+          "titleEn": "Cognitive traps",
+          "items": []
+        },
+        {
+          "no": "2",
+          "title": "行动障碍",
+          "titleEn": "Action blockers",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "tech-society",
+      "no": "06",
+      "icon": "⚙️",
+      "title": "技术与社会",
+      "titleEn": "Tech & society",
+      "color": "red",
+      "descZh": "技术如何被规则与权力使用",
+      "descEn": "技术如何被规则与权力使用",
+      "sub": [
+        {
+          "no": "1",
+          "title": "技术与规则",
+          "titleEn": "Tech & rules",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "entryCards": [
+    {
+      "path": "#/internet-map",
+      "icon": "🧭",
+      "labelZh": "互联网世界地图",
+      "labelEn": "Internet world map",
+      "titleZh": "互联网入口 · 全世界的人都在哪",
+      "titleEn": "Internet gateways · Where everyone hangs out",
+      "descZh": "全球主要国家、地区所有互联网入口整理。这是链接互联网和人的起点。",
+      "descEn": "A rundown of the main internet gateways across major countries and regions."
+    },
+    {
+      "path": "#/industry-top",
+      "icon": "🏆",
+      "labelZh": "行业顶流",
+      "labelEn": "Industry top players",
+      "titleZh": "行业顶流 · 顶尖公司都在干什么",
+      "titleEn": "Industry Top Players · What the leading companies do",
+      "descZh": "每个行业的头部公司整理：谁是老大、靠什么赚钱、规模多大、特点是什么。认脸之后，听到任何公司名字你都知道它是干什么的。",
+      "descEn": "The leading company of every industry, organized."
+    },
+    {
+      "path": "#/crowdfunding",
+      "icon": "🎪",
+      "labelZh": "众筹平台地图",
+      "labelEn": "Crowdfunding map",
+      "titleZh": "众筹平台地图 · 科技与产品去哪筹钱",
+      "titleEn": "Crowdfunding Map · Where tech and products raise money",
+      "descZh": "全球 65 个科技/产品/创业类众筹平台：谁在哪个国家、收多少费、适合什么样的项目、现在还能不能用。",
+      "descEn": "Crowdfunding platforms for tech, products and startups."
+    }
+  ]
+}

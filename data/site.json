@@ -1,0 +1,116 @@
+{
+  "brand": {
+    "nameZh": "星宇",
+    "nameEn": "Xingyu",
+    "subZh": "Xingyu",
+    "subEn": "Xingyu",
+    "taglineZh": "一个人用 AI 做事的全部记录：研究判断、在跑的项目、做死项目的完整复盘，全部公开不删。数据代替自嗨——你自己判断靠不靠谱。",
+    "taglineEn": "The full record of one person building with AI: research calls, projects in flight, and post-mortems.",
+    "sloganZh": "让 AI 普惠全人类",
+    "sloganEn": "Make AI accessible to everyone"
+  },
+  "nav": [
+    {
+      "key": "home",
+      "path": "#/",
+      "labelZh": "首页",
+      "labelEn": "Home",
+      "end": true
+    },
+    {
+      "key": "firsthand",
+      "path": "#/firsthand",
+      "labelZh": "一线自述",
+      "labelEn": "Firsthand"
+    },
+    {
+      "key": "research",
+      "path": "#/research-map",
+      "labelZh": "商业研究",
+      "labelEn": "Research"
+    },
+    {
+      "key": "projects",
+      "path": "#/projects",
+      "labelZh": "项目公开",
+      "labelEn": "Projects"
+    },
+    {
+      "key": "about",
+      "path": "#/about",
+      "labelZh": "关于我",
+      "labelEn": "About"
+    }
+  ],
+  "empty": {
+    "genericZh": "内容还没填",
+    "genericEn": "Content not filled yet",
+    "detailZh": "详情内容还没填充。",
+    "detailEn": "Detail content not filled yet.",
+    "articleZh": "文章正在整理中，还没发布。",
+    "articleEn": "Article is being prepared; not published yet.",
+    "researchZh": "这个研究点还没填内容。",
+    "researchEn": "This research point has no content yet.",
+    "regionZh": "这个国家/地区的内容还在整理中。",
+    "regionEn": "This region is still being prepared.",
+    "linkZh": "待填写链接",
+    "linkEn": "Link pending",
+    "contactZh": "联系方式还没填写。",
+    "contactEn": "Contact details not filled yet.",
+    "aboutZh": "关于还没写，这里先留位置。",
+    "aboutEn": "About section placeholder.",
+    "attachmentZh": "附件说明还没填充。",
+    "attachmentEn": "Attachment note not filled yet.",
+    "mapZh": "资料内容还在整理中。",
+    "mapEn": "Reference material still being prepared.",
+    "consultZh": "咨询说明与报价还没填写。",
+    "consultEn": "Consult details and pricing not filled yet."
+  },
+  "footerLinks": [
+    {
+      "path": "#/research-map",
+      "labelZh": "商业研究",
+      "labelEn": "Research"
+    },
+    {
+      "path": "#/projects",
+      "labelZh": "项目公开",
+      "labelEn": "Projects"
+    },
+    {
+      "path": "#/tech-tree",
+      "labelZh": "创业科技树",
+      "labelEn": "Tech Tree"
+    },
+    {
+      "path": "#/about",
+      "labelZh": "关于我",
+      "labelEn": "About"
+    },
+    {
+      "path": "#/changelog",
+      "labelZh": "更新日志",
+      "labelEn": "Changelog"
+    },
+    {
+      "path": "#/consult",
+      "labelZh": "咨询",
+      "labelEn": "Consult"
+    },
+    {
+      "path": "#/app",
+      "labelZh": "本机笔记",
+      "labelEn": "Local notes"
+    }
+  ],
+  "footer": {
+    "visionZh": "愿景",
+    "visionEn": "Vision",
+    "findMeZh": "在各个平台找到我",
+    "findMeEn": "Find me on platforms",
+    "colContentZh": "内容",
+    "colContentEn": "Content",
+    "colContactZh": "找我",
+    "colContactEn": "Contact"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "intro": {
+    "kicker": "我们可以怎么一起做",
+    "titleZh": "我们可以怎么一起做",
+    "titleEn": "How we can work together",
+    "subtitleZh": "共创、合作、聊天都欢迎。联系方式不在本副本中填写。",
+    "subtitleEn": "Contact details are left empty in this replica."
+  },
+  "sections": [
+    {
+      "titleZh": "第一条路 · 长期共创",
+      "titleEn": "Path 1 · Long-term co-creation",
+      "bodyZh": "在找愿意一起长期做的人。这里没有现成岗位，也没有固定工资。",
+      "bodyEn": "Looking for people willing to build together long term."
+    },
+    {
+      "titleZh": "第二条路 · 先说哪儿累",
+      "titleEn": "Path 2 · Tell me where it hurts",
+      "bodyZh": "你不用告诉我你怎么赚钱，只要告诉我你哪儿累。不用整理需求文档，也不用给数据。三句话就够：哪个环节最费人、多久一次、出错会怎样。",
+      "bodyEn": "Tell me which step costs the most effort."
+    },
+    {
+      "titleZh": "第三条路 · 定制开发",
+      "titleEn": "Path 3 · Custom build",
+      "bodyZh": "定制开发：有件明确的活，直接干。快速可靠地把你要的东西做出来：接重复活，做定制工具、自动化、小程序，按项目收费。报价不在本副本中填写。",
+      "bodyEn": "Custom tools and automation. Pricing is not filled in this replica."
+    }
+  ]
+}
