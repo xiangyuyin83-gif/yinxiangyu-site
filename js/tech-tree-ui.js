@@ -90,6 +90,60 @@
   function saveProgress(id, prog) {
     if (!id) return;
     writeJSON(LS_TREE_PREFIX + id, prog);
+    touchProject(id);
+  }
+
+  function touchProject(id) {
+    if (!id) return;
+    const projects = loadProjects();
+    const hit = projects.find((p) => p.id === id);
+    if (!hit) return;
+    hit.updatedAt = new Date().toISOString();
+    saveProjects(projects);
+  }
+
+  function hasProgress(prog) {
+    if (!prog) return false;
+    if (prog.completed && Object.keys(prog.completed).some((k) => prog.completed[k])) return true;
+    if (prog.failed && Object.keys(prog.failed).some((k) => prog.failed[k])) return true;
+    const inputs = prog.inputs && typeof prog.inputs === "object" ? prog.inputs : {};
+    return Object.keys(inputs).some((stageId) =>
+      Array.isArray(inputs[stageId]) && inputs[stageId].some((row) => row && String(row.a || "").trim())
+    );
+  }
+
+  function projectStatus(prog, stages) {
+    const list = Array.isArray(stages) ? stages : [];
+    if (list.some((s) => prog.failed && prog.failed[s.id])) return "搁置";
+    if (list.length && list.every((s) => prog.completed && prog.completed[s.id])) return "已结束";
+    return hasProgress(prog) ? "进行中" : "未开始";
+  }
+
+  function formatDay(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    if (Number.isNaN(d.getTime())) return "";
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function publicRows(techTree) {
+    const stages = (techTree && techTree.stages) || [];
+    return loadProjects().map((project) => {
+      const prog = loadProgress(project.id);
+      return {
+        id: "tech-" + project.id,
+        seq: "—",
+        name: project.name || "",
+        pitch: project.goal || "",
+        status: projectStatus(prog, stages),
+        start: formatDay(project.createdAt),
+        days: "",
+        updated: formatDay(project.updatedAt || project.createdAt),
+        fromTechTree: true,
+      };
+    });
   }
 
   function loadNotes(id) {
@@ -180,6 +234,9 @@
         sealText: "",
         notesOpen: false,
         noteType: "idea",
+        noteText: "",
+        noteNodeId: null,
+        noteSaved: false,
       };
     }
     return state.treeUi;
@@ -231,7 +288,7 @@
           <span class="tt-num">${n}</span>
           ${done ? '<span class="tt-mark done">✓</span>' : ""}
           ${sealed ? '<span class="tt-mark sealed">✕</span>' : ""}
-          ${!unlocked && !done && !sealed ? `<span class="tt-lock"><span>${esc(uiText(ui, "needPrevStage", lang))}</span><small>${esc(uiText(ui, "clickForUnlock", lang))}</small></span>` : ""}
+          ${!unlocked && !done && !sealed ? `<span class="tt-lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg><span>${esc(uiText(ui, "needPrevStage", lang))}</span><small>${esc(uiText(ui, "clickForUnlock", lang))}</small></span>` : ""}
           ${iconSvg(stage.icon, sealed ? "#f87171" : colorOf(stage, !unlocked))}
           <span class="tt-tag">${esc(stage.tag || "")}</span>
           <span class="tt-title">${esc(stageField(stage, "title", lang))}</span>
@@ -260,6 +317,20 @@
     </div>`;
   }
 
+  function answerPlaceholder(stage, prog, ui, lang, val) {
+    const unlocked = stageUnlocked(stage, prog);
+    const done = !!prog.completed[stage.id];
+    const sealed = !!prog.failed[stage.id];
+    if (done || sealed) {
+      if (String(val || "").trim()) return "";
+      return done ? uiText(ui, "earlyDone", lang) : "";
+    }
+    if (!unlocked) return uiText(ui, "lockedPlaceholder", lang);
+    if (stage.id === "idea") return uiText(ui, "placeholderIdea", lang);
+    if (stage.id === "validate") return uiText(ui, "placeholderValidate", lang);
+    return uiText(ui, "placeholderDefault", lang);
+  }
+
   function renderGroup(stage, group, prog, ui, lang, locked, esc, choiceMeta) {
     const items = group.items || [];
     const allDone = items.every((it) => isFilled(prog, stage.id, itemText(it, "zh")));
@@ -281,13 +352,7 @@
           const label = itemText(it, lang);
           const val = inputValue(prog, stage.id, q);
           const filled = val.trim() !== "";
-          const ph = locked
-            ? uiText(ui, "lockedPlaceholder", lang)
-            : stage.id === "idea"
-              ? uiText(ui, "placeholderIdea", lang)
-              : stage.id === "validate"
-                ? uiText(ui, "placeholderValidate", lang)
-                : uiText(ui, "placeholderDefault", lang);
+          const ph = answerPlaceholder(stage, prog, ui, lang, val);
           return `<li>
             <div class="tt-q"><span class="${filled ? "ok" : ""}">${filled ? "✓" : "▪"}</span><span>${esc(label)}</span></div>
             <textarea data-stage="${esc(stage.id)}" data-q="${esc(q)}" rows="2" ${locked ? "disabled" : ""} placeholder="${esc(ph)}">${esc(val)}</textarea>
@@ -380,26 +445,50 @@
     </section>`;
   }
 
+  function noteStageTitle(stages, nodeId, ui, lang) {
+    if (!nodeId) return uiText(ui, "noteUnlinked", lang);
+    const hit = stages.find((s) => s.id === nodeId);
+    return hit ? stageField(hit, "title", lang) : uiText(ui, "noteUnlinked", lang);
+  }
+
+  function formatNoteDate(iso, lang) {
+    const d = iso ? new Date(iso) : null;
+    if (!d || Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(lang === "en" ? "en-US" : "zh-CN");
+  }
+
   function renderNotes(projectId, stages, ui, lang, treeUi, esc) {
     if (!treeUi.notesOpen || !treeUi.openStage) return "";
     const notes = loadNotes(projectId).filter((n) => n.nodeId === treeUi.openStage);
     const types = ui.noteTypes || [];
     const stage = stages.find((s) => s.id === treeUi.openStage);
+    const selectedNode = treeUi.noteNodeId == null ? treeUi.openStage : treeUi.noteNodeId;
+    const draft = treeUi.noteText || "";
     return `<div class="tt-notes-mask" data-notes-close></div>
       <div class="tt-notes" role="dialog" aria-label="${esc(uiText(ui, "stageNotes", lang))}">
         <div class="tt-notes-head">
           <h3>${esc(uiText(ui, "stageNotes", lang))} · ${esc(stage ? stageField(stage, "title", lang) : "")}</h3>
           <button type="button" data-notes-close aria-label="${esc(uiText(ui, "close", lang))}">✕</button>
         </div>
-        <textarea id="tree-note-text" rows="3" placeholder="${esc(uiText(ui, "notePlaceholder", lang))}"></textarea>
+        <textarea id="tree-note-text" rows="3" placeholder="${esc(uiText(ui, "notePlaceholder", lang))}">${esc(draft)}</textarea>
         <div class="tt-note-types">
           ${types.map((tp) => `<button type="button" class="tt-note-type ${treeUi.noteType === tp.id ? "active" : ""}" data-note-type="${esc(tp.id)}">${esc(lang === "en" ? tp.en : tp.zh)}</button>`).join("")}
+          <select id="tree-note-node" aria-label="${esc(uiText(ui, "noteNoNode", lang))}">
+            <option value="">${esc(uiText(ui, "noteNoNode", lang))}</option>
+            ${stages.map((s) => `<option value="${esc(s.id)}" ${selectedNode === s.id ? "selected" : ""}>${esc(stageField(s, "title", lang))}</option>`).join("")}
+          </select>
+          ${treeUi.noteSaved ? `<span class="tt-note-saved">${esc(uiText(ui, "noteSaved", lang))}</span>` : ""}
         </div>
-        <button type="button" class="btn-gold" id="tree-note-save">${esc(uiText(ui, "noteSave", lang))}</button>
+        <button type="button" class="btn-gold" id="tree-note-save" ${draft.trim() ? "" : "disabled"}>${esc(uiText(ui, "noteSave", lang))}</button>
         <div class="tt-note-list">
           ${notes.length ? notes.map((n) => {
             const tp = types.find((x) => x.id === n.type) || types[3] || { zh: "", en: "" };
-            return `<article><p>${esc(n.content)}</p><small>${esc(lang === "en" ? tp.en : tp.zh)}</small> <button type="button" data-note-del="${esc(String(n.id))}">${esc(uiText(ui, "noteDel", lang))}</button></article>`;
+            const date = formatNoteDate(n.createdAt, lang);
+            return `<article>
+              <p>${esc(n.content)}</p>
+              <small class="tt-note-meta"><span>${esc(lang === "en" ? tp.en : tp.zh)}</span>${n.nodeId ? ` · ${esc(noteStageTitle(stages, n.nodeId, ui, lang))}` : ` · ${esc(uiText(ui, "noteUnlinked", lang))}`}${date ? ` · ${esc(date)}` : ""}</small>
+              <button type="button" data-note-del="${esc(String(n.id))}">${esc(uiText(ui, "noteDel", lang))}</button>
+            </article>`;
           }).join("") : `<p class="muted">${esc(uiText(ui, "noteEmpty", lang))}</p>`}
         </div>
       </div>`;
@@ -498,7 +587,7 @@
       projects.push(project);
       saveProjects(projects);
       setActive(project.id);
-      saveProgress(project.id, emptyProgress());
+      writeJSON(LS_TREE_PREFIX + project.id, emptyProgress());
       treeUi.showNew = false;
       treeUi.openStage = null;
       treeUi.previewStage = null;
@@ -687,30 +776,59 @@
       rerender();
     });
 
+    const captureNoteDraft = () => {
+      const area = document.querySelector("#tree-note-text");
+      if (area) treeUi.noteText = area.value;
+      const node = document.querySelector("#tree-note-node");
+      if (node) treeUi.noteNodeId = node.value || "";
+    };
     document.querySelector("#tree-quick-note")?.addEventListener("click", () => {
       treeUi.notesOpen = true;
+      treeUi.noteNodeId = treeUi.openStage;
+      treeUi.noteSaved = false;
       rerender();
     });
     document.querySelectorAll("[data-notes-close]").forEach((el) => {
       el.addEventListener("click", () => {
         treeUi.notesOpen = false;
+        treeUi.noteText = "";
+        treeUi.noteSaved = false;
         rerender();
       });
     });
+    document.querySelector("#tree-note-text")?.addEventListener("input", (ev) => {
+      treeUi.noteText = ev.target.value;
+      const saveBtn = document.querySelector("#tree-note-save");
+      if (saveBtn) saveBtn.disabled = !treeUi.noteText.trim();
+    });
     document.querySelectorAll("[data-note-type]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        captureNoteDraft();
         treeUi.noteType = btn.getAttribute("data-note-type");
         rerender();
       });
     });
+    document.querySelector("#tree-note-node")?.addEventListener("change", (ev) => {
+      captureNoteDraft();
+      treeUi.noteNodeId = ev.target.value || "";
+    });
     document.querySelector("#tree-note-save")?.addEventListener("click", () => {
-      const text = (document.querySelector("#tree-note-text")?.value || "").trim();
+      captureNoteDraft();
+      const text = String(treeUi.noteText || "").trim();
       if (!text) return;
       const cur = currentProject();
       const notes = loadNotes(cur.id);
-      notes.unshift({ id: Date.now(), content: text, type: treeUi.noteType || "idea", nodeId: treeUi.openStage, createdAt: new Date().toISOString() });
+      const nodeId = treeUi.noteNodeId === "" ? null : (treeUi.noteNodeId || treeUi.openStage);
+      notes.unshift({ id: Date.now(), content: text, type: treeUi.noteType || "idea", nodeId, createdAt: new Date().toISOString() });
       saveNotes(cur.id, notes);
+      treeUi.noteText = "";
+      treeUi.noteSaved = true;
       rerender();
+      window.setTimeout(() => {
+        if (!treeUi.noteSaved) return;
+        treeUi.noteSaved = false;
+        if (treeUi.notesOpen) rerender();
+      }, 1800);
     });
     document.querySelectorAll("[data-note-del]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -722,5 +840,5 @@
     });
   }
 
-  window.XingyuTechTree = { render, bind };
+  window.XingyuTechTree = { render, bind, publicRows };
 })();
