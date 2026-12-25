@@ -111,6 +111,10 @@
     "colContentZh": "内容",
     "colContentEn": "Content",
     "colContactZh": "找我",
-    "colContactEn": "Contact"
+    "colContactEn": "Contact",
+    "contactLineZh": "联系方式还没填写。",
+    "contactLineEn": "Contact details not filled yet.",
+    "contactHintZh": "邮箱 / 微信占位",
+    "contactHintEn": "Email / WeChat placeholder"
   }
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <title>星宇 · 编辑</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/xingyu-logo.svg" />
+    <link rel="stylesheet" href="./css/edit.css" />
+  </head>
+  <body>
+    <div class="edit-shell">
+      <header class="edit-top">
+        <div>
+          <p class="edit-kicker">仅站点所有者</p>
+          <h1>星宇内容编辑</h1>
+        </div>
+        <a class="edit-back" href="./index.html">返回网站</a>
+      </header>
+
+      <section class="edit-card" id="login-panel">
+        <h2>进入编辑</h2>
+        <p>访客可以打开这个页面，但没有站点所有者的 GitHub 授权时，不能把任何修改保存到仓库。</p>
+        <ol class="edit-steps">
+          <li>用站点所有者的 GitHub 账号登录 github.com。</li>
+          <li>打开 Settings → Developer settings → Personal access tokens → Fine-grained tokens。</li>
+          <li>新建令牌，只授权仓库 <code>yinxiangyu-site</code>，权限选 Contents 的 Read and write。</li>
+          <li>把令牌贴到下面。令牌只留在你自己的浏览器里，不会写进网站文件。</li>
+        </ol>
+        <label class="edit-label" for="token-input">GitHub 令牌</label>
+        <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴令牌，不要发给别人" />
+        <label class="edit-check">
+          <input id="remember-token" type="checkbox" />
+          在这台电脑的浏览器里记住令牌
+        </label>
+        <div class="edit-actions">
+          <button class="edit-btn" id="login-btn" type="button">验证并进入</button>
+        </div>
+        <p class="edit-status" id="login-status" role="status"></p>
+      </section>
+
+      <section class="edit-workspace" id="editor-panel" hidden>
+        <div class="edit-toolbar">
+          <p id="owner-line">已确认站点所有者</p>
+          <div class="edit-actions">
+            <button class="edit-btn ghost" id="reload-btn" type="button">重新读取仓库</button>
+            <button class="edit-btn" id="save-btn" type="button">保存到仓库</button>
+            <button class="edit-btn ghost" id="logout-btn" type="button">退出</button>
+          </div>
+        </div>
+        <p class="edit-status" id="save-status" role="status"></p>
+        <div class="edit-layout">
+          <nav class="edit-nav" id="section-nav" aria-label="内容分区"></nav>
+          <div class="edit-form" id="section-form"></div>
+        </div>
+      </section>
+    </div>
+    <script src="./js/data-bundle.js"></script>
+    <script src="./js/content-files.js"></script>
+    <script src="./js/edit.js"></script>
+  </body>
+</html>
