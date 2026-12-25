@@ -16,6 +16,29 @@
     return state.lang === "en" ? en : zh;
   }
 
+  function esc(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function about() {
+    return DATA.about || {};
+  }
+
+  function pair(obj, zhKey, enKey, fallbackZh, fallbackEn) {
+    const src = obj || {};
+    return t(src[zhKey] || fallbackZh || "", src[enKey] || fallbackEn || src[zhKey] || fallbackZh || "");
+  }
+
+  function listPair(item, fallbackZh, fallbackEn) {
+    if (item && typeof item === "object") return t(item.zh || item.titleZh || fallbackZh || "", item.en || item.titleEn || fallbackEn || item.zh || fallbackZh || "");
+    if (typeof item === "string" && item) return item;
+    return t(fallbackZh || "", fallbackEn || fallbackZh || "");
+  }
+
   function empty(key) {
     const e = DATA.site.empty;
     return e[key + (state.lang === "en" ? "En" : "Zh")] || e.genericZh;
@@ -43,6 +66,7 @@
       ["techTree", "data/tech-tree.json"],
       ["firsthand", "data/firsthand.json"],
       ["consult", "data/consult.json"],
+      ["about", "data/about.json"],
     ];
     if (window.__LOCAL_REPLICA_DATA__) {
       Object.assign(DATA, window.__LOCAL_REPLICA_DATA__);
@@ -160,8 +184,8 @@
           </div>
           <div>
             <h4>${t(f.colContactZh || "找我", f.colContactEn || "Contact")}</h4>
-            <p class="footer-contact-line">${t("联系方式还没填写。", "Contact details not filled yet.")}</p>
-            <p class="footer-contact-line muted">${t("邮箱 / 微信占位", "Email / WeChat placeholder")}</p>
+            <p class="footer-contact-line">${esc(t(f.contactLineZh || "联系方式还没填写。", f.contactLineEn || "Contact details not filled yet."))}</p>
+            <p class="footer-contact-line muted">${esc(t(f.contactHintZh || "邮箱 / 微信占位", f.contactHintEn || "Email / WeChat placeholder"))}</p>
           </div>
         </div>
       </div>
@@ -219,6 +243,7 @@
     ];
     const articles = h.articles || {};
     const slots = Number(articles.slotCount || 3);
+    const posts = ((DATA.blog && DATA.blog.posts) || []).filter(Boolean);
     return `
       <section class="hero-split">
         <div class="hero-copy">
@@ -321,7 +346,11 @@
           <a class="all-link" href="${articles.allPath || "#/research-map"}">${t(articles.allZh || "全部文章 →", articles.allEn || "All posts →")}</a>
         </div>
         <div class="article-grid">
-          ${Array.from({ length: slots }).map(() => `
+          ${posts.length ? posts.slice(0, Math.max(slots, posts.length)).map((p) => `
+            <a class="empty-card" href="#/blog/${esc(p.slug || p.id || "")}">
+              <h3>${esc(t(p.titleZh || p.title || "", p.titleEn || p.titleZh || p.title || ""))}</h3>
+              <p class="muted">${esc(t(p.summaryZh || p.summary || "", p.summaryEn || p.summaryZh || p.summary || ""))}</p>
+            </a>`).join("") : Array.from({ length: slots }).map(() => `
             <div class="empty-card">
               <div class="empty">${empty("article")}</div>
             </div>`).join("")}
@@ -349,7 +378,8 @@
     // 顺序与参考站一致：待看、收藏、已读、不看、全部（末尾）；无「阅读状态」标签
     // fix12：参考站按钮文字后带计数（待看34 / 收藏0 / 已读0 / 不看0 / 全部34）。
     // 本地文章为空，计数全部为 0；计数按已有文章数算，不补文章。
-    const articleCount = ((DATA.blog && DATA.blog.posts) || []).length;
+    const posts = ((DATA.blog && DATA.blog.posts) || []).filter(Boolean);
+    const articleCount = posts.length;
     const filtersStatus = [
       [t("待看", "To read"), articleCount],
       [t("收藏", "Saved"), 0],
@@ -395,7 +425,7 @@
       </div>
       <section class="section posts-section page-narrow-research">
         <div class="posts-head">
-          <h2>${t("📄 已整理文章（0）", "📄 Articles collected (0)")}</h2>
+          <h2>${t(`📄 已整理文章（${articleCount}）`, `📄 Articles collected (${articleCount})`)}</h2>
           <span class="muted">${t("阅读状态只存在你自己的浏览器里，换设备不同步", "Reading state stays in this browser only")}</span>
         </div>
         <div class="filter-bar status-filters">
@@ -405,7 +435,11 @@
           <span class="filter-label">${t("阅读深度", "Reading depth")}</span>
           ${filtersDepth.map((f, i) => `<button class="filter-chip${i === 0 ? " active" : ""}" type="button" disabled>${f}</button>`).join("")}
         </div>
-        <div class="article-grid">${emptySlots}</div>
+        <div class="article-grid">${posts.length ? posts.map((p) => `
+          <a class="empty-card post-slot" href="#/blog/${esc(p.slug || p.id || "")}">
+            <h3>${esc(t(p.titleZh || p.title || "", p.titleEn || p.titleZh || p.title || ""))}</h3>
+            <p class="muted">${esc(t(p.summaryZh || p.summary || "", p.summaryEn || p.summaryZh || p.summary || ""))}</p>
+          </a>`).join("") : emptySlots}</div>
       </section>
       <section class="section unfinished-section page-narrow-research">
         <div class="unfinished-head center-text">
@@ -419,13 +453,16 @@
   }
 
   function renderBlogDetail(slug) {
+    const post = ((DATA.blog && DATA.blog.posts) || []).find((p) => (p.slug || p.id) === slug);
+    const title = post ? t(post.titleZh || post.title || slug, post.titleEn || post.titleZh || post.title || slug) : t("文章详情", "Article");
+    const body = post ? t(post.bodyZh || post.body || "", post.bodyEn || post.bodyZh || post.body || "") : "";
     return `
       ${breadcrumb([
         { href: "#/research-map", label: t("商业研究", "Research") },
-        { href: `#/blog/${slug}`, label: slug || t("文章", "Article") },
+        { href: `#/blog/${slug}`, label: post ? title : (slug || t("文章", "Article")) },
       ])}
-      <h1 class="page-title">${t("文章详情", "Article")}</h1>
-      <div class="empty">${empty("article")}</div>
+      <h1 class="page-title">${esc(title)}</h1>
+      ${post && body ? `<div class="about-card"><p>${esc(body)}</p></div>` : `<div class="empty">${empty("article")}</div>`}
     `;
   }
 
@@ -723,115 +760,115 @@
 
   function renderAbout(query) {
     const openContact = query.contact === "1";
+    const a = about();
+    const contact = a.contact || {};
+    const group = a.group || {};
+    const mode = a.mode || {};
+    const press = a.press || {};
     const ph = empty("about");
     const contactPh = empty("contact");
-    const phLine = t("关于还没写，这里先留位置。", "About body is left as a placeholder.");
-    const phItem = t("条目占位", "Item placeholder");
-    const pathCards = [
-      {
-        icon: "🌱",
-        label: t("第一条路 · 长期共创", "Path 1 · Long-term build"),
-        title: t("在找愿意一起长期做的人", "Looking for long-term partners"),
-        cta: t("我认同，聊聊一起做 →", "I agree — let's talk →"),
-        kind: "path1",
-      },
-      {
-        icon: "🤝",
-        label: t("第二条路 · 先说哪儿累", "Path 2 · Where it hurts"),
-        title: t("你不用告诉我你怎么赚钱，只要告诉我你哪儿累", "Tell me where it drains you"),
-        cta: t("我这儿有个费人的地方 →", "I have a pain point →"),
-        kind: "path2",
-      },
-      {
-        icon: "🛠",
-        label: t("第三条路 · 定制开发", "Path 3 · Custom build"),
-        title: t("定制开发：有件明确的活，直接干", "Custom build for a clear job"),
-        cta: t("有活要干，聊聊定制 →", "Discuss custom work →"),
-        kind: "path3",
-      },
-      {
-        icon: "❓",
-        label: "",
-        title: t("为什么是找我？", "Why me?"),
-        cta: "",
-        kind: "why",
-      },
+    const phLine = pair(a, "placeholderLineZh", "placeholderLineEn", "关于还没写，这里先留位置。", "About body is left as a placeholder.");
+    const phItem = pair(a, "placeholderItemZh", "placeholderItemEn", "条目占位", "Item placeholder");
+    const keyPoint = pair(a, "keyPointZh", "keyPointEn", "关键点：", "Key point:");
+    const pathCards = (a.paths && a.paths.length) ? a.paths : [
+      { kind: "path1", icon: "🌱", labelZh: "第一条路 · 长期共创", labelEn: "Path 1 · Long-term build", titleZh: "在找愿意一起长期做的人", titleEn: "Looking for long-term partners", ctaZh: "我认同，聊聊一起做 →", ctaEn: "I agree — let's talk →" },
+      { kind: "path2", icon: "🤝", labelZh: "第二条路 · 先说哪儿累", labelEn: "Path 2 · Where it hurts", titleZh: "你不用告诉我你怎么赚钱，只要告诉我你哪儿累", titleEn: "Tell me where it drains you", ctaZh: "我这儿有个费人的地方 →", ctaEn: "I have a pain point →" },
+      { kind: "path3", icon: "🛠", labelZh: "第三条路 · 定制开发", labelEn: "Path 3 · Custom build", titleZh: "定制开发：有件明确的活，直接干", titleEn: "Custom build for a clear job", ctaZh: "有活要干，聊聊定制 →", ctaEn: "Discuss custom work →" },
+      { kind: "why", icon: "❓", labelZh: "", labelEn: "", titleZh: "为什么是找我？", titleEn: "Why me?", ctaZh: "", ctaEn: "" },
     ];
+    const numbered = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
+    const wechat = String(contact.wechat || "").trim();
+    const email = String(contact.email || "").trim();
+    const contactMain = (wechat || email)
+      ? [wechat ? `${t("微信", "WeChat")} ${wechat}` : "", email].filter(Boolean).join(" · ")
+      : contactPh;
+    const groupValue = String(group.value || "").trim();
     function renderPathBody(p) {
       if (p.kind === "path1") {
+        const looking = p.lookingFor && p.lookingFor.length ? p.lookingFor : [phItem, phItem, phItem, phItem];
+        const notFit = p.notFit && p.notFit.length ? p.notFit : [phItem, phItem, phItem];
         return `
-            <p class="path-desc">${phLine}</p>
-            <div class="path-keybox"><p class="path-keybox-text"><span class="path-key-label">${t("关键点：", "Key point:")}</span> ${phLine}</p></div>
-            <p class="path-list-title">${t("我在找这样的你：", "Looking for:")}</p>
+            <p class="path-desc">${esc(phLine)}</p>
+            <div class="path-keybox"><p class="path-keybox-text"><span class="path-key-label">${esc(keyPoint)}</span> ${esc(phLine)}</p></div>
+            <p class="path-list-title">${esc(pair(p, "lookingTitleZh", "lookingTitleEn", "我在找这样的你：", "Looking for:"))}</p>
             <ul class="path-list path-list-numbered">
-              <li>① ${phItem}</li><li>② ${phItem}</li><li>③ ${phItem}</li><li>④ ${phItem}</li>
+              ${looking.map((item, i) => `<li>${numbered[i] || (i + 1) + "."} ${esc(listPair(item, phItem, phItem))}</li>`).join("")}
             </ul>
-            <p class="path-list-title">${t("暂时不太合适的：", "Not a fit if:")}</p>
+            <p class="path-list-title">${esc(pair(p, "notFitTitleZh", "notFitTitleEn", "暂时不太合适的：", "Not a fit if:"))}</p>
             <ul class="path-list path-list-muted">
-              <li>${phItem}</li><li>${phItem}</li><li>${phItem}</li>
+              ${notFit.map((item) => `<li>${esc(listPair(item, phItem, phItem))}</li>`).join("")}
             </ul>
-            <p class="path-note">${phLine}</p>
-            <a class="btn-outline path-cta" href="#/about?contact=1">${p.cta}</a>`;
+            <p class="path-note">${esc(phLine)}</p>
+            <a class="btn-outline path-cta" href="#/about?contact=1">${esc(pair(p, "ctaZh", "ctaEn", "", ""))}</a>`;
       }
       if (p.kind === "path2") {
+        const steps = p.steps && p.steps.length ? p.steps : [phItem, phItem, phItem];
         return `
-            <p class="path-desc">${phLine}</p>
-            <div class="path-keybox"><p class="path-keybox-text"><span class="path-key-label">${t("关键点：", "Key point:")}</span> ${phLine}</p></div>
-            <p class="path-list-title">${t("怎么往下走：", "Next steps:")}</p>
+            <p class="path-desc">${esc(phLine)}</p>
+            <div class="path-keybox"><p class="path-keybox-text"><span class="path-key-label">${esc(keyPoint)}</span> ${esc(phLine)}</p></div>
+            <p class="path-list-title">${esc(pair(p, "stepsTitleZh", "stepsTitleEn", "怎么往下走：", "Next steps:"))}</p>
             <ul class="path-list path-list-numbered">
-              <li>① ${phItem}</li><li>② ${phItem}</li><li>③ ${phItem}</li>
+              ${steps.map((item, i) => `<li>${numbered[i] || (i + 1) + "."} ${esc(listPair(item, phItem, phItem))}</li>`).join("")}
             </ul>
-            <p class="path-note">${phLine}</p>
-            <a class="btn-outline path-cta" href="#/about?contact=1">${p.cta}</a>`;
+            <p class="path-note">${esc(phLine)}</p>
+            <a class="btn-outline path-cta" href="#/about?contact=1">${esc(pair(p, "ctaZh", "ctaEn", "", ""))}</a>`;
       }
       if (p.kind === "path3") {
         return `
-            <p class="path-desc">${phLine}</p>
-            <p class="path-list-title path-gold-line">${phLine}</p>
-            <p class="path-note">${phLine}</p>
-            <a class="btn-outline path-cta" href="#/about?contact=1">${p.cta}</a>`;
+            <p class="path-desc">${esc(phLine)}</p>
+            <p class="path-list-title path-gold-line">${esc(phLine)}</p>
+            <p class="path-note">${esc(phLine)}</p>
+            <a class="btn-outline path-cta" href="#/about?contact=1">${esc(pair(p, "ctaZh", "ctaEn", "", ""))}</a>`;
       }
-      // why
+      const sections = p.sections && p.sections.length ? p.sections : [
+        { titleZh: "① 小节标题占位", titleEn: "① Section placeholder", bodyZh: phLine, bodyEn: phLine },
+        { titleZh: "② 小节标题占位", titleEn: "② Section placeholder", items: [1, 2, 3, 4].map(() => ({ titleZh: "小标题占位", titleEn: "Subtitle placeholder", bodyZh: phLine, bodyEn: phLine })) },
+      ];
       return `
+            ${sections.map((sec) => `
             <div class="path-why-block">
-              <h3 class="path-why-h">${t("① 小节标题占位", "① Section placeholder")}</h3>
-              <p class="path-desc">${phLine}</p>
-            </div>
-            <div class="path-why-block">
-              <h3 class="path-why-h">${t("② 小节标题占位", "② Section placeholder")}</h3>
-              <div class="path-why-items">
-                ${[1, 2, 3, 4].map(() => '<div class="path-why-item"><p class="path-why-item-title">' + t("小标题占位", "Subtitle placeholder") + '</p><p class="path-desc">' + phLine + '</p></div>').join("")}
-              </div>
-            </div>
-            <p class="path-note path-why-note">${phLine}</p>`;
+              <h3 class="path-why-h">${esc(pair(sec, "titleZh", "titleEn", "", ""))}</h3>
+              ${sec.items && sec.items.length ? `<div class="path-why-items">
+                ${sec.items.map((item) => `<div class="path-why-item"><p class="path-why-item-title">${esc(pair(item, "titleZh", "titleEn", "小标题占位", "Subtitle placeholder"))}</p><p class="path-desc">${esc(pair(item, "bodyZh", "bodyEn", phLine, phLine))}</p></div>`).join("")}
+              </div>` : `<p class="path-desc">${esc(pair(sec, "bodyZh", "bodyEn", phLine, phLine))}</p>`}
+            </div>`).join("")}
+            <p class="path-note path-why-note">${esc(phLine)}</p>`;
     }
+    const pillars = (mode.pillars && mode.pillars.length) ? mode.pillars : [1, 2, 3, 4].map((n) => ({
+      nameZh: `支柱标题占位 ${n}`, nameEn: `Pillar title placeholder ${n}`, subZh: "副标题占位", subEn: "Subtitle placeholder",
+      items: [phItem, phItem, phItem],
+    }));
+    const pressItems = (press.items && press.items.length) ? press.items : [1, 2, 3].map(() => ({
+      orgZh: "机构占位", orgEn: "Outlet placeholder", dateZh: "待补", dateEn: "TBD",
+      titleZh: "标题占位", titleEn: "Headline placeholder", summaryZh: "摘要占位", summaryEn: "Summary placeholder",
+    }));
     return `
       <div class="about-wrap">
-        <h1 class="page-title center">${t("我在做什么，以及我能帮你做什么", "What I'm doing, and what I can do for you")}</h1>
+        <h1 class="page-title center">${esc(pair(a, "titleZh", "titleEn", "我在做什么，以及我能帮你做什么", "What I'm doing, and what I can do for you"))}</h1>
 
         <div class="about-card about-intro-card">
-          <div class="label">${t("关于我", "About")}</div>
-          <h2 class="about-name">${t("我是尹翔宇", "I'm Yin Xiangyu")}</h2>
+          <div class="label">${esc(pair(a, "labelZh", "labelEn", "关于我", "About"))}</div>
+          <h2 class="about-name">${esc(pair(a, "nameZh", "nameEn", "我是尹翔宇", "I'm Yin Xiangyu"))}</h2>
           <div class="empty">${ph}</div>
-          <p class="muted">${t("关于正文还没写，这里先留位置。", "About body is left as a placeholder.")}</p>
-          <p class="about-follow">${t("如果这些东西对你有用，就在下面的平台关注我——后面的事，我们一起看。", "If this is useful, follow along on the platforms below.")}</p>
+          <p class="muted">${esc(pair(a, "bodyNoteZh", "bodyNoteEn", "关于正文还没写，这里先留位置。", "About body is left as a placeholder."))}</p>
+          <p class="about-follow">${esc(pair(a, "followZh", "followEn", "如果这些东西对你有用，就在下面的平台关注我——后面的事，我们一起看。", "If this is useful, follow along on the platforms below."))}</p>
         </div>
 
         <div class="about-card about-split" id="contact">
           <div class="about-split-inner">
             <div class="about-split-copy">
-              <h2 class="contact-main-title">${t("认识一下，加我微信", "Say hi on WeChat")}</h2>
-              <p class="contact-public-desc">${t("共创、合作、聊天都欢迎，备注一下来意就好", "Co-build, collab, or just chat — say what brings you.")}</p>
+              <h2 class="contact-main-title">${esc(pair(contact, "titleZh", "titleEn", "认识一下，加我微信", "Say hi on WeChat"))}</h2>
+              <p class="contact-public-desc">${esc(pair(contact, "descZh", "descEn", "共创、合作、聊天都欢迎，备注一下来意就好", "Co-build, collab, or just chat — say what brings you."))}</p>
               <div class="contact-details">
-                <span class="contact-details-label">${t("联系方式", "Contact")}</span>
-                <div class="contact-details-main">${contactPh}</div>
-                <span class="contact-details-hint">${t("邮箱 / 微信占位", "Email / WeChat placeholder")}</span>
+                <span class="contact-details-label">${esc(pair(contact, "labelZh", "labelEn", "联系方式", "Contact"))}</span>
+                <div class="contact-details-main">${esc(contactMain)}</div>
+                <span class="contact-details-hint">${esc(pair(contact, "hintZh", "hintEn", "邮箱 / 微信占位", "Email / WeChat placeholder"))}</span>
               </div>
-              ${openContact ? "" : `<p class="contact-expand-wrap"><a class="btn-outline" href="#/about?contact=1">${t("展开联系", "Expand contact")}</a></p>`}
+              ${openContact ? "" : `<p class="contact-expand-wrap"><a class="btn-outline" href="#/about?contact=1">${esc(pair(contact, "expandZh", "expandEn", "展开联系", "Expand contact"))}</a></p>`}
             </div>
             <div class="about-split-qr">
               <div class="qr-frame" aria-hidden="true">
-                <div class="qr-placeholder">${t("二维码占位", "QR placeholder")}</div>
+                <div class="qr-placeholder">${esc(pair(contact, "qrZh", "qrEn", "二维码占位", "QR placeholder"))}</div>
               </div>
             </div>
           </div>
@@ -840,16 +877,16 @@
         <div class="about-card about-split about-split-group">
           <div class="about-split-inner">
             <div class="about-split-copy">
-              <p class="contact-kicker">${t("进群", "Group")}</p>
-              <h2 class="contact-main-title contact-main-title-group">${t("也可以直接进群聊", "Or join the group chat")}</h2>
+              <p class="contact-kicker">${esc(pair(group, "kickerZh", "kickerEn", "进群", "Group"))}</p>
+              <h2 class="contact-main-title contact-main-title-group">${esc(pair(group, "titleZh", "titleEn", "也可以直接进群聊", "Or join the group chat"))}</h2>
               <div class="contact-details">
-                <div class="contact-details-main">${contactPh}</div>
-                <span class="contact-details-hint">${t("群聊占位", "Group chat placeholder")}</span>
+                <div class="contact-details-main">${esc(groupValue || contactPh)}</div>
+                <span class="contact-details-hint">${esc(pair(group, "hintZh", "hintEn", "群聊占位", "Group chat placeholder"))}</span>
               </div>
             </div>
             <div class="about-split-qr">
               <div class="qr-frame qr-frame-group" aria-hidden="true">
-                <div class="qr-placeholder qr-placeholder-group">${t("群二维码占位", "Group QR placeholder")}</div>
+                <div class="qr-placeholder qr-placeholder-group">${esc(pair(group, "qrZh", "qrEn", "群二维码占位", "Group QR placeholder"))}</div>
               </div>
             </div>
           </div>
@@ -857,68 +894,68 @@
 
         <div class="services-divider" role="separator">
           <span class="services-divider-line" aria-hidden="true"></span>
-          <span class="services-divider-text">${t("我们可以怎么一起做", "How we might work together")}</span>
+          <span class="services-divider-text">${esc(pair(a, "pathsDividerZh", "pathsDividerEn", "我们可以怎么一起做", "How we might work together"))}</span>
           <span class="services-divider-line" aria-hidden="true"></span>
         </div>
 
         ${pathCards.map((p, i) => `
           <div class="about-card path-card path-card-${i + 1}">
             <div class="path-header">
-              <span class="path-icon" aria-hidden="true">${p.icon}</span>
+              <span class="path-icon" aria-hidden="true">${esc(p.icon || "")}</span>
               <div class="path-header-text">
-                ${p.label ? `<p class="path-label">${p.label}</p>` : ""}
-                <h2 class="path-title">${p.title}</h2>
+                ${pair(p, "labelZh", "labelEn", "", "") ? `<p class="path-label">${esc(pair(p, "labelZh", "labelEn", "", ""))}</p>` : ""}
+                <h2 class="path-title">${esc(pair(p, "titleZh", "titleEn", "", ""))}</h2>
               </div>
             </div>
             ${renderPathBody(p)}
           </div>`).join("")}
 
         <div class="about-card mode-card">
-          <p class="mode-label">${t("我的模式", "My model")}</p>
-          <h2 class="mode-title">${t("矩阵式独立产线模型", "Matrix of independent product lines")}</h2>
-          <p class="mode-sec-label">${t("一句话定义", "One-line definition")}</p>
-          <p class="mode-def">${phLine}</p>
-          <p class="mode-sec-label mode-pillars-label">${t("四根支柱", "Four pillars")}</p>
+          <p class="mode-label">${esc(pair(mode, "labelZh", "labelEn", "我的模式", "My model"))}</p>
+          <h2 class="mode-title">${esc(pair(mode, "titleZh", "titleEn", "矩阵式独立产线模型", "Matrix of independent product lines"))}</h2>
+          <p class="mode-sec-label">${esc(pair(mode, "defLabelZh", "defLabelEn", "一句话定义", "One-line definition"))}</p>
+          <p class="mode-def">${esc(phLine)}</p>
+          <p class="mode-sec-label mode-pillars-label">${esc(pair(mode, "pillarsLabelZh", "pillarsLabelEn", "四根支柱", "Four pillars"))}</p>
           <div class="mode-pillars">
-            ${[1,2,3,4].map((n) => `
+            ${pillars.map((pillar) => `
               <div class="mode-pillar">
                 <div class="mode-pillar-head">
-                  <span class="mode-pillar-name">${t("支柱标题占位", "Pillar title placeholder")} ${n}</span>
-                  <span class="mode-pillar-sub">${t("副标题占位", "Subtitle placeholder")}</span>
+                  <span class="mode-pillar-name">${esc(pair(pillar, "nameZh", "nameEn", "", ""))}</span>
+                  <span class="mode-pillar-sub">${esc(pair(pillar, "subZh", "subEn", "副标题占位", "Subtitle placeholder"))}</span>
                 </div>
                 <ul class="mode-pillar-list">
-                  <li>${phItem}</li><li>${phItem}</li><li>${phItem}</li>
+                  ${(pillar.items && pillar.items.length ? pillar.items : [phItem, phItem, phItem]).map((item) => `<li>${esc(listPair(item, phItem, phItem))}</li>`).join("")}
                 </ul>
               </div>`).join("")}
           </div>
           <div class="mode-note">
-            <p class="mode-note-text"><span class="mode-note-label">${t("说明一：", "Note 1:")}</span> ${phLine}</p>
+            <p class="mode-note-text"><span class="mode-note-label">${esc(pair(mode, "note1LabelZh", "note1LabelEn", "说明一：", "Note 1:"))}</span> ${esc(phLine)}</p>
           </div>
           <div class="mode-note">
-            <p class="mode-note-text"><span class="mode-note-label">${t("说明二：", "Note 2:")}</span> ${phLine}</p>
+            <p class="mode-note-text"><span class="mode-note-label">${esc(pair(mode, "note2LabelZh", "note2LabelEn", "说明二：", "Note 2:"))}</span> ${esc(phLine)}</p>
           </div>
         </div>
 
         <div class="about-card press-card">
-          <p class="press-label">${t("媒体报道", "Press")}</p>
-          <h2 class="press-title">${t("报道区标题占位", "Press section title placeholder")}</h2>
-          <p class="press-intro">${phLine}</p>
+          <p class="press-label">${esc(pair(press, "labelZh", "labelEn", "媒体报道", "Press"))}</p>
+          <h2 class="press-title">${esc(pair(press, "titleZh", "titleEn", "报道区标题占位", "Press section title placeholder"))}</h2>
+          <p class="press-intro">${esc(phLine)}</p>
           <div class="press-list">
-            ${[1,2,3].map(() => `
+            ${pressItems.map((item) => `
               <div class="press-item">
                 <div class="press-meta">
-                  <span class="press-org">${t("机构占位", "Outlet placeholder")}</span>
-                  <span class="press-date">${t("待补", "TBD")}</span>
+                  <span class="press-org">${esc(pair(item, "orgZh", "orgEn", "机构占位", "Outlet placeholder"))}</span>
+                  <span class="press-date">${esc(pair(item, "dateZh", "dateEn", "待补", "TBD"))}</span>
                 </div>
-                <p class="press-item-title">${t("标题占位", "Headline placeholder")}</p>
-                <p class="press-item-summary">${t("摘要占位", "Summary placeholder")}</p>
+                <p class="press-item-title">${esc(pair(item, "titleZh", "titleEn", "标题占位", "Headline placeholder"))}</p>
+                <p class="press-item-summary">${esc(pair(item, "summaryZh", "summaryEn", "摘要占位", "Summary placeholder"))}</p>
                 <div class="press-item-actions">
-                  <a class="press-read" href="#/about">${t("读原文 →", "Read original →")}</a>
-                  <span class="press-repost">${t("转载占位", "Repost placeholder")}</span>
+                  <a class="press-read" href="#/about">${esc(pair(press, "readZh", "readEn", "读原文 →", "Read original →"))}</a>
+                  <span class="press-repost">${esc(pair(press, "repostZh", "repostEn", "转载占位", "Repost placeholder"))}</span>
                 </div>
               </div>`).join("")}
           </div>
-          <p class="press-foot">${phLine}</p>
+          <p class="press-foot">${esc(phLine)}</p>
         </div>
       </div>
     `;
@@ -973,15 +1010,17 @@
 
   function renderFirsthand(id) {
     const d = DATA.firsthand;
-    const entry = (d.entries || []).find((e) => e.id === id);
+    const entries = (d.entries || []).filter(Boolean);
+    const entry = entries.find((e) => e.id === id);
     if (entry) {
+      const body = t(entry.bodyZh || entry.body || "", entry.bodyEn || entry.bodyZh || entry.body || "");
       return `
       <div class="fh-wrap page-narrow-firsthand">
         <header class="fh-header">
-          <h1 class="fh-title">${entry.title}</h1>
+          <h1 class="fh-title">${esc(t(entry.titleZh || entry.title || "", entry.titleEn || entry.titleZh || entry.title || ""))}</h1>
           <p class="fh-sub">${t(d.intro.subtitleZh, d.intro.subtitleEn)}</p>
         </header>
-        <div class="empty">${empty("detail")}</div>
+        ${body ? `<div class="about-card"><p>${esc(body)}</p></div>` : `<div class="empty">${empty("detail")}</div>`}
       </div>`;
     }
     const platforms = d.platforms || [];
@@ -1061,13 +1100,21 @@
           <button type="button" class="fh-liked" aria-pressed="false">♥ ${t("我喜欢的", "Liked")} · 0</button>
           <input class="fh-search" type="search" placeholder="${t("搜索本期内容", "Search this issue")}" aria-label="${t("搜索本期内容", "Search this issue")}" disabled />
         </div>
-        <p class="fh-count" aria-live="polite">0 ${t("条", "items")} · ${t("已读", "read")} 0</p>
+        <p class="fh-count" aria-live="polite">${entries.length} ${t("条", "items")} · ${t("已读", "read")} 0</p>
         <details class="fh-details">
           <summary>${t("待补", "TBD")}</summary>
           <div class="fh-details-body">${t("分组说明还没填，这里先留收起条结构。", "Group note left empty — collapsed bar structure only.")}</div>
         </details>
         <div class="fh-groups">
-          ${platformBlocks}
+          ${entries.length ? `<section class="fh-platform"><div class="fh-card-grid">${entries.map((item) => `
+            <a class="fh-card-skel" href="#/firsthand/${esc(item.id || "")}">
+              <div class="fh-card-main"><div class="fh-card-body">
+                <span class="fh-card-tag">${esc(t(item.platformZh || item.platform || "待补", item.platformEn || item.platformZh || item.platform || "TBD"))}</span>
+                <h3 class="fh-card-title">${esc(t(item.titleZh || item.title || "", item.titleEn || item.titleZh || item.title || ""))}</h3>
+                <p class="fh-card-desc">${esc(t(item.summaryZh || item.summary || "", item.summaryEn || item.summaryZh || item.summary || ""))}</p>
+                <p class="fh-card-meta">${esc(t(item.metaZh || item.meta || "", item.metaEn || item.metaZh || item.meta || ""))}</p>
+              </div></div>
+            </a>`).join("")}</div></section>` : platformBlocks}
         </div>
       </div>
     `;

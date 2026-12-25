@@ -1,0 +1,251 @@
+{
+  "titleZh": "我在做什么，以及我能帮你做什么",
+  "titleEn": "What I'm doing, and what I can do for you",
+  "labelZh": "关于我",
+  "labelEn": "About",
+  "nameZh": "我是尹翔宇",
+  "nameEn": "I'm Yin Xiangyu",
+  "bodyNoteZh": "关于正文还没写，这里先留位置。",
+  "bodyNoteEn": "About body is left as a placeholder.",
+  "followZh": "如果这些东西对你有用，就在下面的平台关注我——后面的事，我们一起看。",
+  "followEn": "If this is useful, follow along on the platforms below.",
+  "placeholderLineZh": "关于还没写，这里先留位置。",
+  "placeholderLineEn": "About body is left as a placeholder.",
+  "placeholderItemZh": "条目占位",
+  "placeholderItemEn": "Item placeholder",
+  "contact": {
+    "titleZh": "认识一下，加我微信",
+    "titleEn": "Say hi on WeChat",
+    "descZh": "共创、合作、聊天都欢迎，备注一下来意就好",
+    "descEn": "Co-build, collab, or just chat — say what brings you.",
+    "labelZh": "联系方式",
+    "labelEn": "Contact",
+    "wechat": "",
+    "email": "",
+    "hintZh": "邮箱 / 微信占位",
+    "hintEn": "Email / WeChat placeholder",
+    "expandZh": "展开联系",
+    "expandEn": "Expand contact",
+    "qrZh": "二维码占位",
+    "qrEn": "QR placeholder"
+  },
+  "group": {
+    "kickerZh": "进群",
+    "kickerEn": "Group",
+    "titleZh": "也可以直接进群聊",
+    "titleEn": "Or join the group chat",
+    "value": "",
+    "hintZh": "群聊占位",
+    "hintEn": "Group chat placeholder",
+    "qrZh": "群二维码占位",
+    "qrEn": "Group QR placeholder"
+  },
+  "pathsDividerZh": "我们可以怎么一起做",
+  "pathsDividerEn": "How we might work together",
+  "keyPointZh": "关键点：",
+  "keyPointEn": "Key point:",
+  "paths": [
+    {
+      "kind": "path1",
+      "icon": "🌱",
+      "labelZh": "第一条路 · 长期共创",
+      "labelEn": "Path 1 · Long-term build",
+      "titleZh": "在找愿意一起长期做的人",
+      "titleEn": "Looking for long-term partners",
+      "ctaZh": "我认同，聊聊一起做 →",
+      "ctaEn": "I agree — let's talk →",
+      "lookingTitleZh": "我在找这样的你：",
+      "lookingTitleEn": "Looking for:",
+      "lookingFor": [
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" }
+      ],
+      "notFitTitleZh": "暂时不太合适的：",
+      "notFitTitleEn": "Not a fit if:",
+      "notFit": [
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" }
+      ]
+    },
+    {
+      "kind": "path2",
+      "icon": "🤝",
+      "labelZh": "第二条路 · 先说哪儿累",
+      "labelEn": "Path 2 · Where it hurts",
+      "titleZh": "你不用告诉我你怎么赚钱，只要告诉我你哪儿累",
+      "titleEn": "Tell me where it drains you",
+      "ctaZh": "我这儿有个费人的地方 →",
+      "ctaEn": "I have a pain point →",
+      "stepsTitleZh": "怎么往下走：",
+      "stepsTitleEn": "Next steps:",
+      "steps": [
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" },
+        { "zh": "条目占位", "en": "Item placeholder" }
+      ]
+    },
+    {
+      "kind": "path3",
+      "icon": "🛠",
+      "labelZh": "第三条路 · 定制开发",
+      "labelEn": "Path 3 · Custom build",
+      "titleZh": "定制开发：有件明确的活，直接干",
+      "titleEn": "Custom build for a clear job",
+      "ctaZh": "有活要干，聊聊定制 →",
+      "ctaEn": "Discuss custom work →"
+    },
+    {
+      "kind": "why",
+      "icon": "❓",
+      "labelZh": "",
+      "labelEn": "",
+      "titleZh": "为什么是找我？",
+      "titleEn": "Why me?",
+      "ctaZh": "",
+      "ctaEn": "",
+      "sections": [
+        {
+          "titleZh": "① 小节标题占位",
+          "titleEn": "① Section placeholder",
+          "bodyZh": "关于还没写，这里先留位置。",
+          "bodyEn": "About body is left as a placeholder."
+        },
+        {
+          "titleZh": "② 小节标题占位",
+          "titleEn": "② Section placeholder",
+          "items": [
+            {
+              "titleZh": "小标题占位",
+              "titleEn": "Subtitle placeholder",
+              "bodyZh": "关于还没写，这里先留位置。",
+              "bodyEn": "About body is left as a placeholder."
+            },
+            {
+              "titleZh": "小标题占位",
+              "titleEn": "Subtitle placeholder",
+              "bodyZh": "关于还没写，这里先留位置。",
+              "bodyEn": "About body is left as a placeholder."
+            },
+            {
+              "titleZh": "小标题占位",
+              "titleEn": "Subtitle placeholder",
+              "bodyZh": "关于还没写，这里先留位置。",
+              "bodyEn": "About body is left as a placeholder."
+            },
+            {
+              "titleZh": "小标题占位",
+              "titleEn": "Subtitle placeholder",
+              "bodyZh": "关于还没写，这里先留位置。",
+              "bodyEn": "About body is left as a placeholder."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mode": {
+    "labelZh": "我的模式",
+    "labelEn": "My model",
+    "titleZh": "矩阵式独立产线模型",
+    "titleEn": "Matrix of independent product lines",
+    "defLabelZh": "一句话定义",
+    "defLabelEn": "One-line definition",
+    "pillarsLabelZh": "四根支柱",
+    "pillarsLabelEn": "Four pillars",
+    "pillars": [
+      {
+        "nameZh": "支柱标题占位 1",
+        "nameEn": "Pillar title placeholder 1",
+        "subZh": "副标题占位",
+        "subEn": "Subtitle placeholder",
+        "items": [
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" }
+        ]
+      },
+      {
+        "nameZh": "支柱标题占位 2",
+        "nameEn": "Pillar title placeholder 2",
+        "subZh": "副标题占位",
+        "subEn": "Subtitle placeholder",
+        "items": [
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" }
+        ]
+      },
+      {
+        "nameZh": "支柱标题占位 3",
+        "nameEn": "Pillar title placeholder 3",
+        "subZh": "副标题占位",
+        "subEn": "Subtitle placeholder",
+        "items": [
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" }
+        ]
+      },
+      {
+        "nameZh": "支柱标题占位 4",
+        "nameEn": "Pillar title placeholder 4",
+        "subZh": "副标题占位",
+        "subEn": "Subtitle placeholder",
+        "items": [
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" },
+          { "zh": "条目占位", "en": "Item placeholder" }
+        ]
+      }
+    ],
+    "note1LabelZh": "说明一：",
+    "note1LabelEn": "Note 1:",
+    "note2LabelZh": "说明二：",
+    "note2LabelEn": "Note 2:"
+  },
+  "press": {
+    "labelZh": "媒体报道",
+    "labelEn": "Press",
+    "titleZh": "报道区标题占位",
+    "titleEn": "Press section title placeholder",
+    "readZh": "读原文 →",
+    "readEn": "Read original →",
+    "repostZh": "转载占位",
+    "repostEn": "Repost placeholder",
+    "items": [
+      {
+        "orgZh": "机构占位",
+        "orgEn": "Outlet placeholder",
+        "dateZh": "待补",
+        "dateEn": "TBD",
+        "titleZh": "标题占位",
+        "titleEn": "Headline placeholder",
+        "summaryZh": "摘要占位",
+        "summaryEn": "Summary placeholder"
+      },
+      {
+        "orgZh": "机构占位",
+        "orgEn": "Outlet placeholder",
+        "dateZh": "待补",
+        "dateEn": "TBD",
+        "titleZh": "标题占位",
+        "titleEn": "Headline placeholder",
+        "summaryZh": "摘要占位",
+        "summaryEn": "Summary placeholder"
+      },
+      {
+        "orgZh": "机构占位",
+        "orgEn": "Outlet placeholder",
+        "dateZh": "待补",
+        "dateEn": "TBD",
+        "titleZh": "标题占位",
+        "titleEn": "Headline placeholder",
+        "summaryZh": "摘要占位",
+        "summaryEn": "Summary placeholder"
+      }
+    ]
+  }
+}

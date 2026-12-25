@@ -1,0 +1,100 @@
+:root {
+  --bg: #0a1628;
+  --card: #0d1f38;
+  --line: rgba(251, 191, 36, 0.18);
+  --gold: #fbbf24;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --danger: #fb7185;
+  --ok: #34d399;
+  --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  background: var(--bg);
+}
+.edit-shell { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+.edit-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+.edit-kicker { margin: 0 0 6px; color: var(--gold); font-size: 13px; letter-spacing: 0.08em; }
+.edit-top h1 { margin: 0; font-size: 28px; }
+.edit-back { color: var(--gold); text-decoration: none; }
+.edit-card, .edit-workspace {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.edit-card h2 { margin-top: 0; }
+.edit-card p, .edit-steps { color: var(--muted); line-height: 1.6; }
+.edit-steps { padding-left: 20px; }
+.edit-label { display: block; margin: 16px 0 8px; }
+.edit-card input[type="password"],
+.edit-form input[type="text"],
+.edit-form input[type="number"],
+.edit-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #0a1628;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.edit-form textarea { min-height: 88px; resize: vertical; }
+.edit-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--muted); }
+.edit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.edit-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: #0a1628;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.edit-btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--line); }
+.edit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.edit-status { min-height: 1.4em; color: var(--muted); }
+.edit-status.ok { color: var(--ok); }
+.edit-status.err { color: var(--danger); }
+.edit-toolbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.edit-layout { display: grid; gap: 16px; margin-top: 12px; }
+@media (min-width: 860px) {
+  .edit-layout { grid-template-columns: 220px minmax(0, 1fr); }
+}
+.edit-nav { display: flex; flex-direction: column; gap: 6px; }
+.edit-nav button {
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.edit-nav button.active { border-color: var(--line); background: rgba(251, 191, 36, 0.08); color: var(--gold); }
+.edit-field { margin-bottom: 14px; }
+.edit-field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.edit-group, .edit-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.edit-group h3, .edit-item h4 { margin: 0 0 10px; font-size: 16px; }
+.edit-item-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.edit-mini {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font: inherit;
+}
