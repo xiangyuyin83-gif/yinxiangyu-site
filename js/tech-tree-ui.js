@@ -459,7 +459,7 @@
 
   function renderNotes(projectId, stages, ui, lang, treeUi, esc) {
     if (!treeUi.notesOpen || !treeUi.openStage) return "";
-    const notes = loadNotes(projectId).filter((n) => n.nodeId === treeUi.openStage);
+    const notes = loadNotes(projectId);
     const types = ui.noteTypes || [];
     const stage = stages.find((s) => s.id === treeUi.openStage);
     const selectedNode = treeUi.noteNodeId == null ? treeUi.openStage : treeUi.noteNodeId;
@@ -555,7 +555,7 @@
           ? `<div class="tt-confirm"><p>${esc(uiText(ui, "resetWarning", lang))}</p><button type="button" class="tt-reject" id="tree-reset-confirm">${esc(uiText(ui, "confirmReset", lang))}</button><button type="button" class="btn-ghost" id="tree-reset-cancel">${esc(uiText(ui, "cancel", lang))}</button></div>`
           : `<button type="button" class="tt-reset-btn" id="tree-reset">${esc(uiText(ui, "resetProgress", lang))}</button>`}
       </div>
-      ${open ? `<button type="button" class="tt-quick-note" id="tree-quick-note">${esc(uiText(ui, "quickNote", lang))}${notes.filter((n) => n.nodeId === open.id).length ? " · " + notes.filter((n) => n.nodeId === open.id).length : ""}</button>` : ""}
+      ${open ? `<button type="button" class="tt-quick-note" id="tree-quick-note">${esc(uiText(ui, "quickNote", lang))}${notes.length ? " · " + notes.length : ""}</button>` : ""}
       ${renderNotes(project.id, stages, ui, lang, treeUi, esc)}
     `;
   }
@@ -827,7 +827,7 @@
       window.setTimeout(() => {
         if (!treeUi.noteSaved) return;
         treeUi.noteSaved = false;
-        if (treeUi.notesOpen) rerender();
+        document.querySelector(".tt-note-saved")?.remove();
       }, 1800);
     });
     document.querySelectorAll("[data-note-del]").forEach((btn) => {

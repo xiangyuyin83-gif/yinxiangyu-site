@@ -168,6 +168,54 @@ test("科技树文案、锁定卡片和项目公开同步按同一浏览器工�
   window.close();
 });
 
+test("笔记对话框保存未关联或其他阶段的笔记后仍显示这两条", async () => {
+  const dom = await ready("#/tech-tree");
+  const { document } = dom.window;
+  const window = dom.window;
+  document.querySelector('input[name="name"]').value = "笔记可见性";
+  document.querySelector('input[name="name"]').dispatchEvent(new window.Event("input", { bubbles: true }));
+  document.querySelector("#tree-create-form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+  await delay();
+  document.querySelector('.tt-card[data-stage="idea"]').click();
+  await delay();
+  document.querySelector("#tree-quick-note").click();
+  await delay();
+
+  const noteBox = document.querySelector("#tree-note-text");
+  noteBox.value = "未关联的笔记";
+  noteBox.dispatchEvent(new window.Event("input", { bubbles: true }));
+  document.querySelector('[data-note-type="insight"]').click();
+  await delay();
+  assert.equal(document.querySelector("#tree-note-text").value, "未关联的笔记");
+  document.querySelector("#tree-note-node").value = "";
+  document.querySelector("#tree-note-node").dispatchEvent(new window.Event("change", { bubbles: true }));
+  document.querySelector("#tree-note-save").click();
+  await delay();
+  let list = document.querySelector(".tt-note-list").textContent;
+  assert.match(list, /未关联的笔记/);
+  assert.match(list, /行业洞察/);
+  assert.match(list, /未关联节点/);
+
+  const secondBox = document.querySelector("#tree-note-text");
+  secondBox.value = "关联到验证需求的笔记";
+  secondBox.dispatchEvent(new window.Event("input", { bubbles: true }));
+  document.querySelector('[data-note-type="data"]').click();
+  await delay();
+  assert.equal(document.querySelector("#tree-note-text").value, "关联到验证需求的笔记");
+  document.querySelector("#tree-note-node").value = "validate";
+  document.querySelector("#tree-note-node").dispatchEvent(new window.Event("change", { bubbles: true }));
+  document.querySelector("#tree-note-save").click();
+  await delay();
+  list = document.querySelector(".tt-note-list").textContent;
+  assert.match(list, /未关联的笔记/);
+  assert.match(list, /关联到验证需求的笔记/);
+  assert.match(list, /数据/);
+  assert.match(list, /验证需求/);
+  assert.ok(document.querySelector("#tree-note-node"));
+  assert.match(document.querySelector("#tree-quick-note").textContent, /· 2/);
+  window.close();
+});
+
 test("六个阶段都完成后，项目公开把该项目放进已结束", async () => {
   const stages = JSON.parse(read("data/tech-tree.json")).stages.map((s) => s.id);
   const dom = await ready("#/projects");
