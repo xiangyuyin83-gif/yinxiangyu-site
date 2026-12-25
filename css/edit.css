@@ -89,6 +89,16 @@ body {
 }
 .edit-group h3, .edit-item h4 { margin: 0 0 10px; font-size: 16px; }
 .edit-item-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.edit-projects { margin-bottom: 16px; }
+.edit-projects h2 { margin: 0 0 8px; font-size: 18px; }
+.edit-projects p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
+.edit-project-row {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0;
+}
+.edit-project-row strong { display: block; }
+.edit-project-row span { color: var(--muted); font-size: 13px; }
+.edit-project-row .edit-mini { color: var(--danger); border-color: rgba(251, 113, 133, 0.35); }
 .edit-mini {
   border: 1px solid var(--line);
   background: transparent;

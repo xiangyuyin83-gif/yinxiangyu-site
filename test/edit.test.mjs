@@ -130,6 +130,7 @@ function loadEditPage() {
   const html = read("edit.html")
     .replace('<script src="./js/data-bundle.js"></script>', `<script>${read("js/data-bundle.js")}</script>`)
     .replace('<script src="./js/content-files.js"></script>', `<script>${read("js/content-files.js")}</script>`)
+    .replace('<script src="./js/tech-tree-ui.js"></script>', `<script>${read("js/tech-tree-ui.js")}</script>`)
     .replace('<script src="./js/edit.js"></script>', `<script>${read("js/edit.js")}</script>`);
   const files = contentFiles();
   const dom = new JSDOM(html, {
@@ -213,5 +214,33 @@ test("所有者验证通过后能渲染全部分区，数组对象条目也能�
   const siteForm = page.window.document.querySelector("#section-form").textContent;
   assert.match(siteForm, /第 1 条/);
   assert.match(siteForm, /第 5 条/);
+  page.window.close();
+});
+
+test("编辑入口能删除这台浏览器里的科技树项目，并说明其他访客看不到", async () => {
+  const page = loadEditPage();
+  const now = new Date().toISOString();
+  page.window.localStorage.setItem("xingyu-tech-projects-v1", JSON.stringify([
+    { id: "local-1", name: "1", goal: "1", createdAt: now, updatedAt: now },
+  ]));
+  page.window.confirm = () => true;
+  await new Promise((resolve) => page.window.document.addEventListener("DOMContentLoaded", resolve));
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  page.window.document.querySelector("#token-input").value = "local-mock-token";
+  page.window.document.querySelector("#login-btn").click();
+  await new Promise((resolve) => setTimeout(resolve, 80));
+
+  const panel = page.window.document.querySelector("#project-delete-panel");
+  assert.match(panel.textContent, /项目公开上的项目/);
+  assert.match(panel.textContent, /其他访客本来就看不到/);
+  assert.match(panel.textContent, /1/);
+  const del = panel.querySelector('[data-project-del="local"]');
+  assert.ok(del);
+  del.click();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(JSON.parse(page.window.localStorage.getItem("xingyu-tech-projects-v1") || "[]").length, 0);
+  assert.match(page.window.document.querySelector("#project-delete-status").textContent, /其他访客本来就看不到/);
+  assert.doesNotMatch(read("edit.html"), /ghp_|github_pat_/);
+  assert.doesNotMatch(read("js/edit.js"), /ghp_|github_pat_/);
   page.window.close();
 });

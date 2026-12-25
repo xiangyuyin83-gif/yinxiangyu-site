@@ -128,6 +128,20 @@
     return y + "-" + m + "-" + day;
   }
 
+  function deleteLocalProject(id) {
+    const raw = String(id || "").replace(/^tech-/, "");
+    if (!raw) return false;
+    const projects = loadProjects().filter((p) => p.id !== raw);
+    saveProjects(projects);
+    try {
+      localStorage.removeItem(LS_TREE_PREFIX + raw);
+      localStorage.removeItem(LS_NOTES_PREFIX + raw);
+    } catch {}
+    const active = readJSON(LS_ACTIVE, null);
+    if (active === raw) setActive(projects[0] ? projects[0].id : null);
+    return true;
+  }
+
   function publicRows(techTree) {
     const stages = (techTree && techTree.stages) || [];
     return loadProjects().map((project) => {
@@ -399,10 +413,12 @@
         <div class="tt-actions">
           <button type="button" class="tt-reject" data-seal-open="${esc(stage.id)}">${esc(uiText(ui, "rejectDirection", lang))}</button>
           ${treeUi.completeAsk === stage.id
-            ? `<div class="tt-confirm">
+            ? `<div class="tt-complete-confirm">
                 <p>${esc(uiText(ui, "confirmComplete", lang))}</p>
-                <button type="button" class="btn-create" data-complete="${esc(stage.id)}">${esc(uiText(ui, "confirmCompleteBtn", lang))}</button>
-                <button type="button" class="btn-ghost" data-complete-cancel>${esc(uiText(ui, "wait", lang))}</button>
+                <div class="tt-complete-confirm-btns">
+                  <button type="button" class="tt-confirm-lock" data-complete="${esc(stage.id)}">${esc(uiText(ui, "confirmCompleteBtn", lang))}</button>
+                  <button type="button" class="tt-wait" data-complete-cancel>${esc(uiText(ui, "wait", lang))}</button>
+                </div>
               </div>`
             : `<button type="button" class="tt-complete ${counts.all ? "ready" : ""}" data-complete-ask="${esc(stage.id)}" ${counts.all ? "" : "disabled"}>${esc(counts.all ? uiText(ui, "completeStage", lang) : uiText(ui, "needMore", lang, { count: counts.total - counts.done }))}</button>`}
         </div>
@@ -439,7 +455,7 @@
       </div>
       <div class="tt-bar"><i id="tree-progress-bar" style="width:${counts.total ? Math.round(counts.done / counts.total * 100) : 0}%"></i></div>
       <p class="muted" id="tree-progress-state">${esc(stateLine)}</p>
-      <div class="tt-groups">${choiceHtml}${plainHtml}</div>
+      <div class="tt-groups ${counts.plain.length === 4 ? "cols-2" : "cols-3"}">${choiceHtml}${plainHtml}</div>
       ${actions}
       ${sealed && failures.length ? `<div class="tt-fail-archive"><p>${esc(uiText(ui, "failReasonArchive", lang))}</p><ul>${failures.map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul></div>` : ""}
     </section>`;
@@ -840,5 +856,5 @@
     });
   }
 
-  window.XingyuTechTree = { render, bind, publicRows };
+  window.XingyuTechTree = { render, bind, publicRows, deleteLocalProject };
 })();

@@ -50,6 +50,12 @@
           </div>
         </div>
         <p class="edit-status" id="save-status" role="status"></p>
+        <section class="edit-card edit-projects" id="project-delete-panel">
+          <h2>项目公开上的项目</h2>
+          <p id="project-delete-note">这里列出项目公开页会显示的项目。仓库台账里的项目，删除后要点「保存到仓库」才会从公开页拿掉。科技树项目只存在这台浏览器里，删除只影响这台浏览器，其他访客本来就看不到。</p>
+          <div id="project-delete-list"></div>
+          <p class="edit-status" id="project-delete-status" role="status"></p>
+        </section>
         <div class="edit-layout">
           <nav class="edit-nav" id="section-nav" aria-label="内容分区"></nav>
           <div class="edit-form" id="section-form"></div>
@@ -58,6 +64,7 @@
     </div>
     <script src="./js/data-bundle.js"></script>
     <script src="./js/content-files.js"></script>
+    <script src="./js/tech-tree-ui.js"></script>
     <script src="./js/edit.js"></script>
   </body>
 </html>

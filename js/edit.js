@@ -288,9 +288,53 @@
     form.appendChild(wrap);
   }
 
+  function localTechProjects() {
+    if (!window.XingyuTechTree || typeof window.XingyuTechTree.publicRows !== "function") return [];
+    try {
+      const tree = (window.__LOCAL_REPLICA_DATA__ && window.__LOCAL_REPLICA_DATA__.techTree) || {};
+      return window.XingyuTechTree.publicRows(tree) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderProjectDeletes() {
+    const box = $("#project-delete-list");
+    if (!box || !state.data) return;
+    const biz = (state.data.ledger && state.data.ledger.ledgerRows) || [];
+    const res = (state.data.ledgerResearch && state.data.ledgerResearch.ledgerRows) || [];
+    const local = localTechProjects();
+    const rows = [
+      ...biz.map((row, index) => ({ kind: "ledger", index, name: row.name || "未命名", pitch: row.pitch || "", status: row.status || "", source: "仓库商业项目" })),
+      ...res.map((row, index) => ({ kind: "research", index, name: row.name || "未命名", pitch: row.pitch || "", status: row.status || "", source: "仓库研究项目" })),
+      ...local.map((row) => ({ kind: "local", id: row.id, name: row.name || "未命名", pitch: row.pitch || "", status: row.status || "", source: "这台浏览器的科技树项目" })),
+    ];
+    if (!rows.length) {
+      box.innerHTML = `<p class="edit-empty">项目公开页现在没有可删的项目。</p>`;
+      return;
+    }
+    box.innerHTML = rows.map((row) => `
+      <div class="edit-project-row">
+        <div>
+          <strong>${escapeHtml(row.name)}</strong>
+          <span>${escapeHtml(row.source)} · ${escapeHtml(row.status || "未标状态")}${row.pitch ? " · " + escapeHtml(row.pitch) : ""}</span>
+        </div>
+        <button class="edit-mini" type="button" data-project-del="${row.kind}" data-index="${row.index ?? ""}" data-id="${escapeHtml(row.id || "")}">删除</button>
+      </div>`).join("");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function renderEditor() {
     renderNav();
     renderForm();
+    renderProjectDeletes();
   }
 
   async function saveToRepo() {
@@ -405,6 +449,29 @@
       if (!btn) return;
       state.section = btn.getAttribute("data-section");
       renderEditor();
+    });
+    $("#project-delete-panel")?.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-project-del]");
+      if (!btn || !state.data) return;
+      const kind = btn.getAttribute("data-project-del");
+      const status = $("#project-delete-status");
+      if (kind === "local") {
+        const id = btn.getAttribute("data-id");
+        const name = btn.closest(".edit-project-row")?.querySelector("strong")?.textContent || "这个项目";
+        if (!window.confirm("删除「" + name + "」？这只会从这台浏览器去掉，其他访客本来就看不到只存在这台浏览器里的项目。")) return;
+        window.XingyuTechTree?.deleteLocalProject(id);
+        renderProjectDeletes();
+        setStatus(status, "已从这台浏览器删除。其他访客本来就看不到只存在这台浏览器里的项目。", "ok");
+        return;
+      }
+      const index = Number(btn.getAttribute("data-index"));
+      const list = kind === "research" ? state.data.ledgerResearch.ledgerRows : state.data.ledger.ledgerRows;
+      const row = list[index];
+      if (!row) return;
+      if (!window.confirm("从仓库台账删除「" + (row.name || "未命名") + "」？删除后还要点「保存到仓库」，公开页才会更新。")) return;
+      list.splice(index, 1);
+      renderEditor();
+      setStatus(status, "已从编辑中的台账去掉。请点「保存到仓库」，公开页才会更新。", "ok");
     });
     $("#section-form").addEventListener("click", (ev) => {
       const add = ev.target.closest("[data-add]");
