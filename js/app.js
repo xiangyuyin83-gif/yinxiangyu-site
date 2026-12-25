@@ -192,8 +192,21 @@
       <div class="footer-bottom">© ${t(brand.nameZh, brand.nameEn)}</div>`;
   }
 
+  function techTreeLedgerRows() {
+    if (!window.XingyuTechTree || typeof window.XingyuTechTree.publicRows !== "function") return [];
+    try {
+      return window.XingyuTechTree.publicRows(DATA.techTree) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function businessLedgerRows() {
+    return [...(DATA.ledger.ledgerRows || []), ...techTreeLedgerRows()];
+  }
+
   function counts() {
-    const biz = DATA.ledger.ledgerRows || [];
+    const biz = businessLedgerRows();
     const res = DATA.ledgerResearch.ledgerRows || [];
     const all = [...biz, ...res];
     return {
@@ -491,7 +504,7 @@
   function renderProjects(query) {
     const view = query.view || "all";
     const tab = state.projectTab || "business";
-    const biz = DATA.ledger.ledgerRows || [];
+    const biz = businessLedgerRows();
     const res = DATA.ledgerResearch.ledgerRows || [];
     const all = [...biz.map((r) => ({ ...r, _kind: "biz" })), ...res.map((r) => ({ ...r, _kind: "res" }))];
     const grave = all.filter((r) => r.graveTag || r.status === "已结束" || r.status === "搁置");
@@ -510,7 +523,7 @@
     const bodyRows = (rows) => rows.map((r) => `<tr style="cursor:pointer" onclick="location.hash='#/ledger/${r.id}'">
         <td>${r.seq ?? "—"}</td>
         <td>${r.name || empty("generic")}</td>
-        <td class="muted">${r.pitch || "—"}</td>
+        <td class="muted">${r.pitch || r.goal || "—"}</td>
         <td class="muted">${r.updated || r.start || "—"}</td>
       </tr>`).join("");
 
@@ -581,6 +594,8 @@
   function findLedger(id) {
     const a = (DATA.ledger.ledgerRows || []).find((r) => r.id === id);
     if (a) return a;
+    const local = techTreeLedgerRows().find((r) => r.id === id);
+    if (local) return local;
     return (DATA.ledgerResearch.ledgerRows || []).find((r) => r.id === id) || null;
   }
 
@@ -595,10 +610,10 @@
       <div class="about-card">
         <div class="muted">${t("编号", "Seq")} · ${row?.seq ?? "—"} · ${row ? statusBadge(row.status) : "—"}</div>
         <div class="muted" style="margin-top:8px">${t("起止", "Span")} · ${row?.start || "—"} · ${t("投入天数", "Days")} · ${row?.days ?? "—"}</div>
-        <p class="muted" style="margin-top:12px">${row?.pitch || empty("generic")}</p>
+        <p class="muted" style="margin-top:12px">${row?.pitch || row?.goal || empty("generic")}</p>
       </div>
       <h2 style="margin-top:24px">${t("详情分区", "Detail sections")}</h2>
-      <div class="empty">${empty("detail")}</div>
+      <div class="empty">${row?.fromTechTree ? t("这个项目来自本浏览器的创业科技树，进度只保存在这台设备上。", "This project comes from the tech tree in this browser. Progress stays on this device.") : empty("detail")}</div>
     `;
   }
 
