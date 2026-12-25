@@ -125,7 +125,7 @@ window.__LOCAL_REPLICA_DATA__ = {
       "titleLeadEn": "I'm building a company solo, with AI",
       "titleHighlightZh": "全部公开，无论成败",
       "titleHighlightEn": "and publishing every step — including the failures",
-      "subtitleZh": "一个人从西安起步，用 AI 不断尝试的真实记录",
+      "subtitleZh": "一个人从零起步，用 AI 不断尝试的真实记录",
       "subtitleEn": "A real record of one person starting out in Xi'an, figuring it out with AI step by step.",
       "ctaZh": "看看我的项目",
       "ctaEn": "See my projects",
