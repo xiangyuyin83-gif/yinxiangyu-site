@@ -613,69 +613,9 @@
     `;
   }
 
-  function treeProgress() {
-    try { return JSON.parse(localStorage.getItem(LS_TREE) || "{}"); } catch { return {}; }
-  }
-
-  function treeHasProject() {
-    const prog = treeProgress();
-    return !!(prog && prog.projectName);
-  }
-
   function renderTechTree() {
-    const d = DATA.techTree;
-    const prog = treeProgress();
-    const hasProject = treeHasProject();
-    const hero = `
-      <div class="page-hero center page-narrow-tech">
-        <div class="page-kicker">${d.intro.kicker}</div>
-        <h1 class="page-title">${t(d.intro.titleZh, d.intro.titleEn)}</h1>
-        <p class="tech-vision">${t(d.intro.visionZh || "", d.intro.visionEn || "")}</p>
-        <p class="page-sub">${t(d.intro.subtitleZh, d.intro.subtitleEn)}</p>
-      </div>`;
-    if (!hasProject) {
-      return `
-        ${hero}
-        <div class="tech-create max-w-form">
-          <div class="tech-create-card">
-            <p class="tech-create-rocket" aria-hidden="true">🚀</p>
-            <h2 class="tech-create-title">${t("创建你的第一个项目", "Create your first project")}</h2>
-            <p class="tech-create-desc">${t("每个项目都有独立的科技树进度、逐条填写、笔记库和每日打卡，随时切换、互不干扰。", "Every project gets its own tech tree progress, item-by-item answers, notes and daily check-ins. Switch between them any time; they don't interfere with each other.")}</p>
-            <form id="tree-create-form" class="tech-create-form" autocomplete="off">
-              <div class="tech-field">
-                <label>${t("项目叫什么？", "Project name?")}</label>
-                <input name="name" type="text" required maxlength="80" placeholder="${t("例：双语对照翻译插件", "e.g. bilingual translation plugin")}" />
-              </div>
-              <div class="tech-field">
-                <label>${t("一句话目标（可选）", "One-line goal (optional)")}</label>
-                <input name="goal" type="text" maxlength="160" placeholder="${t("例：为读外文的人，做真正好用的网页双语对照翻译", "e.g. a really good bilingual web translator")}" />
-              </div>
-              <button class="btn-create" type="submit" disabled>${t("创建并开始解锁 →", "Create and unlock →")}</button>
-            </form>
-          </div>
-        </div>`;
-    }
-    const stages = prog.stages || {};
-    return `
-      ${hero}
-      <div class="tech-toolbar">
-        <div class="muted">${t("当前项目", "Current project")} · <strong>${prog.projectName || ""}</strong>${prog.projectGoal ? " · " + prog.projectGoal : ""}</div>
-        <button class="btn-ghost" id="tree-reset" type="button">${t("重置当前项目进度", "Reset progress")}</button>
-      </div>
-      <div class="stage-grid">
-        ${d.stages
-          .map((s) => {
-            const done = !!stages[s.id];
-            return `<div class="stage ${done ? "done" : ""}" data-stage="${s.id}">
-              <span class="check">${done ? "✓" : ""}</span>
-              <div class="muted">${s.no}</div>
-              <h3>${t(s.titleZh, s.titleEn)}</h3>
-              <p class="muted">${t(s.descZh, s.descEn)}</p>
-            </div>`;
-          })
-          .join("")}
-      </div>
-    `;
+    if (window.XingyuTechTree) return window.XingyuTechTree.render({ DATA, state, t, esc });
+    return `<div class="empty">${t("科技树还没加载。", "Tech tree is not loaded.")}</div>`;
   }
 
   function renderMapLike(kind) {
@@ -1131,33 +1071,7 @@
       });
     });
     if (routeName === "tech-tree") {
-      $("#tree-reset")?.addEventListener("click", () => { localStorage.removeItem(LS_TREE); route(); });
-      const form = $("#tree-create-form");
-      const nameInput = form?.querySelector('input[name="name"]');
-      const createBtn = form?.querySelector(".btn-create");
-      const syncCreateBtn = () => { if (createBtn && nameInput) createBtn.disabled = !nameInput.value.trim(); };
-      nameInput?.addEventListener("input", syncCreateBtn);
-      syncCreateBtn();
-      form?.addEventListener("submit", (ev) => {
-        ev.preventDefault();
-        const fd = new FormData(form);
-        const name = String(fd.get("name") || "").trim();
-        const goal = String(fd.get("goal") || "").trim();
-        if (!name) return;
-        localStorage.setItem(LS_TREE, JSON.stringify({ projectName: name, projectGoal: goal, stages: {} }));
-        route();
-      });
-      document.querySelectorAll(".stage").forEach((el) => {
-        el.addEventListener("click", () => {
-          const id = el.getAttribute("data-stage");
-          const prog = treeProgress();
-          if (!prog.projectName) return;
-          prog.stages = prog.stages || {};
-          prog.stages[id] = !prog.stages[id];
-          localStorage.setItem(LS_TREE, JSON.stringify(prog));
-          route();
-        });
-      });
+      window.XingyuTechTree?.bind({ DATA, state, t, route, $ });
     }
     if (["internet-map", "industry-top", "crowdfunding"].includes(routeName)) {
       const chips = [...document.querySelectorAll(".map-chip")];
@@ -1261,7 +1175,17 @@
   }
 
 
+  function applyTheme(theme) {
+    if (theme === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+  }
+
+  function savedTheme() {
+    try { return localStorage.getItem("xingyu-theme") === "light" ? "light" : "dark"; } catch { return "dark"; }
+  }
+
   function setupThemeToggle() {
+    applyTheme(savedTheme());
     const btn = $("#theme-btn");
     if (!btn || btn.dataset.bound === "1") return;
     btn.dataset.bound = "1";
@@ -1271,12 +1195,12 @@
       const sun = btn.querySelector(".theme-icon-sun");
       if (moon) moon.hidden = light;
       if (sun) sun.hidden = !light;
+      btn.setAttribute("aria-label", light ? t("切换至深色主题", "Switch to dark theme") : t("切换至白天模式", "Switch to light theme"));
     };
     sync();
     btn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      if (next === "light") document.documentElement.dataset.theme = "light";
-      else delete document.documentElement.dataset.theme;
+      applyTheme(next);
       try { localStorage.setItem("xingyu-theme", next); } catch {}
       sync();
     });

@@ -1000,50 +1000,891 @@ window.__LOCAL_REPLICA_DATA__ = {
       "titleZh": "像贪吃蛇一样，蜿蜒推进直到「赚到钱」",
       "titleEn": "Wind forward, step by step, until it earns",
       "visionZh": "愿景 · 让天下没有难做的创业",
-      "visionEn": "Vision",
+      "visionEn": "Vision · Make entrepreneurship easier for everyone",
       "subtitleZh": "每一步都要把条目逐条填上有效内容才能完成；完成即锁定、不可撤销。未解锁的阶段只会显示小预览，不泄露内容。「想法」阶段写猜测没关系，到「验证需求」才要求真金白银的证据。",
       "subtitleEn": "Each stage is filled item by item. Progress stays in this browser."
+    },
+    "ui": {
+      "placeholderIdeaZh": "写下你的猜测 / 观察到的情况…",
+      "placeholderIdeaEn": "Write down your guess / what you've observed…",
+      "placeholderValidateZh": "写下证据 / 真实反馈…",
+      "placeholderValidateEn": "Write down the evidence / real feedback…",
+      "placeholderDefaultZh": "写下你的情况 / 结论…",
+      "placeholderDefaultEn": "Write down your situation / conclusion…",
+      "hintIdeaZh": "这一阶段填的就是「猜测」，没关系——先把它们写下来，后面「验证需求」会逐条换成真金白银的证据。",
+      "hintIdeaEn": "At this stage you're filling in guesses, and that's fine — write them down first.",
+      "hintValidateZh": "从这开始动真格：真实付费 / 定金才算证据，点赞、口嗨、免费注册一律不算；验证不过就止损换方向。",
+      "hintValidateEn": "Only real payments or deposits count as evidence.",
+      "hintDefaultZh": "把真实情况写下来；还没验证的部分，在进入下一步之前尽量换成证据。",
+      "hintDefaultEn": "Write down how things really are.",
+      "failHintZh": "写下失败原因…",
+      "failHintEn": "Write why this direction failed…",
+      "needPrevStageZh": "需完成上一阶段",
+      "needPrevStageEn": "Finish the previous stage first",
+      "clickForUnlockZh": "点击查看解锁条件（不显示内容）",
+      "clickForUnlockEn": "Click to see unlock conditions (content stays hidden)",
+      "cardSealedZh": "已封存 · 查看失败原因",
+      "cardSealedEn": "Sealed · see why it failed",
+      "cardPreviewZh": "小预览",
+      "cardPreviewEn": "Preview",
+      "cardCollapseZh": "收起",
+      "cardCollapseEn": "Collapse",
+      "cardViewRecordZh": "查看记录",
+      "cardViewRecordEn": "View record",
+      "cardExpandZh": "展开填写",
+      "cardExpandEn": "Fill in",
+      "createFirstTitleZh": "创建你的第一个项目",
+      "createFirstTitleEn": "Create your first project",
+      "createFirstDescZh": "每个项目都有独立的科技树进度、逐条填写和笔记，随时切换、互不干扰。",
+      "createFirstDescEn": "Every project gets its own tech tree progress, item-by-item answers, and notes.",
+      "projectNameLabelZh": "项目叫什么？",
+      "projectNameLabelEn": "Project name?",
+      "projectNamePlaceholderZh": "给这个项目起个名字",
+      "projectNamePlaceholderEn": "Name this project",
+      "projectGoalLabelZh": "一句话目标（可选）",
+      "projectGoalLabelEn": "One-line goal (optional)",
+      "projectGoalPlaceholderZh": "这个项目要做成什么",
+      "projectGoalPlaceholderEn": "What this project should achieve",
+      "createAndStartZh": "创建并开始解锁 →",
+      "createAndStartEn": "Create and unlock →",
+      "currentProjectZh": "当前项目",
+      "currentProjectEn": "Current project",
+      "collapseZh": "收起",
+      "collapseEn": "Collapse",
+      "newProjectZh": "＋ 新建项目",
+      "newProjectEn": "+ New project",
+      "deleteProjectZh": "删除",
+      "deleteProjectEn": "Delete",
+      "newProjectNameLabelZh": "项目名（必填）",
+      "newProjectNameLabelEn": "Project name (required)",
+      "newProjectGoalLabelZh": "一句话目标（可选，切换栏会展示）",
+      "newProjectGoalLabelEn": "One-line goal (optional)",
+      "createProjectZh": "创建项目",
+      "createProjectEn": "Create project",
+      "deleteConfirmZh": "删除「{name}」？该项目的科技树进度、逐条填写和笔记将一并删除，不可恢复。",
+      "deleteConfirmEn": "Delete “{name}”? Progress, answers, and notes for this project will be removed.",
+      "confirmDeleteZh": "确认删除",
+      "confirmDeleteEn": "Delete",
+      "cancelZh": "取消",
+      "cancelEn": "Cancel",
+      "allDoneZh": "你已经走完了整棵科技树——「稳定赚钱」达成。",
+      "allDoneEn": "You have finished the whole tech tree.",
+      "unlockConditionZh": "解锁条件：",
+      "unlockConditionEn": "Unlock condition: ",
+      "unlockDoneZh": "完成 {list}",
+      "unlockDoneEn": "Complete {list}",
+      "unlockPreviewZh": "解锁后才能查看：阶段目标、{groups} 组细则、共 {items} 条行动项。",
+      "unlockPreviewEn": "Unlock to view the stage goal, {groups} groups, and {items} items.",
+      "doneZh": "已做",
+      "doneEn": "Done",
+      "pathLabelZh": "路径 {letter}",
+      "pathLabelEn": "Path {letter}",
+      "choiceRequiredZh": "必做二选一：任选一条路径，把它所有条目填完即完成（计入进度条）；另一条不用填。",
+      "choiceRequiredEn": "Pick one path and fill every item on it. The other path is optional.",
+      "lockedPlaceholderZh": "完成上一阶段后才可填写",
+      "lockedPlaceholderEn": "Fill this after the previous stage is done",
+      "badgeSealedZh": "已否定 · 失败封存（不可编辑）",
+      "badgeSealedEn": "Sealed as failed",
+      "badgeLockedZh": "未解锁",
+      "badgeLockedEn": "Locked",
+      "badgeInProgressZh": "进行中 {done}/{total}",
+      "badgeInProgressEn": "In progress {done}/{total}",
+      "badgeDoneZh": "已完成 · 已锁定",
+      "badgeDoneEn": "Done · locked",
+      "sectionGuideZh": "阶段指引",
+      "sectionGuideEn": "Stage guide",
+      "milestonePrefixZh": "完成标志 ·",
+      "milestonePrefixEn": "Done when ·",
+      "sectionFillZh": "逐条落实 · 每条都要写出有效内容",
+      "sectionFillEn": "Fill every item with real content",
+      "sectionFillChoiceZh": "逐条落实 · 每条都要写出有效内容（二选一必做：任选一条做完）",
+      "sectionFillChoiceEn": "Fill every item. One of the two paths is required.",
+      "stateSealedZh": "本阶段已被否定封存：验证失败、方向终止，内容只读。想重来只能「重置当前项目进度」。",
+      "stateSealedEn": "This stage is sealed. Reset progress to start over.",
+      "stateLockedZh": "本阶段完成后已锁定，内容只读。想重来的话，只能使用页面底部的「重置当前项目进度」。",
+      "stateLockedEn": "This stage is locked. Use reset at the bottom to start over.",
+      "stateNotUnlockedZh": "先完成上一阶段，才能开始填写本阶段。",
+      "stateNotUnlockedEn": "Finish the previous stage first.",
+      "stateAllFilledZh": "全部填完，可以完成本阶段、解锁下一步了。",
+      "stateAllFilledEn": "Every item is filled. You can complete this stage.",
+      "stateRemainingZh": "再完成 {count} 项，即可完成本阶段。",
+      "stateRemainingEn": "{count} items left before this stage can be completed.",
+      "sealedBannerZh": "本阶段已被否定封存——方向终止，不可再编辑",
+      "sealedBannerEn": "This stage is sealed and cannot be edited",
+      "lockedBannerZh": "本阶段已完成并锁定（不可撤销）",
+      "lockedBannerEn": "This stage is complete and locked",
+      "rejectDirectionZh": "否定这个方向",
+      "rejectDirectionEn": "Reject this direction",
+      "confirmCompleteZh": "确认完成？完成后本阶段内容将永久锁定、不可再改，只能整树重置。",
+      "confirmCompleteEn": "Complete this stage? It will lock and cannot be edited unless you reset.",
+      "confirmCompleteBtnZh": "确认完成并锁定",
+      "confirmCompleteBtnEn": "Complete and lock",
+      "waitZh": "先等等",
+      "waitEn": "Wait",
+      "completeStageZh": "完成本阶段 → 解锁下一步",
+      "completeStageEn": "Complete stage → unlock next",
+      "needMoreZh": "还需完成 {count} 项",
+      "needMoreEn": "{count} items left",
+      "confirmSealZh": "确认封存？本阶段将永久锁定为失败：内容与失败原因不可再编辑，后续阶段也不会解锁，只能整树重置。",
+      "confirmSealEn": "Seal this stage as failed? Later stages will stay locked until you reset.",
+      "confirmSealBtnZh": "确认封存",
+      "confirmSealBtnEn": "Seal",
+      "sealPromptZh": "这一步验证失败、走不下去了？写下失败原因，然后封存本阶段——封存后内容不可再编辑，后续阶段也不会解锁。",
+      "sealPromptEn": "If this step failed, write the reason and seal the stage.",
+      "writeReasonAndSealZh": "写下原因并封存",
+      "writeReasonAndSealEn": "Write the reason and seal",
+      "failReasonArchiveZh": "失败原因（封存档案）",
+      "failReasonArchiveEn": "Failure record",
+      "progressNoteZh": "进度按项目保存在本浏览器。阶段完成即锁定，想重走当前项目，可以重置进度。新建的项目只留在这台浏览器的科技树里，不会写进项目公开页。",
+      "progressNoteEn": "Progress stays in this browser. New projects stay on the tech tree and do not appear on the public projects page.",
+      "resetWarningZh": "将清空当前项目的全部阶段进度与填写内容，且不可恢复。确定？",
+      "resetWarningEn": "This clears all progress and answers for the current project. Continue?",
+      "confirmResetZh": "确认清空",
+      "confirmResetEn": "Reset",
+      "resetProgressZh": "重置当前项目进度",
+      "resetProgressEn": "Reset current project progress",
+      "quickNoteZh": "记一笔",
+      "quickNoteEn": "Note",
+      "stageNotesZh": "在本阶段沉淀的信息",
+      "stageNotesEn": "Notes from this stage",
+      "closeZh": "关闭",
+      "closeEn": "Close",
+      "notePlaceholderZh": "记下在这个阶段发现的行业洞察、聊出的关键信息、数据或避坑法则…",
+      "notePlaceholderEn": "Jot down an insight, fact, pitfall, or idea from this stage…",
+      "noteSaveZh": "记下来",
+      "noteSaveEn": "Save note",
+      "noteEmptyZh": "还没有沉淀的信息。",
+      "noteEmptyEn": "No notes yet.",
+      "noteDelZh": "删除",
+      "noteDelEn": "Delete",
+      "noteTypes": [
+        {
+          "id": "insight",
+          "zh": "行业洞察",
+          "en": "Insight"
+        },
+        {
+          "id": "data",
+          "zh": "数据",
+          "en": "Data"
+        },
+        {
+          "id": "rule",
+          "zh": "避坑法则",
+          "en": "Pitfall"
+        },
+        {
+          "id": "idea",
+          "zh": "灵感",
+          "en": "Idea"
+        }
+      ]
     },
     "stages": [
       {
         "id": "idea",
-        "no": "01",
-        "titleZh": "想法",
-        "titleEn": "Idea",
-        "descZh": "这一阶段填的就是「猜测」，没关系——先把它们写下来，后面「验证需求」会逐条换成真金白银的证据。",
-        "descEn": "This stage records guesses."
+        "tag": "SEED",
+        "icon": "bulb",
+        "color": "gold",
+        "titleZh": "起点 · 想法",
+        "titleEn": "Starting Point · The Idea",
+        "descZh": "你有一个人群，他们有一个真实的「痛」，痛到愿意为此花钱解决。这里只谈「人」和「痛」，不谈产品。先找到最痛、最舍得花钱的那批人。",
+        "descEn": "You have a group of people with a real pain — one bad enough that they'll pay to fix it. This stage is only about the people and the pain, not the product. First, find the ones hurting most and most willing to spend.",
+        "milestoneZh": "圈定 1 个具体人群，说出他们的痛点、现状解法与付费意愿",
+        "milestoneEn": "Pick one specific group of people, and state their pain, how they solve it today, and whether they'll pay",
+        "principleZh": null,
+        "principleEn": null,
+        "prerequisites": [],
+        "unlockNoteZh": null,
+        "unlockNoteEn": null,
+        "subnodes": [
+          {
+            "titleZh": "人群画像",
+            "titleEn": "Who They Are",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "是谁在痛？全职独立 / 副业 / 学生 / 小老板？",
+                "textEn": "Who's in pain? Full-time indie / side project / student / small business owner?"
+              },
+              {
+                "textZh": "他们在哪出没？（GitHub、推特/X、小红书、B 站、微信群、社区论坛）",
+                "textEn": "Where do they hang out? (GitHub, X/Twitter, Xiaohongshu (RED), Bilibili, WeChat groups, community forums)"
+              },
+              {
+                "textZh": "现在他们怎么解决这个痛？花了多少钱？愿意为更好的方案付费吗？",
+                "textEn": "How do they solve this pain right now? How much do they spend? Would they pay for something better?"
+              }
+            ]
+          },
+          {
+            "titleZh": "痛点识别",
+            "titleEn": "Naming the Pain",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "这痛是每天都有，还是偶尔想起？有多急？",
+                "textEn": "Does this pain hit every day, or only now and then? How urgent is it?"
+              },
+              {
+                "textZh": "区分「嘴上抱怨」和「已经在为别的方式花钱」",
+                "textEn": "Tell apart people who just complain and people already paying for some other workaround"
+              },
+              {
+                "textZh": "你手里已经有什么迹象 / 证据？哪怕还不硬",
+                "textEn": "What signs or evidence do you already have? Even if it's still soft"
+              }
+            ]
+          },
+          {
+            "titleZh": "付费假设",
+            "titleEn": "The Payment Hypothesis",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "你能比现在更快 / 更省 / 更好吗？具体省多少？",
+                "textEn": "Can you be faster / cheaper / better than what exists? How much, exactly?"
+              },
+              {
+                "textZh": "写出你的想法一句话：为谁、解决什么、凭什么付钱",
+                "textEn": "Write your idea in one sentence: for whom, solving what, and why they should pay"
+              },
+              {
+                "textZh": "把假设拆成可证伪的一句话，方便后面验证",
+                "textEn": "Turn the hypothesis into one sentence that could be proven wrong, so you can test it later"
+              }
+            ]
+          },
+          {
+            "titleZh": "竞争观察",
+            "titleEn": "Watching the Competition",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "有人做类似的事吗？他们怎么获客、怎么收费？",
+                "textEn": "Is anyone doing something similar? How do they get users, and how do they charge?"
+              },
+              {
+                "textZh": "他们的用户吐槽什么？那就是你的机会",
+                "textEn": "What do their users complain about? That's your opening"
+              },
+              {
+                "textZh": "你的坑位是哪个：谁在痛、为什么大厂看不上、他们愿意付多少钱？",
+                "textEn": "What's your slot: who's in pain, why the big companies ignore it, and how much will they pay?"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "validate",
-        "no": "02",
+        "tag": "VALIDATE",
+        "icon": "search",
+        "color": "blue",
         "titleZh": "验证需求",
-        "titleEn": "Validate",
-        "descZh": "从这开始动真格：真实付费 / 定金才算证据，点赞、口嗨、免费注册一律不算；验证不过就止损换方向。",
-        "descEn": "Only real payment or deposit counts as evidence."
+        "titleEn": "Validate the Demand",
+        "descZh": "先用「服务」的方式去测，看能不能真的收到钱。目标是拿到硬核证据：有人愿意为「解决这个痛」掏钱。这里还没到写代码的时候。",
+        "descEn": "Test it as a service first and see whether money actually changes hands. The goal is hard evidence: someone willing to pay to have this pain solved. This is still not the time to write code.",
+        "milestoneZh": "拿到第一笔真实付费或定金（口头答应、免费试用一律不算）",
+        "milestoneEn": "Get your first real payment or deposit — a verbal yes or a free trial doesn't count",
+        "principleZh": "为什么第一个也不能免费？免费只筛出白嫖党，付费才筛出真痛的人——免费名额拿去换案例 / 晒单授权，付费订单才算验证证据。",
+        "principleEn": "Why can't even the first one be free? Free only filters for freeloaders; paying filters for people in real pain. Trade free slots for case studies and permission to show their order — only paid orders count as proof.",
+        "prerequisites": [
+          "idea"
+        ],
+        "unlockNoteZh": "解锁前置：已完成「想法」阶段。此时仍不能开发。",
+        "unlockNoteEn": "Unlocks after: the Idea stage is done. You still don't build anything yet.",
+        "subnodes": [
+          {
+            "titleZh": "路径 A · 直接问业内人士",
+            "titleEn": "Path A · Ask People in the Industry",
+            "choiceGroup": "insider",
+            "items": [
+              {
+                "textZh": "找 3 个行业内的人聊：这个需求是真的吗？",
+                "textEn": "Talk to 3 people in the field: is this demand real?"
+              },
+              {
+                "textZh": "问他们现在怎么解决、愿意为更好买单吗？",
+                "textEn": "Ask how they solve it now, and whether they'd pay for something better"
+              },
+              {
+                "textZh": "记录他们的原始回答，作为一手弹药",
+                "textEn": "Write down their raw answers as first-hand ammunition"
+              },
+              {
+                "textZh": "问「你会买吗」，不如问「你现在是怎么付钱的」",
+                "textEn": "Don't ask “would you buy this?” Ask “how do you pay for this today?”"
+              }
+            ]
+          },
+          {
+            "titleZh": "路径 B · 装成用户研究竞品",
+            "titleEn": "Path B · Pose as a User and Study Competitors",
+            "choiceGroup": "insider",
+            "items": [
+              {
+                "textZh": "装成目标用户，去试用 2-3 个同类产品，把功能和价格全记下来",
+                "textEn": "Act like a target user, try 2–3 similar products, and write down every feature and price"
+              },
+              {
+                "textZh": "记清楚：价格档位 / 怎么收费（订阅还是买断）/ 哪里难用 / 用户吐槽什么",
+                "textEn": "Note it all down: price tiers / how they charge (subscription or one-time) / what's clumsy / what users complain about"
+              },
+              {
+                "textZh": "把报价原样记下来——这就是你的定价锚",
+                "textEn": "Copy their prices down exactly as they are — that's your pricing anchor"
+              },
+              {
+                "textZh": "顺便看他们怎么获客、用什么话术，学过来",
+                "textEn": "While you're there, see how they get users and what copy they use, and borrow it"
+              }
+            ]
+          },
+          {
+            "titleZh": "用户访谈",
+            "titleEn": "User Interviews",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "先用钩子换开口——但要先收钱：低价首单 / 定金 / 红包买时间",
+                "textEn": "Use a hook to get them talking — but charge first: a cheap first order / a deposit / a red packet for their time"
+              },
+              {
+                "textZh": "去哪找 10+ 个目标用户：社区、评论区、群聊、转介绍、线下活动",
+                "textEn": "Where to find 10+ target users: communities, comment sections, group chats, referrals, offline events"
+              },
+              {
+                "textZh": "开场用「帮你省钱」而不是「做调研」——顺带问清现状和花费",
+                "textEn": "Open with “let me save you money,” not “I'm doing research” — and work in questions about their setup and spending"
+              },
+              {
+                "textZh": "优先捞「已经在花钱解决」的人，把原话记下来当文案素材",
+                "textEn": "Go after people already paying for a workaround first, and save their exact words as copy material"
+              }
+            ]
+          },
+          {
+            "titleZh": "服务式验证（先收钱）",
+            "titleEn": "Validate It as a Service (Get Paid First)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "到几号、看到几个付费，就继续，否则就换方向？",
+                "textEn": "By what date, and after how many payments, do you keep going — and if not, when do you change direction?"
+              },
+              {
+                "textZh": "你现在怎么在不写代码的情况下，人工把服务交付出去？",
+                "textEn": "Right now, how do you deliver this service by hand, without writing code?"
+              },
+              {
+                "textZh": "你的第一单是什么？卖了什么？",
+                "textEn": "What was your first order? What did you sell?"
+              },
+              {
+                "textZh": "做了几单？一共收了多少钱？钱到账了吗？（定金也算）",
+                "textEn": "How many orders did you take? How much did you collect in total? Did the money actually arrive? (Deposits count)"
+              }
+            ]
+          },
+          {
+            "titleZh": "合同与收款（不签钱就不动）",
+            "titleEn": "Contracts and Getting Paid (No Money, No Work)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "开工前，钱和范围写在纸面上了吗？（微信口头说的不算）",
+                "textEn": "Before you start, are the money and the scope on paper? (A WeChat promise doesn't count)"
+              },
+              {
+                "textZh": "试用也要签吗？签成什么样？",
+                "textEn": "Does a trial need a contract too? What does it say?"
+              },
+              {
+                "textZh": "对公客户走采购，谁是真正签字的那个人？",
+                "textEn": "For a company buying through procurement, who actually signs?"
+              },
+              {
+                "textZh": "付款节点怎么切？",
+                "textEn": "How do you split the payments?"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "mvp",
-        "no": "03",
+        "tag": "MVP",
+        "icon": "rocket",
+        "color": "emerald",
         "titleZh": "极简 MVP",
-        "titleEn": "MVP",
-        "descZh": "把真实情况写下来；还没验证的部分，在进入下一步之前尽量换成证据。",
-        "descEn": "Write down the real situation before moving on."
+        "titleEn": "The Minimum Product",
+        "descZh": "把验证过的服务，沉淀成一个极简产品雏形。重点是「离开你自己也能跑」——不再靠你逐单忙。砍到只剩核心。",
+        "descEn": "Turn the validated service into a stripped-down first version of a product. The point is that it runs without you — no more grinding through orders one at a time. Cut it down to the core.",
+        "milestoneZh": "做出最小可用产品，有人持续在用、愿意付费",
+        "milestoneEn": "Ship the smallest usable product, with people using it regularly and willing to pay",
+        "principleZh": null,
+        "principleEn": null,
+        "prerequisites": [
+          "validate"
+        ],
+        "unlockNoteZh": "🔒 解锁前置：完成「验证需求」阶段后解锁。",
+        "unlockNoteEn": "🔒 Unlocks after: the Validate the Demand stage is complete.",
+        "subnodes": [
+          {
+            "titleZh": "服务 → 产品雏形",
+            "titleEn": "Service → First Product",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "把你亲自动手的服务步骤，挑出可复用的固化成产品",
+                "textEn": "Take the service steps you do by hand and lock the repeatable ones into the product"
+              },
+              {
+                "textZh": "先服务后产品：别闭门造车",
+                "textEn": "Service first, product second: don't build in a vacuum"
+              },
+              {
+                "textZh": "用户买的是结果，产品只是交付结果的方式",
+                "textEn": "Users buy the result; the product is just how you deliver it"
+              },
+              {
+                "textZh": "从 1 个核心环节切入，别急着做平台",
+                "textEn": "Start with one core step — don't rush to build a platform"
+              }
+            ]
+          },
+          {
+            "titleZh": "极简原则（其实很难）",
+            "titleEn": "Keep It Minimal (Harder Than It Sounds)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "砍到只留「验证核心价值」的最小集合",
+                "textEn": "Cut down to the smallest set that proves the core value"
+              },
+              {
+                "textZh": "功能越少越容易有人用，上线越快",
+                "textEn": "The fewer features, the more likely people use it — and the faster you ship"
+              },
+              {
+                "textZh": "先做小工具验证，甚至可以先不做 AI",
+                "textEn": "Validate with a small tool first — you may not even need AI yet"
+              },
+              {
+                "textZh": "做出来没人要的 demo，是你最大的浪费",
+                "textEn": "A demo nobody wants is your biggest waste"
+              }
+            ]
+          },
+          {
+            "titleZh": "可离开性（关键）",
+            "titleEn": "Can It Run Without You? (Key)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "流程能否自动化/外包，不绑死在你一个人身上？",
+                "textEn": "Can the process be automated or outsourced, so it isn't tied to you alone?"
+              },
+              {
+                "textZh": "用户独立能否自助跑通核心环节？",
+                "textEn": "Can users get through the core step on their own?"
+              },
+              {
+                "textZh": "哪些步骤要靠你？把它们列为「要产品化的部分」",
+                "textEn": "Which steps still need you? List them as “to be made into product features”"
+              },
+              {
+                "textZh": "现在人不在的时候，产品能自己跑起来吗？卡在哪一步？",
+                "textEn": "With you away, does the product keep running? Where does it stall?"
+              }
+            ]
+          },
+          {
+            "titleZh": "范围把控",
+            "titleEn": "Watch the Scope",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "你准备砍掉哪些功能，先做到「可用」？",
+                "textEn": "Which features are you cutting to get to “usable”?"
+              },
+              {
+                "textZh": "每两周问自己：这是最小了吗？",
+                "textEn": "Every two weeks, ask yourself: is this the smallest version?"
+              },
+              {
+                "textZh": "超纲的功能进 backlog，不在本版做",
+                "textEn": "Anything beyond scope goes in the backlog, not this release"
+              },
+              {
+                "textZh": "验证一个功能要不要写代码，先问「不写行吗」",
+                "textEn": "Before writing code to test a feature, ask “can I test it without code?”"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "acquire",
-        "no": "04",
-        "titleZh": "获客收费",
-        "titleEn": "Acquire & charge",
-        "descZh": "把真实情况写下来；还没验证的部分，在进入下一步之前尽量换成证据。",
-        "descEn": "Write down the real situation before moving on."
+        "tag": "GROW",
+        "icon": "megaphone",
+        "color": "purple",
+        "titleZh": "获客 + 收费",
+        "titleEn": "Getting Users + Charging",
+        "descZh": "扩大内测，让更多目标用户看到你并付费。这是独立开发者最常卡住的一环——不是产品不行，是没人知道。",
+        "descEn": "Open the beta wider so more target users find you and pay. This is where indie developers get stuck most often — not because the product is bad, but because nobody knows about it.",
+        "milestoneZh": "稳定有一批付费用户，且获客路径可复制",
+        "milestoneEn": "A steady group of paying users, with a repeatable way to reach them",
+        "principleZh": "客户一直在用、就是不付钱，不是快成了，是最危险的信号——试用人数只涨不付，不是自传播，是他在用你的免费劳动力。",
+        "principleEn": "A client who keeps using it but never pays isn't almost closing — that's the most dangerous signal there is. Trial seats that only grow and never convert aren't word of mouth; he's getting your free labor.",
+        "prerequisites": [
+          "mvp"
+        ],
+        "unlockNoteZh": "解锁前置：已完成「极简 MVP」。",
+        "unlockNoteEn": "Unlocks after: The Minimum Product is done.",
+        "subnodes": [
+          {
+            "titleZh": "获客方式",
+            "titleEn": "Ways to Get Users",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "内容营销：干货文章 / 拆解失败案例 / 方法论",
+                "textEn": "Content: how-to articles / teardowns of failed cases / methodology"
+              },
+              {
+                "textZh": "短视频：封面大字筛人（如「只给还在手工干 XX 的人」）",
+                "textEn": "Short video: big words on the cover to filter people (like “only for people still doing XX by hand”)"
+              },
+              {
+                "textZh": "社区发帖：GitHub、推特/X、知乎、小红书、B 站——你的用户在哪就发哪",
+                "textEn": "Post in communities: GitHub, X/Twitter, Zhihu, Xiaohongshu (RED), Bilibili — go wherever your users are"
+              },
+              {
+                "textZh": "免费工具/免费诊断引流 → 私域沉淀 → 转化付费",
+                "textEn": "Free tool or free audit to pull people in → gather them in your own channel → convert to paid"
+              },
+              {
+                "textZh": "合作 / 互相引流 / 插到别人的群里做价值",
+                "textEn": "Partner up / cross-promote / add value inside other people's groups"
+              }
+            ]
+          },
+          {
+            "titleZh": "平台选择（看你的用户在哪）",
+            "titleEn": "Choosing Platforms (Where Your Users Are)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "你的用户是开发者？→ GitHub、推特/X、掘金、即刻",
+                "textEn": "Are your users developers? → GitHub, X/Twitter, Juejin, Jike"
+              },
+              {
+                "textZh": "面向上班族/副业 → 小红书、知乎、公众号",
+                "textEn": "Office workers and side-hustlers → Xiaohongshu (RED), Zhihu, WeChat official accounts"
+              },
+              {
+                "textZh": "面向小老板 → 短视频（抖音/视频号）",
+                "textEn": "Small business owners → short video (Douyin / WeChat Channels)"
+              },
+              {
+                "textZh": "选 1–2 个主阵地深耕，别四处撒网",
+                "textEn": "Pick 1–2 main channels and go deep — don't scatter your net everywhere"
+              }
+            ]
+          },
+          {
+            "titleZh": "文案与钩子",
+            "titleEn": "Copy and Hooks",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "标题直接点出人群 + 痛点（如「只给还在手工做报表的人」）",
+                "textEn": "Put the group and the pain right in the title (like “only for people still building reports by hand”)"
+              },
+              {
+                "textZh": "前 3 秒就筛选：拉对的人进来",
+                "textEn": "Filter in the first 3 seconds: pull in the right people"
+              },
+              {
+                "textZh": "文案只讲「算账」：省多少时间 / 省多少成本 / 多赚多少",
+                "textEn": "Copy should only do the math: time saved / cost saved / extra money made"
+              },
+              {
+                "textZh": "结尾给一个低门槛钩子：免费工具 / 免费试用，每日限 N 名额",
+                "textEn": "End with a low-friction hook: a free tool or free trial, limited to N slots a day"
+              }
+            ]
+          },
+          {
+            "titleZh": "信任建设（内容先存款）",
+            "titleEn": "Building Trust (Make Deposits First)",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "内容先做存款，不做取款",
+                "textEn": "Make deposits with your content before you make withdrawals"
+              },
+              {
+                "textZh": "采编真实失败案例当弹药库",
+                "textEn": "Collect real failure cases as your ammunition"
+              },
+              {
+                "textZh": "展示你的专业与真实过程，别硬广",
+                "textEn": "Show your expertise and the real process — no hard selling"
+              },
+              {
+                "textZh": "案例脱敏 + 模糊定量：如「显著降低 30% 无效沟通」",
+                "textEn": "Strip names from cases and fuzz the numbers: e.g. “cut wasted back-and-forth by around 30%”"
+              }
+            ]
+          },
+          {
+            "titleZh": "收费训练",
+            "titleEn": "Practice Charging",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "给免费/试用设明确期限，到期收费",
+                "textEn": "Give free or trial access a clear deadline, then charge when it's up"
+              },
+              {
+                "textZh": "别怕流失就不敢收钱——试用太久会烂尾",
+                "textEn": "Don't dodge charging for fear of losing people — trials that run too long fizzle out"
+              },
+              {
+                "textZh": "先练敢于开口收第一笔钱",
+                "textEn": "Start by practicing the nerve to ask for the first payment"
+              },
+              {
+                "textZh": "预收款 / 定金 = 最强的需求证据",
+                "textEn": "Prepayment or a deposit = the strongest proof of demand"
+              }
+            ]
+          },
+          {
+            "titleZh": "复制路径",
+            "titleEn": "Repeat the Path",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "拆解第一个付费客户：当初哪一环打动了他？",
+                "textEn": "Break down your first paying customer: which step actually won them over?"
+              },
+              {
+                "textZh": "把这条成功路径复制到同类人群",
+                "textEn": "Copy that successful path to similar groups of people"
+              },
+              {
+                "textZh": "被邀进来的人是不是对的？先筛人再转化",
+                "textEn": "Are the people you invite the right ones? Filter first, then convert"
+              }
+            ]
+          }
+        ]
       },
       {
-        "id": "earn",
-        "no": "05",
+        "id": "optimize",
+        "tag": "REFINE",
+        "icon": "wrench",
+        "color": "orange",
+        "titleZh": "优化 MVP",
+        "titleEn": "Improve the Product",
+        "descZh": "围绕付费用户的高价值反馈迭代，每只做一件让用户更想用的核心改进。用数据替代情绪。",
+        "descEn": "Iterate on the high-value feedback from paying users, one core improvement at a time that makes people want to use it more. Replace feelings with data.",
+        "milestoneZh": "核心指标持续上升，留存稳定",
+        "milestoneEn": "Core numbers keep climbing, retention holds steady",
+        "principleZh": "让你改功能的人，不一定是会付钱的人——提需求的人和签字的人可能不是同一个，先确认谁掏钱，再决定改不改。",
+        "principleEn": "The person asking you for more features isn't necessarily the one who pays — the one requesting and the one signing may not be the same person. Confirm who pays before you decide to build it.",
+        "prerequisites": [
+          "acquire"
+        ],
+        "unlockNoteZh": "解锁前置：已完成「获客 + 收费」。",
+        "unlockNoteEn": "Unlocks after: Getting Users + Charging is done.",
+        "subnodes": [
+          {
+            "titleZh": "数据驱动",
+            "titleEn": "Let Data Decide",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "只看硬核指标：付费、留存、复购、续费",
+                "textEn": "Look only at hard numbers: payments, retention, repeat purchases, renewals"
+              },
+              {
+                "textZh": "浏览量、点赞这类虚荣指标，不算数",
+                "textEn": "Vanity numbers like views and likes don't count"
+              },
+              {
+                "textZh": "你最近一次复盘，用的是哪个硬核数据？",
+                "textEn": "In your last review, which hard number did you use?"
+              },
+              {
+                "textZh": "记录漏斗：进来多少人 → 付费多少 → 流失在哪",
+                "textEn": "Track the funnel: how many come in → how many pay → where they drop off"
+              }
+            ]
+          },
+          {
+            "titleZh": "收集反馈",
+            "titleEn": "Collect Feedback",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "主动问收费用户：什么最有用 / 最想改进",
+                "textEn": "Ask paying users directly: what's most useful / what should improve"
+              },
+              {
+                "textZh": "观察用户使用路径，哪里卡住",
+                "textEn": "Watch how users move through the product and where they get stuck"
+              },
+              {
+                "textZh": "别只听「还不错」——追着问「哪些地方让你想退款」",
+                "textEn": "Don't settle for “it's pretty good” — push with “what would make you ask for a refund?”"
+              }
+            ]
+          },
+          {
+            "titleZh": "小步快跑迭代",
+            "titleEn": "Small, Fast Iterations",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "每周聚焦 1 个核心改进",
+                "textEn": "Focus on one core improvement each week"
+              },
+              {
+                "textZh": "只做让用户更愿意付钱 / 持续用的事",
+                "textEn": "Only do things that make users more willing to pay or keep using it"
+              },
+              {
+                "textZh": "每次改动可度量：改前改后对比数据",
+                "textEn": "Make every change measurable: compare the numbers before and after"
+              }
+            ]
+          },
+          {
+            "titleZh": "横盘怎么办",
+            "titleEn": "When Things Flatline",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "连续 4 周核心指标横盘，重新审视需求方向",
+                "textEn": "If core numbers stay flat 4 weeks running, take another look at the demand you picked"
+              },
+              {
+                "textZh": "是获客问题、产品问题，还是定价问题？用四归因",
+                "textEn": "Is it a user-acquisition problem, a product problem, or a pricing problem? Run the four-part diagnosis"
+              },
+              {
+                "textZh": "该换方向就换，把尝试沉淀成避坑法则",
+                "textEn": "If it's time to change direction, change — and turn the attempt into a rule for avoiding that trap"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "tag": "STEADY",
+        "icon": "trophy",
+        "color": "red",
         "titleZh": "稳定赚钱",
-        "titleEn": "Steady revenue",
-        "descZh": "进度按项目保存在本浏览器。阶段完成即锁定，想重走当前项目，可以重置进度。",
-        "descEn": "Progress is saved in this browser."
+        "titleEn": "Steady Income",
+        "descZh": "现金流稳定，路径可复制。这时才谈规模化、产品化、甚至做成系统/社区。从一个单子，变成一个系统。",
+        "descEn": "Cash flow is steady and the path repeats. Only now do you talk about scaling, making it a real product, even turning it into a system or a community. From one order to one system.",
+        "milestoneZh": "稳定营收，可复制可放大，形成自己的方法论",
+        "milestoneEn": "Steady revenue, repeatable and scalable, with a method of your own",
+        "principleZh": null,
+        "principleEn": null,
+        "prerequisites": [
+          "optimize"
+        ],
+        "unlockNoteZh": "解锁前置：已完成「优化 MVP」。",
+        "unlockNoteEn": "Unlocks after: Improve the Product is done.",
+        "subnodes": [
+          {
+            "titleZh": "规模化",
+            "titleEn": "Scaling",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "把第一个付费客户的成功路径，稳定复制",
+                "textEn": "Repeat your first paying customer's path reliably"
+              },
+              {
+                "textZh": "把重复劳动沉淀为工具 / SaaS（先服务后产品）",
+                "textEn": "Turn repetitive work into tools or software (service first, product second)"
+              },
+              {
+                "textZh": "10+ 稳定付费客户后再谈扩张",
+                "textEn": "Don't talk expansion until you have 10+ steady paying customers"
+              },
+              {
+                "textZh": "建立可重复的获客 → 转化 → 交付 SOP",
+                "textEn": "Build a repeatable procedure for getting users → converting → delivering"
+              }
+            ]
+          },
+          {
+            "titleZh": "留存与口碑",
+            "titleEn": "Retention and Word of Mouth",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "让老用户满意，复购/续费/转介绍",
+                "textEn": "Keep existing users happy so they buy again, renew, and refer others"
+              },
+              {
+                "textZh": "定期回访，维护核心种子用户",
+                "textEn": "Check in regularly and look after your core early users"
+              },
+              {
+                "textZh": "最近每月有多少客户是转介绍来的？",
+                "textEn": "Last month, how many customers came from referrals?"
+              }
+            ]
+          },
+          {
+            "titleZh": "产品化 / 价格阶梯",
+            "titleEn": "Productizing / Price Tiers",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "单次买断 → 订阅 → 高客单服务，逐层变现",
+                "textEn": "One-time purchase → subscription → high-ticket service, earning at each layer"
+              },
+              {
+                "textZh": "设计你的三档定价：引流 / 主打 / 利润",
+                "textEn": "Design three price tiers: entry / main / profit"
+              },
+              {
+                "textZh": "把服务标准化，才能脱离你本人扩张",
+                "textEn": "Standardize the service so it can grow without you"
+              }
+            ]
+          },
+          {
+            "titleZh": "形成体系",
+            "titleEn": "Building the System",
+            "choiceGroup": null,
+            "items": [
+              {
+                "textZh": "把走过的每一步沉淀成方法论",
+                "textEn": "Turn every step you took into a method you can repeat"
+              },
+              {
+                "textZh": "让「赚到钱」从运气变成可复制的系统",
+                "textEn": "Make earning money a repeatable system instead of luck"
+              },
+              {
+                "textZh": "把你的过程本身，做成内容反哺获客",
+                "textEn": "Turn the process itself into content that feeds back into getting users"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
