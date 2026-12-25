@@ -180,10 +180,11 @@
   }
 
   function labelFor(key) {
-    if (FIELD_LABELS[key]) return FIELD_LABELS[key];
-    if (key.endsWith("Zh")) return key.slice(0, -2) + " 中文";
-    if (key.endsWith("En")) return key.slice(0, -2) + " 英文";
-    return key;
+    const name = String(key);
+    if (FIELD_LABELS[name]) return FIELD_LABELS[name];
+    if (name.endsWith("Zh")) return name.slice(0, -2) + " 中文";
+    if (name.endsWith("En")) return name.slice(0, -2) + " 英文";
+    return name;
   }
 
   function isPlainObject(value) {
@@ -214,9 +215,13 @@
         const itemBox = document.createElement("div");
         itemBox.className = "edit-item";
         itemBox.innerHTML = `<div class="edit-item-head"><h4>第 ${index + 1} 条</h4><button class="edit-mini" type="button" data-del="${path}.${index}">删除</button></div>`;
-        if (isPlainObject(item) || Array.isArray(item)) {
-          const wrapParent = { [index]: item };
-          renderValue(itemBox, wrapParent, index, path + "." + index);
+        if (isPlainObject(item)) {
+          Object.keys(item).forEach((childKey) => {
+            renderValue(itemBox, item, childKey, path + "." + index + "." + childKey);
+          });
+        } else if (Array.isArray(item)) {
+          const wrapParent = { items: item };
+          renderValue(itemBox, wrapParent, "items", path + "." + index);
         } else {
           const field = document.createElement("div");
           field.className = "edit-field";

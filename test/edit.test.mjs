@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { TextDecoder, TextEncoder } from "node:util";
 import vm from "node:vm";
 import { JSDOM } from "jsdom";
 
@@ -111,4 +112,105 @@ test("公开首页和关于页仍显示原来的占位文字", async () => {
   assert.match(aboutText, /联系方式还没填写。/);
   assert.match(aboutText, /邮箱 \/ 微信占位/);
   about.window.close();
+});
+
+function encodeBase64(text) {
+  return Buffer.from(text, "utf8").toString("base64");
+}
+
+function contentFiles() {
+  const api = loadContentApi();
+  const files = { "js/data-bundle.js": read("js/data-bundle.js") };
+  for (const [, path] of api.FILE_MAP) files[path] = read(path);
+  return files;
+}
+
+function loadEditPage() {
+  const html = read("edit.html")
+    .replace('<script src="./js/data-bundle.js"></script>', `<script>${read("js/data-bundle.js")}</script>`)
+    .replace('<script src="./js/content-files.js"></script>', `<script>${read("js/content-files.js")}</script>`)
+    .replace('<script src="./js/edit.js"></script>', `<script>${read("js/edit.js")}</script>`);
+  const files = contentFiles();
+  const dom = new JSDOM(html, {
+    runScripts: "dangerously",
+    url: "http://127.0.0.1:4173/edit.html",
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      window.TextDecoder = TextDecoder;
+      window.TextEncoder = TextEncoder;
+      window.fetch = async (url) => {
+        const href = String(url);
+        const reply = (body, status = 200) => ({
+          ok: status >= 200 && status < 300,
+          status,
+          text: async () => JSON.stringify(body),
+        });
+        if (href.endsWith("/user")) return reply({ login: "xiangyuyin83-gif" });
+        if (href.includes("/repos/xiangyuyin83-gif/yinxiangyu-site") && !href.includes("/contents/") && !href.includes("/git/")) {
+          return reply({ permissions: { push: true } });
+        }
+        const match = href.match(/\/contents\/([^?]+)/);
+        if (match) {
+          const path = decodeURIComponent(match[1]);
+          if (!files[path]) return reply({ message: "Not Found" }, 404);
+          return reply({ encoding: "base64", content: encodeBase64(files[path]) });
+        }
+        return reply({ message: "unexpected " + href }, 500);
+      };
+    },
+  });
+  return dom;
+}
+
+test("所有者验证通过后能渲染全部分区，数组对象条目也能显示", async () => {
+  const page = loadEditPage();
+  await new Promise((resolve) => page.window.document.addEventListener("DOMContentLoaded", resolve));
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  page.window.document.querySelector("#token-input").value = "local-mock-token";
+  page.window.document.querySelector("#login-btn").click();
+  await new Promise((resolve) => setTimeout(resolve, 80));
+
+  const loginStatus = page.window.document.querySelector("#login-status").textContent;
+  assert.equal(loginStatus.includes("key.endsWith is not a function"), false, loginStatus);
+  assert.equal(page.window.document.querySelector("#editor-panel").hidden, false);
+  assert.equal(page.window.document.querySelector("#login-panel").hidden, true);
+
+  const api = loadContentApi();
+  const expected = {
+    site: ["首页", "一线自述", "商业研究", "#/about"],
+    home: ["我在用 AI 把想法变成现实", "这是我的全部家当"],
+    about: ["我是尹翔宇", "认识一下，加我微信"],
+    consult: ["第一条路 · 长期共创", "定制开发"],
+    researchMap: ["商业研究", "互联网世界地图"],
+    blog: ["赚钱", "商业模式"],
+    ledger: ["全部项目台账"],
+    ledgerResearch: ["研究项目台账"],
+    firsthand: ["一线自述"],
+    changelog: ["更新日志"],
+    techTree: ["想法", "验证需求"],
+    internetMap: ["互联网入口", "中国"],
+    industryTop: ["行业顶流"],
+    crowdfunding: ["众筹平台地图"],
+  };
+
+  for (const [key] of api.FILE_MAP) {
+    const button = page.window.document.querySelector(`[data-section="${key}"]`);
+    assert.ok(button, "缺少分区按钮 " + key);
+    button.click();
+    const form = page.window.document.querySelector("#section-form");
+    const text = form.textContent;
+    const values = [...form.querySelectorAll("input, textarea")].map((el) => el.value).join("\n");
+    const combined = text + "\n" + values;
+    assert.equal(combined.includes("key.endsWith is not a function"), false, key);
+    assert.ok(form.querySelectorAll("input, textarea").length > 0, key + " 没有可编辑字段");
+    for (const snippet of expected[key] || []) {
+      assert.match(combined, new RegExp(snippet.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), key + " 缺少 " + snippet);
+    }
+  }
+
+  page.window.document.querySelector('[data-section="site"]').click();
+  const siteForm = page.window.document.querySelector("#section-form").textContent;
+  assert.match(siteForm, /第 1 条/);
+  assert.match(siteForm, /第 5 条/);
+  page.window.close();
 });
