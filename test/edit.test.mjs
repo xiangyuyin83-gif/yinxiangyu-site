@@ -21,6 +21,7 @@ function loadContentApi() {
 function loadPublicPage(hash = "") {
   const html = read("index.html")
     .replace('<script src="./js/data-bundle.js"></script>', `<script>${read("js/data-bundle.js")}</script>`)
+    .replace('<script src="./js/tech-tree-ui.js"></script>', `<script>${read("js/tech-tree-ui.js")}</script>`)
     .replace('<script src="./js/app.js" data-root="./"></script>', `<script data-root="./">${read("js/app.js")}</script>`);
   const dom = new JSDOM(html, {
     runScripts: "dangerously",
