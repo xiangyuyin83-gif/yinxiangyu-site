@@ -128,6 +128,20 @@
     return y + "-" + m + "-" + day;
   }
 
+  function deleteLocalProject(id) {
+    const raw = String(id || "").replace(/^tech-/, "");
+    if (!raw) return false;
+    const projects = loadProjects().filter((p) => p.id !== raw);
+    saveProjects(projects);
+    try {
+      localStorage.removeItem(LS_TREE_PREFIX + raw);
+      localStorage.removeItem(LS_NOTES_PREFIX + raw);
+    } catch {}
+    const active = readJSON(LS_ACTIVE, null);
+    if (active === raw) setActive(projects[0] ? projects[0].id : null);
+    return true;
+  }
+
   function publicRows(techTree) {
     const stages = (techTree && techTree.stages) || [];
     return loadProjects().map((project) => {
@@ -399,10 +413,12 @@
         <div class="tt-actions">
           <button type="button" class="tt-reject" data-seal-open="${esc(stage.id)}">${esc(uiText(ui, "rejectDirection", lang))}</button>
           ${treeUi.completeAsk === stage.id
-            ? `<div class="tt-confirm">
+            ? `<div class="tt-complete-confirm">
                 <p>${esc(uiText(ui, "confirmComplete", lang))}</p>
-                <button type="button" class="btn-create" data-complete="${esc(stage.id)}">${esc(uiText(ui, "confirmCompleteBtn", lang))}</button>
-                <button type="button" class="btn-ghost" data-complete-cancel>${esc(uiText(ui, "wait", lang))}</button>
+                <div class="tt-complete-confirm-btns">
+                  <button type="button" class="tt-confirm-lock" data-complete="${esc(stage.id)}">${esc(uiText(ui, "confirmCompleteBtn", lang))}</button>
+                  <button type="button" class="tt-wait" data-complete-cancel>${esc(uiText(ui, "wait", lang))}</button>
+                </div>
               </div>`
             : `<button type="button" class="tt-complete ${counts.all ? "ready" : ""}" data-complete-ask="${esc(stage.id)}" ${counts.all ? "" : "disabled"}>${esc(counts.all ? uiText(ui, "completeStage", lang) : uiText(ui, "needMore", lang, { count: counts.total - counts.done }))}</button>`}
         </div>
@@ -439,7 +455,7 @@
       </div>
       <div class="tt-bar"><i id="tree-progress-bar" style="width:${counts.total ? Math.round(counts.done / counts.total * 100) : 0}%"></i></div>
       <p class="muted" id="tree-progress-state">${esc(stateLine)}</p>
-      <div class="tt-groups">${choiceHtml}${plainHtml}</div>
+      <div class="tt-groups ${counts.plain.length === 4 ? "cols-2" : "cols-3"}">${choiceHtml}${plainHtml}</div>
       ${actions}
       ${sealed && failures.length ? `<div class="tt-fail-archive"><p>${esc(uiText(ui, "failReasonArchive", lang))}</p><ul>${failures.map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul></div>` : ""}
     </section>`;
@@ -459,7 +475,7 @@
 
   function renderNotes(projectId, stages, ui, lang, treeUi, esc) {
     if (!treeUi.notesOpen || !treeUi.openStage) return "";
-    const notes = loadNotes(projectId).filter((n) => n.nodeId === treeUi.openStage);
+    const notes = loadNotes(projectId);
     const types = ui.noteTypes || [];
     const stage = stages.find((s) => s.id === treeUi.openStage);
     const selectedNode = treeUi.noteNodeId == null ? treeUi.openStage : treeUi.noteNodeId;
@@ -555,7 +571,7 @@
           ? `<div class="tt-confirm"><p>${esc(uiText(ui, "resetWarning", lang))}</p><button type="button" class="tt-reject" id="tree-reset-confirm">${esc(uiText(ui, "confirmReset", lang))}</button><button type="button" class="btn-ghost" id="tree-reset-cancel">${esc(uiText(ui, "cancel", lang))}</button></div>`
           : `<button type="button" class="tt-reset-btn" id="tree-reset">${esc(uiText(ui, "resetProgress", lang))}</button>`}
       </div>
-      ${open ? `<button type="button" class="tt-quick-note" id="tree-quick-note">${esc(uiText(ui, "quickNote", lang))}${notes.filter((n) => n.nodeId === open.id).length ? " · " + notes.filter((n) => n.nodeId === open.id).length : ""}</button>` : ""}
+      ${open ? `<button type="button" class="tt-quick-note" id="tree-quick-note">${esc(uiText(ui, "quickNote", lang))}${notes.length ? " · " + notes.length : ""}</button>` : ""}
       ${renderNotes(project.id, stages, ui, lang, treeUi, esc)}
     `;
   }
@@ -827,7 +843,7 @@
       window.setTimeout(() => {
         if (!treeUi.noteSaved) return;
         treeUi.noteSaved = false;
-        if (treeUi.notesOpen) rerender();
+        document.querySelector(".tt-note-saved")?.remove();
       }, 1800);
     });
     document.querySelectorAll("[data-note-del]").forEach((btn) => {
@@ -840,5 +856,5 @@
     });
   }
 
-  window.XingyuTechTree = { render, bind, publicRows };
+  window.XingyuTechTree = { render, bind, publicRows, deleteLocalProject };
 })();

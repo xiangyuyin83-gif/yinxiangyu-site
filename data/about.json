@@ -20,14 +20,15 @@
     "descEn": "Co-build, collab, or just chat — say what brings you.",
     "labelZh": "联系方式",
     "labelEn": "Contact",
-    "wechat": "",
-    "email": "",
+    "wechat": "Withgut",
+    "email": "xiangyuyin83@gmail.com",
     "hintZh": "邮箱 / 微信占位",
     "hintEn": "Email / WeChat placeholder",
     "expandZh": "展开联系",
     "expandEn": "Expand contact",
     "qrZh": "二维码占位",
-    "qrEn": "QR placeholder"
+    "qrEn": "QR placeholder",
+    "qrImage": "assets/wechat-qr.jpg"
   },
   "group": {
     "kickerZh": "进群",

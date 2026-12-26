@@ -89,6 +89,11 @@ window.__LOCAL_REPLICA_DATA__ = {
         "labelEn": "About"
       },
       {
+        "path": "edit.html",
+        "labelZh": "编辑",
+        "labelEn": "Edit"
+      },
+      {
         "path": "#/changelog",
         "labelZh": "更新日志",
         "labelEn": "Changelog"
@@ -113,10 +118,10 @@ window.__LOCAL_REPLICA_DATA__ = {
       "colContentEn": "Content",
       "colContactZh": "找我",
       "colContactEn": "Contact",
-      "contactLineZh": "联系方式还没填写。",
-      "contactLineEn": "Contact details not filled yet.",
-      "contactHintZh": "邮箱 / 微信占位",
-      "contactHintEn": "Email / WeChat placeholder"
+      "contactLineZh": "微信 Withgut",
+      "contactLineEn": "WeChat Withgut",
+      "contactHintZh": "xiangyuyin83@gmail.com",
+      "contactHintEn": "xiangyuyin83@gmail.com"
     }
   },
   "home": {
@@ -228,8 +233,8 @@ window.__LOCAL_REPLICA_DATA__ = {
         "whenEn": "After you've looked around",
         "titleZh": "想打个招呼？",
         "titleEn": "Want to say hi?",
-        "descZh": "联系方式还没填写。",
-        "descEn": "Contact details not filled yet.",
+        "descZh": "微信 Withgut · xiangyuyin83@gmail.com",
+        "descEn": "WeChat Withgut · xiangyuyin83@gmail.com",
         "ctaZh": "去看联系区",
         "ctaEn": "See contact",
         "path": "#/about?contact=1"
@@ -277,10 +282,10 @@ window.__LOCAL_REPLICA_DATA__ = {
     "contactBlock": {
       "titleZh": "看完这些，加我认识一下也行",
       "titleEn": "If you've read this far, say hello",
-      "descZh": "我的研究、方法、项目都在上面了——你看到的每一行都是真的。联系方式还没填写。可以先看看项目，或打开联系区占位。",
-      "descEn": "Research, method and projects are above. Contact details not filled yet.",
-      "badgeZh": "联系方式还没填写。",
-      "badgeEn": "Contact details not filled yet.",
+      "descZh": "我的研究、方法、项目都在上面了——你看到的每一行都是真的。微信 Withgut，邮箱 xiangyuyin83@gmail.com。",
+      "descEn": "Research, method and projects are above. WeChat Withgut, email xiangyuyin83@gmail.com.",
+      "badgeZh": "微信 Withgut · xiangyuyin83@gmail.com",
+      "badgeEn": "WeChat Withgut · xiangyuyin83@gmail.com",
       "primaryZh": "加我聊聊 →",
       "primaryEn": "Say hello →",
       "primaryPath": "#/about?contact=1",
@@ -1912,8 +1917,8 @@ window.__LOCAL_REPLICA_DATA__ = {
       "kicker": "我们可以怎么一起做",
       "titleZh": "我们可以怎么一起做",
       "titleEn": "How we can work together",
-      "subtitleZh": "共创、合作、聊天都欢迎。联系方式不在本副本中填写。",
-      "subtitleEn": "Contact details are left empty in this replica."
+      "subtitleZh": "共创、合作、聊天都欢迎。微信 Withgut，邮箱 xiangyuyin83@gmail.com。",
+      "subtitleEn": "Co-build, collab, or just chat. WeChat Withgut, email xiangyuyin83@gmail.com."
     },
     "sections": [
       {
@@ -1958,14 +1963,15 @@ window.__LOCAL_REPLICA_DATA__ = {
       "descEn": "Co-build, collab, or just chat — say what brings you.",
       "labelZh": "联系方式",
       "labelEn": "Contact",
-      "wechat": "",
-      "email": "",
+      "wechat": "Withgut",
+      "email": "xiangyuyin83@gmail.com",
       "hintZh": "邮箱 / 微信占位",
       "hintEn": "Email / WeChat placeholder",
       "expandZh": "展开联系",
       "expandEn": "Expand contact",
       "qrZh": "二维码占位",
-      "qrEn": "QR placeholder"
+      "qrEn": "QR placeholder",
+      "qrImage": "assets/wechat-qr.jpg"
     },
     "group": {
       "kickerZh": "进群",
