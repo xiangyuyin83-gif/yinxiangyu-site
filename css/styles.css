@@ -960,11 +960,21 @@ tr:hover td { background: rgba(15,37,72,0.45); }
   font-size: 13px;
   text-align: center;
 }
+.qr-image {
+  display: block;
+  box-sizing: border-box;
+  width: 220px;
+  height: auto;
+  background: #fff;
+}
 @media (min-width: 640px) {
   .qr-placeholder {
     width: 176px;
     height: 176px;
     min-height: 176px;
+  }
+  .qr-image {
+    width: 280px;
   }
 }
 .services-divider {
@@ -1424,8 +1434,7 @@ tr:hover td { background: rgba(15,37,72,0.45); }
    ≥768 已对齐的分栏与高度不动。 */
 @media (max-width: 767px) {
   .footer-inner { gap: 50px; }
-  .footer-cols .footer-contact-line { margin-bottom: 10px; line-height: 24px; }
-  .footer-cols .footer-contact-line:last-child { margin-bottom: 0; }
+  .footer-cols .footer-contact-line { margin-bottom: 0; line-height: 24px; }
 }
 
 /* ===== 2026-12-12 复核后退回修复（header-fix2） ===== */
@@ -3455,9 +3464,13 @@ body.is-home {
 .questions-cta p { margin-top: 0; margin-bottom: 20px; }
 .closing-band .mission-title { margin-top: 0; }
 
-/* 页脚 */
+/* 页脚「内容」「找我」对齐参考站：条目行高 24，相邻间距 10。后写规则盖住更早的收紧覆盖。 */
 .footer-brand .find-me { margin-top: 0; }
-.footer-cols a, .footer-cols p { line-height: 20px; margin-bottom: 0; }
+.footer-cols a, .footer-cols p { line-height: 24px; margin-bottom: 0; }
+.footer-cols a + a,
+.footer-cols p + p,
+.footer-cols a + p,
+.footer-cols p + a { margin-top: 10px; }
 
 /* 商业研究筛选：未选中描边 */
 .posts-section.page-narrow-research .filter-chip:not(.active),

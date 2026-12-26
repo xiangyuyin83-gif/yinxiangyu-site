@@ -88,6 +88,11 @@
       "labelEn": "About"
     },
     {
+      "path": "edit.html",
+      "labelZh": "编辑",
+      "labelEn": "Edit"
+    },
+    {
       "path": "#/changelog",
       "labelZh": "更新日志",
       "labelEn": "Changelog"
@@ -112,9 +117,9 @@
     "colContentEn": "Content",
     "colContactZh": "找我",
     "colContactEn": "Contact",
-    "contactLineZh": "联系方式还没填写。",
-    "contactLineEn": "Contact details not filled yet.",
-    "contactHintZh": "邮箱 / 微信占位",
-    "contactHintEn": "Email / WeChat placeholder"
+    "contactLineZh": "微信 Withgut",
+    "contactLineEn": "WeChat Withgut",
+    "contactHintZh": "xiangyuyin83@gmail.com",
+    "contactHintEn": "xiangyuyin83@gmail.com"
   }
 }

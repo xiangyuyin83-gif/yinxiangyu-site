@@ -43,11 +43,12 @@ function loadPublicPage(hash = "") {
   return dom;
 }
 
-test("公开首页加载打包数据，并且看不到编辑入口", () => {
+test("公开首页加载打包数据，编辑入口由页脚脚本渲染", () => {
   const html = read("index.html");
   assert.match(html, /js\/data-bundle\.js/);
-  assert.doesNotMatch(html, /edit\.html/);
-  assert.doesNotMatch(html, /编辑/);
+  assert.doesNotMatch(html, /github_pat_/);
+  assert.match(read("js/app.js"), /slice\(0, 6\)/);
+  assert.match(read("data/site.json"), /"labelZh": "编辑"/);
   const app = read("js/app.js");
   assert.match(app, /window\.__LOCAL_REPLICA_DATA__/);
   assert.match(app, /Object\.assign\(DATA, window\.__LOCAL_REPLICA_DATA__\)/);
@@ -59,9 +60,16 @@ test("打包数据和 data 内容文件一致，且包含关于页文案", () =>
   for (const [key, path] of api.FILE_MAP) {
     assert.equal(JSON.stringify(data[key]), JSON.stringify(JSON.parse(read(path))), path);
   }
-  assert.equal(data.about.contact.wechat, "");
-  assert.equal(data.about.contact.email, "");
+  assert.equal(data.about.contact.wechat, "Withgut");
+  assert.equal(data.about.contact.email, "xiangyuyin83@gmail.com");
+  assert.equal(data.about.contact.qrImage, "assets/wechat-qr.jpg");
+  assert.equal(data.about.group.hintZh, "群聊占位");
   assert.equal(data.site.brand.nameZh, "星宇");
+  assert.equal(data.home.hero.subtitleZh, "一个人从零起步，用 AI 不断尝试的真实记录");
+  assert.equal(
+    data.site.footerLinks.slice(0, 6).map((item) => item.labelZh).join("|"),
+    "商业研究|项目公开|创业科技树|关于我|编辑|更新日志",
+  );
 });
 
 test("改内容后会重写线上实际读取的打包文件", () => {
@@ -97,6 +105,7 @@ test("公开首页和关于页仍显示原来的占位文字", async () => {
   const homeText = home.window.document.body.textContent;
   assert.match(homeText, /我在用 AI 把想法变成现实/);
   assert.match(homeText, /这是我的全部家当/);
+  assert.match(homeText, /一个人从零起步，用 AI 不断尝试的真实记录/);
   assert.match(homeText, /联系方式还没填写/);
   assert.equal(home.window.document.querySelector("#brand-name").textContent, "星宇");
   home.window.close();
@@ -110,9 +119,37 @@ test("公开首页和关于页仍显示原来的占位文字", async () => {
   const aboutText = about.window.document.body.textContent;
   assert.match(aboutText, /我是尹翔宇/);
   assert.match(aboutText, /关于正文还没写，这里先留位置。/);
-  assert.match(aboutText, /联系方式还没填写。/);
-  assert.match(aboutText, /邮箱 \/ 微信占位/);
+  const contactBlock = about.window.document.querySelector("#contact");
+  assert.match(contactBlock.textContent, /微信 Withgut/);
+  assert.match(contactBlock.textContent, /xiangyuyin83@gmail.com/);
+  assert.doesNotMatch(contactBlock.textContent, /联系方式还没填写。/);
+  assert.doesNotMatch(contactBlock.textContent, /邮箱 \/ 微信占位/);
+  assert.match(aboutText, /群聊占位/);
+  const qr = about.window.document.querySelector("#contact .qr-image");
+  assert.ok(qr);
+  assert.equal(qr.getAttribute("src"), "./assets/wechat-qr.jpg");
   about.window.close();
+});
+
+test("页脚内容栏按参考间距排出编辑和更新日志，找我栏显示联系方式", async () => {
+  const home = loadPublicPage();
+  await new Promise((resolve) => home.window.document.addEventListener("DOMContentLoaded", resolve));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  const cols = [...home.window.document.querySelectorAll(".footer-cols > div")];
+  const contentLinks = [...cols[0].querySelectorAll("a")].map((a) => a.textContent.trim() + " " + a.getAttribute("href"));
+  assert.equal(
+    contentLinks.join("|"),
+    "商业研究 #/research-map|项目公开 #/projects|创业科技树 #/tech-tree|关于我 #/about|编辑 ./edit.html|更新日志 #/changelog",
+  );
+  const contactText = cols[1].textContent;
+  assert.match(contactText, /微信 Withgut/);
+  assert.match(contactText, /xiangyuyin83@gmail.com/);
+  assert.doesNotMatch(contactText, /联系方式还没填写/);
+  assert.doesNotMatch(contactText, /邮箱 \/ 微信占位/);
+  const css = read("css/styles.css");
+  assert.match(css, /\.footer-cols a, \.footer-cols p \{ line-height: 24px; margin-bottom: 0; \}/);
+  assert.match(css, /\.footer-cols a \+ a,[\s\S]*margin-top: 10px;/);
+  home.window.close();
 });
 
 function encodeBase64(text) {

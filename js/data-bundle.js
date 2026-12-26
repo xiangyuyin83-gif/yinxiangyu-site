@@ -89,6 +89,11 @@ window.__LOCAL_REPLICA_DATA__ = {
         "labelEn": "About"
       },
       {
+        "path": "edit.html",
+        "labelZh": "编辑",
+        "labelEn": "Edit"
+      },
+      {
         "path": "#/changelog",
         "labelZh": "更新日志",
         "labelEn": "Changelog"
@@ -113,10 +118,10 @@ window.__LOCAL_REPLICA_DATA__ = {
       "colContentEn": "Content",
       "colContactZh": "找我",
       "colContactEn": "Contact",
-      "contactLineZh": "联系方式还没填写。",
-      "contactLineEn": "Contact details not filled yet.",
-      "contactHintZh": "邮箱 / 微信占位",
-      "contactHintEn": "Email / WeChat placeholder"
+      "contactLineZh": "微信 Withgut",
+      "contactLineEn": "WeChat Withgut",
+      "contactHintZh": "xiangyuyin83@gmail.com",
+      "contactHintEn": "xiangyuyin83@gmail.com"
     }
   },
   "home": {
@@ -1958,14 +1963,15 @@ window.__LOCAL_REPLICA_DATA__ = {
       "descEn": "Co-build, collab, or just chat — say what brings you.",
       "labelZh": "联系方式",
       "labelEn": "Contact",
-      "wechat": "",
-      "email": "",
+      "wechat": "Withgut",
+      "email": "xiangyuyin83@gmail.com",
       "hintZh": "邮箱 / 微信占位",
       "hintEn": "Email / WeChat placeholder",
       "expandZh": "展开联系",
       "expandEn": "Expand contact",
       "qrZh": "二维码占位",
-      "qrEn": "QR placeholder"
+      "qrEn": "QR placeholder",
+      "qrImage": "assets/wechat-qr.jpg"
     },
     "group": {
       "kickerZh": "进群",

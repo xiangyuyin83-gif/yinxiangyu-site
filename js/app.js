@@ -100,6 +100,16 @@
     route();
   }
 
+  function siteRoot() {
+    return document.querySelector("script[data-root]")?.dataset.root || "./";
+  }
+
+  function siteHref(path) {
+    const p = String(path || "");
+    if (!p || p.startsWith("#") || p.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(p)) return p;
+    return siteRoot() + p.replace(/^\.\//, "");
+  }
+
   function isActive(navPath, currentPath) {
     const clean = navPath.replace(/^#\/?/, "").replace(/\/$/, "");
     if (clean === "") return currentPath === "" || currentPath === "/";
@@ -133,7 +143,7 @@
     $("#nav-drawer").innerHTML =
       links +
       (DATA.site.footerLinks || [])
-        .map((l) => `<a href="${l.path}">${t(l.labelZh, l.labelEn)}</a>`)
+        .map((l) => `<a href="${siteHref(l.path)}">${t(l.labelZh, l.labelEn)}</a>`)
         .join("");
     $("#tech-btn").textContent = t("创业科技树", "Tech Tree");
     if ($("#tech-btn-mobile")) $("#tech-btn-mobile").textContent = t("创业科技树", "Tech Tree");
@@ -161,8 +171,15 @@
     const brand = DATA.site.brand;
     const links = DATA.site.footerLinks || [];
     const f = DATA.site.footer || {};
-    const contentLinks = links.slice(0, 5);
+    const contentLinks = links.slice(0, 6);
     const platformIcons = PLATFORM_ICONS;
+    const contact = (DATA.about && DATA.about.contact) || {};
+    const wechat = String(contact.wechat || "").trim();
+    const email = String(contact.email || "").trim();
+    const contactHtml = (wechat || email)
+      ? `${wechat ? `<p class="footer-contact-line">${esc(t("微信", "WeChat") + " " + wechat)}</p>` : ""}${email ? `<p class="footer-contact-line"><a href="mailto:${esc(email)}">${esc(email)}</a></p>` : ""}`
+      : `<p class="footer-contact-line">${esc(t(f.contactLineZh || "联系方式还没填写。", f.contactLineEn || "Contact details not filled yet."))}</p>
+            <p class="footer-contact-line muted">${esc(t(f.contactHintZh || "邮箱 / 微信占位", f.contactHintEn || "Email / WeChat placeholder"))}</p>`;
     $("#site-footer").innerHTML = `
       <div class="footer-inner">
         <div class="footer-brand">
@@ -180,12 +197,11 @@
         <div class="footer-cols">
           <div>
             <h4>${t(f.colContentZh || "内容", f.colContentEn || "Content")}</h4>
-            ${contentLinks.map((l) => `<a href="${l.path}">${t(l.labelZh, l.labelEn)}</a>`).join("")}
+            ${contentLinks.map((l) => `<a href="${siteHref(l.path)}">${t(l.labelZh, l.labelEn)}</a>`).join("")}
           </div>
           <div>
             <h4>${t(f.colContactZh || "找我", f.colContactEn || "Contact")}</h4>
-            <p class="footer-contact-line">${esc(t(f.contactLineZh || "联系方式还没填写。", f.contactLineEn || "Contact details not filled yet."))}</p>
-            <p class="footer-contact-line muted">${esc(t(f.contactHintZh || "邮箱 / 微信占位", f.contactHintEn || "Email / WeChat placeholder"))}</p>
+            ${contactHtml}
           </div>
         </div>
       </div>
@@ -734,7 +750,9 @@
     const numbered = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
     const wechat = String(contact.wechat || "").trim();
     const email = String(contact.email || "").trim();
-    const contactMain = (wechat || email)
+    const qrImage = String(contact.qrImage || "").trim();
+    const contactFilled = Boolean(wechat || email);
+    const contactMain = contactFilled
       ? [wechat ? `${t("微信", "WeChat")} ${wechat}` : "", email].filter(Boolean).join(" · ")
       : contactPh;
     const groupValue = String(group.value || "").trim();
@@ -817,13 +835,15 @@
               <div class="contact-details">
                 <span class="contact-details-label">${esc(pair(contact, "labelZh", "labelEn", "联系方式", "Contact"))}</span>
                 <div class="contact-details-main">${esc(contactMain)}</div>
-                <span class="contact-details-hint">${esc(pair(contact, "hintZh", "hintEn", "邮箱 / 微信占位", "Email / WeChat placeholder"))}</span>
+                ${contactFilled ? "" : `<span class="contact-details-hint">${esc(pair(contact, "hintZh", "hintEn", "邮箱 / 微信占位", "Email / WeChat placeholder"))}</span>`}
               </div>
               ${openContact ? "" : `<p class="contact-expand-wrap"><a class="btn-outline" href="#/about?contact=1">${esc(pair(contact, "expandZh", "expandEn", "展开联系", "Expand contact"))}</a></p>`}
             </div>
             <div class="about-split-qr">
-              <div class="qr-frame" aria-hidden="true">
-                <div class="qr-placeholder">${esc(pair(contact, "qrZh", "qrEn", "二维码占位", "QR placeholder"))}</div>
+              <div class="qr-frame"${qrImage ? "" : ` aria-hidden="true"`}>
+                ${qrImage
+                  ? `<img class="qr-image" src="${esc(siteHref(qrImage))}" alt="${esc(t("微信二维码", "WeChat QR code"))}" />`
+                  : `<div class="qr-placeholder">${esc(pair(contact, "qrZh", "qrEn", "二维码占位", "QR placeholder"))}</div>`}
               </div>
             </div>
           </div>
