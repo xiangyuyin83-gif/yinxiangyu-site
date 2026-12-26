@@ -102,13 +102,32 @@ test("公开首页和关于页仍显示原来的占位文字", async () => {
   const home = loadPublicPage();
   await new Promise((resolve) => home.window.document.addEventListener("DOMContentLoaded", resolve));
   await new Promise((resolve) => setTimeout(resolve, 50));
-  const homeText = home.window.document.body.textContent;
+  const homeRoot = home.window.document.body.cloneNode(true);
+  for (const el of homeRoot.querySelectorAll("script, style")) el.remove();
+  const homeText = homeRoot.textContent;
   assert.match(homeText, /我在用 AI 把想法变成现实/);
   assert.match(homeText, /这是我的全部家当/);
   assert.match(homeText, /一个人从零起步，用 AI 不断尝试的真实记录/);
-  assert.match(homeText, /联系方式还没填写/);
+  assert.match(homeText, /微信 Withgut/);
+  assert.match(homeText, /xiangyuyin83@gmail.com/);
+  assert.doesNotMatch(homeText, /联系方式还没填写/);
+  assert.doesNotMatch(homeText, /打开联系区占位/);
   assert.equal(home.window.document.querySelector("#brand-name").textContent, "星宇");
   home.window.close();
+
+  const consult = loadPublicPage("#/consult");
+  await new Promise((resolve) => consult.window.document.addEventListener("DOMContentLoaded", resolve));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  consult.window.location.hash = "#/consult";
+  consult.window.dispatchEvent(new consult.window.HashChangeEvent("hashchange"));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  const consultRoot = consult.window.document.body.cloneNode(true);
+  for (const el of consultRoot.querySelectorAll("script, style")) el.remove();
+  const consultText = consultRoot.textContent;
+  assert.match(consultText, /微信 Withgut/);
+  assert.match(consultText, /xiangyuyin83@gmail.com/);
+  assert.doesNotMatch(consultText, /联系方式不在本副本中填写/);
+  consult.window.close();
 
   const about = loadPublicPage("#/about");
   await new Promise((resolve) => about.window.document.addEventListener("DOMContentLoaded", resolve));
@@ -125,6 +144,8 @@ test("公开首页和关于页仍显示原来的占位文字", async () => {
   assert.doesNotMatch(contactBlock.textContent, /联系方式还没填写。/);
   assert.doesNotMatch(contactBlock.textContent, /邮箱 \/ 微信占位/);
   assert.match(aboutText, /群聊占位/);
+  assert.match(aboutText, /群二维码占位/);
+  assert.match(about.window.document.querySelector(".about-split-group").textContent, /联系方式还没填写。/);
   const qr = about.window.document.querySelector("#contact .qr-image");
   assert.ok(qr);
   assert.equal(qr.getAttribute("src"), "./assets/wechat-qr.jpg");
